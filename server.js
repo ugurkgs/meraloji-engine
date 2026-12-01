@@ -3614,7 +3614,10 @@ function capeAlertLevel(cape, weatherCode, precipProb, rain) {
 }
 
 // [DÜZELTME 1] Su sıcaklığı için bölgesel varsayılan değerler
-function getDefaultWaterTemp(region, month) {
+function getDefaultWaterTemp(region, month, lat) {
+    // [TROPİK 2026-12-01] Tablo Türkiye için; bilinmeyen bölge EGE'ye düşüyordu (Endonezya Aralık → 16 °C).
+    if (tropikKusak(lat)) return 28;
+    if (parseFloat(lat) < 0) month = (month + 6) % 12;
     const temps = {
         'KARADENİZ': [8, 7, 8, 10, 14, 20, 24, 25, 22, 18, 14, 10],
         'MARMARA': [10, 9, 10, 12, 16, 22, 25, 26, 23, 19, 15, 12],
@@ -3626,12 +3629,12 @@ function getDefaultWaterTemp(region, month) {
     return regionTemps[month] || 18;
 }
 
-function safeWaterTemp(val, region, month) {
+function safeWaterTemp(val, region, month, lat) {
     if (val === undefined || val === null || isNaN(val) || val === 0) {
-        return getDefaultWaterTemp(region, month);
+        return getDefaultWaterTemp(region, month, lat);
     }
     if (val < 2 || val > 35) {
-        return getDefaultWaterTemp(region, month);
+        return getDefaultWaterTemp(region, month, lat);
     }
     return Number(val);
 }
@@ -4125,7 +4128,11 @@ function calculateMoonlightIntensity(date, lat, lon, cloudCover) {
     }
 }
 
-function estimateThermoclineDepth(sst, month, region) {
+function estimateThermoclineDepth(sst, month, region, lat) {
+    // [TROPİK 2026-12-01] Tropikte sıcak suda termoklin kalıcı (karışık tabaka ~40-80 m).
+    if (tropikKusak(lat) && sst >= 24) return 60;
+    // Güney yarımkürede mevsim ters: aşağıdaki ay kuralları kuzey takvimine göre yazıldı.
+    if (parseFloat(lat) < 0) month = (month + 6) % 12;
     // [DÜZELTİLDİ] Mart (2) ve Kasım (10) için zayıf termoklin tahmini eklendi.
     // Eski kod bu aylarda null döndürüyor, derinlik analizi tamamen devre dışı kalıyordu.
     // SST < 12°C → gerçekten termoklin yok → null
@@ -4157,7 +4164,8 @@ function estimateThermoclineDepth(sst, month, region) {
 // ısısını hissetmez. Bu değerler literatürdeki tipik alt-tabaka sıcaklıklarıdır:
 //   Karadeniz "soğuk ara katman" ~8°C; Marmara alt tabaka (Akdeniz kökenli) ~14.5°C;
 //   Ege/Akdeniz ara/derin su ~14-15°C. (Kışın zaten su kolonu karışır → yüzey≈derin.)
-function estimateDeepTemp(region) {
+function estimateDeepTemp(region, lat) {
+    if (Math.abs(parseFloat(lat)) < 23.5) return 24;   // [TROPİK 2026-12-01] tropikte termoklin altı (~60-150 m) ~22-26 °C; 14 dip türlerini çökertiyordu
     switch (region) {
         case 'KARADENİZ': return 8;
         case 'MARMARA': return 14.5;
@@ -5268,6 +5276,10 @@ function getSalinity(region, lat, lon) {
 // │ papalina, çaça, tirsi, aterin, yazılı orkinos, lahoz. Eylülün vitrin   │
 // │ türleri zaten doğruydu; bu düzeltme dip/kıyı türlerini ilgilendirir.   │
 // └────────────────────────────────────────────────────────────────────────┘
+// [TROPİK 2026-12-01] Enlem kuşakları. Türkiye (36-42°K) ikisine de girmez → eski davranış birebir.
+function ekvatorKusagi(lat) { const l = parseFloat(lat); return !isNaN(l) && Math.abs(l) < 10; }
+function tropikKusak(lat) { const l = parseFloat(lat); return !isNaN(l) && Math.abs(l) < 23.5; }
+
 function getSeason(month, lat = 40) {
     const isSouth = (lat < 0);
     if (month >= 2 && month <= 4) return isSouth ? "autumn" : "spring";
@@ -6666,7 +6678,9 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
 
     if (fish.monthlyActivity && fish.monthlyActivity.length === 12) {
         const _guney = fish.isGlobal && params.lat < 0;
-        seasonalEff = _ayOrtalamasi(ay => fish.monthlyActivity[_guney ? (ay + 6) % 12 : ay]);
+        seasonalEff = ekvatorKusagi(params.lat)
+            ? fish.monthlyActivity.reduce((t, v) => t + v, 0) / 12   // [TROPİK 2026-12-01]
+            : _ayOrtalamasi(ay => fish.monthlyActivity[_guney ? (ay + 6) % 12 : ay]);
     } else {
         // [DÜZELTME 2026-08-03] `|| 0.3` yerine `?? 0.3`. Eskisi MEŞRU SIFIRI eziyordu:
         // seasons.summer === 0 ("bu türü yazın hiç arama") yazan bir kayıt 0.3'e yükseliyor,
@@ -6674,7 +6688,9 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
         // alan gerçekten yoksa/null ise devreye girer. Şu an canlı bir türü etkilemiyor
         // (sıfır mevsimli orfoz/mersin `protected` olduğu için zaten 0 döner, lahoz'un ise
         // monthlyActivity'si var → bu dal hiç çalışmaz), ama tek düzenlemeyle canlanabilirdi.
-        seasonalEff = _ayOrtalamasi(ay => fish.seasons[getSeason(ay, params.lat)] ?? 0.3);
+        seasonalEff = ekvatorKusagi(params.lat)
+            ? ['winter', 'spring', 'summer', 'autumn'].reduce((t, s) => t + (fish.seasons[s] ?? 0.3), 0) / 4   // [TROPİK 2026-12-01]
+            : _ayOrtalamasi(ay => fish.seasons[getSeason(ay, params.lat)] ?? 0.3);
     }
 
     // Göç bonusu — tür + bölge + ay uyumuysa ekle
@@ -6730,7 +6746,7 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
     let effTemp = tempWater;
     if (isDeepBottom && thermoclineDepth !== null && thermoclineDepth !== undefined
         && fish.depth && typeof fish.depth.opt === 'number' && fish.depth.opt > thermoclineDepth) {
-        effTemp = Math.min(tempWater, estimateDeepTemp(region));
+        effTemp = Math.min(tempWater, estimateDeepTemp(region, params.lat));
     }
 
     // ── [YENİ 2026-08-06] TERMAL UYUM — "BALIK HAFIZASI" ───────────────────────
@@ -8738,7 +8754,7 @@ app.get('/api/forecast', async (req, res) => {
                     wave_period: new Array(hourCount).fill(6),
                     swell_wave_height: new Array(hourCount).fill(0.2),
                     sea_surface_temperature: new Array(hourCount).fill(
-                        getDefaultWaterTemp(regionName, currentMonth)
+                        getDefaultWaterTemp(regionName, currentMonth, lat)
                     )
                 },
                 daily: {
@@ -9121,7 +9137,7 @@ app.get('/api/forecast', async (req, res) => {
             if (isLand) {
                 tempWater = 0;
             } else {
-                const omDeger = safeWaterTemp(rawWaterTemp, regionName, targetDate.getMonth());
+                const omDeger = safeWaterTemp(rawWaterTemp, regionName, targetDate.getMonth(), lat);
                 if (i === 0 && sstSat !== null) {
                     const fuze = sstBirlestir(sstSat, omDeger, gridDistanceKm, logUser);
                     tempWater = fuze.deger;
@@ -9187,7 +9203,7 @@ app.get('/api/forecast', async (req, res) => {
 
             // SST analizi: şok + 7 günlük trend (marine indeksi kullanır)
             const tempShock = isLand ? { shock: false, change: 0, direction: 'STABLE', trend: 0, trendDirection: 'STABLE' } : calculateTempShock(marine, marineHourlyStartIdx);
-            const thermoclineDepth = isLand ? null : estimateThermoclineDepth(tempWater, targetDate.getMonth(), regionName);
+            const thermoclineDepth = isLand ? null : estimateThermoclineDepth(tempWater, targetDate.getMonth(), regionName, lat);
             const moonlightIntensity = calculateMoonlightIntensity(targetDate, parseFloat(lat), parseFloat(lon), cloud);
 
             const sunTimes = SunCalc.getTimes(targetDate, lat, lon);
@@ -9506,7 +9522,7 @@ app.get('/api/forecast', async (req, res) => {
             // İki yol tek yere indirilebilir ama instant, gün döngüsünden FARKLI
             // bir saat indeksi (marineInstantIdx) kullanıyor; birleştirmeden önce
             // o farkın bilerek korunduğundan emin olmak gerekir.
-            const i_omTemp = safeWaterTemp(rawInstantTemp, regionName, currentMonth);
+            const i_omTemp = safeWaterTemp(rawInstantTemp, regionName, currentMonth, lat);
             const i_tempWater = (sstSat !== null)
                 ? sstBirlestir(sstSat, i_omTemp, gridDistanceKm, logUser).deger
                 : i_omTemp;
@@ -9536,7 +9552,7 @@ app.get('/api/forecast', async (req, res) => {
             const i_oceanCurrentDir = marine.hourly?.ocean_current_direction?.[marineInstantIdx] ?? null;
             const i_swellWaveDir = marine.hourly?.swell_wave_direction?.[marineInstantIdx] ?? null;
             const i_tempShock = calculateTempShock(marine, marineStartIdx);
-            const i_thermoclineDepth = estimateThermoclineDepth(i_tempWater, now.getMonth(), regionName);
+            const i_thermoclineDepth = estimateThermoclineDepth(i_tempWater, now.getMonth(), regionName, lat);
             const i_moonlightIntensity = calculateMoonlightIntensity(now, parseFloat(lat), parseFloat(lon), i_cloud);
             // YENİ (1C)
             const i_windGust = safeNum(weather.hourly?.wind_gusts_10m?.[instantIdx]);
@@ -10445,7 +10461,7 @@ app.get('/api/fish-search', async (req, res) => {
                     wave_height: new Array(_hourCount).fill(0.3),
                     wave_period: new Array(_hourCount).fill(6),
                     swell_wave_height: new Array(_hourCount).fill(0.2),
-                    sea_surface_temperature: new Array(_hourCount).fill(getDefaultWaterTemp(regionName, _currentMonth))
+                    sea_surface_temperature: new Array(_hourCount).fill(getDefaultWaterTemp(regionName, _currentMonth, latF))
                 },
                 daily: { wave_height_max: new Array(9).fill(0.3) }
             };
@@ -10523,7 +10539,7 @@ app.get('/api/fish-search', async (req, res) => {
         const marineHourlyIdx = marineHourlyOffset + correctedClickHour;
 
         const rawWaterTemp = marine.hourly?.sea_surface_temperature?.[marineHourlyIdx];
-        const tempWater = safeWaterTemp(rawWaterTemp, regionName, now.getMonth());
+        const tempWater = safeWaterTemp(rawWaterTemp, regionName, now.getMonth(), latF);
         const wave = safeNum(marine.hourly?.wave_height?.[marineHourlyIdx]);
         const windSpeed = safeNum(weather.hourly?.wind_speed_10m?.[hourlyIdx]);
         const windDir = safeNum(weather.daily?.wind_direction_10m_dominant?.[1]);
@@ -11946,7 +11962,7 @@ function calcPointScoreFromWeather(lat, lon, weather, marine, bathyRaw, fishKey,
         const depthAvg = bathyRaw !== null ? Math.abs(bathyRaw) : null;
         const kiyiDuz = kiyiYapiDuzeltmesi(parseFloat(lat), parseFloat(lon), bathyRaw);
         const rawWaterTemp = marine.hourly.sea_surface_temperature?.[marineHourlyIdx];
-        const omTemp = safeWaterTemp(rawWaterTemp, regionName, now.getMonth());
+        const omTemp = safeWaterTemp(rawWaterTemp, regionName, now.getMonth(), latF);
         const izgaraKm = (marine.latitude && marine.longitude)
             ? haversineKm(parseFloat(lat), parseFloat(lon), parseFloat(marine.latitude), parseFloat(marine.longitude)) : 0;
         const tempWater = (ek && ek.sstSat) ? sstBirlestir(ek.sstSat, omTemp, izgaraKm, null, true).deger : omTemp;
@@ -12022,7 +12038,7 @@ function calcPointScoreFromWeather(lat, lon, weather, marine, bathyRaw, fishKey,
             oceanCurrent,
             tempShock,
             acclimTemp: tempShock.acclimTemp,
-            thermoclineDepth: estimateThermoclineDepth(tempWater, now.getMonth(), regionName),
+            thermoclineDepth: estimateThermoclineDepth(tempWater, now.getMonth(), regionName, latF),
             moonlightIntensity: calculateMoonlightIntensity(now, parseFloat(latF), parseFloat(lonF), cloud),
             // [DÜZELTME] Eskiden null geçiliyordu → forecast'in "şimdi" hesabı gerçek klorofil
             // kullandığından (plankton/besin-zinciri bonusu) scan ile forecast arasında sistematik

@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca).",
+ "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır.",
  "features": [
   {
    "type": "Feature",
@@ -467,6 +467,156 @@
     "coordinates": [
      -6.29408,
      34.87801
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Derawan",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.2435287,
+     2.2841235
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Maratua",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.5728007,
+     2.2374937
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Kakaban",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.5400151,
+     2.1394522
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Tanjung Batu",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.0927116,
+     2.2777152
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Talisayan",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.1781957,
+     1.6033468
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Biduk-Biduk",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.6992065,
+     1.2587438
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Tarakan",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.6330159,
+     3.3000169
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Sangatta",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.5355179,
+     0.4980305
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Bontang",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.471708,
+     0.1236548
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Balikpapan",
+    "ulke": "ID",
+    "kaynak": "OSM Nominatim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.8593379,
+     -1.2398711
     ]
    }
   }
