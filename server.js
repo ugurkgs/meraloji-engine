@@ -1357,7 +1357,7 @@ try {
 // Eski dokümanlar Firestore'da duruyor; silmek ayrı bir karar.
 const ISTATISTIK_AVMODU = false;
 const ISTATISTIK_GUNLUK = false;
-const ISTATISTIK_SITE   = false;
+const ISTATISTIK_SITE   = true;    // [2026-12-14] yeniden açıldı — sahip site ziyaret + Play tıklamasını görmek istedi
 
 // --- API USAGE TRACKER ---
 let apiUsageBuffer = {};
