@@ -274,15 +274,21 @@ footer a:hover { color: var(--cyan); }
   .cta-box { padding: 36px 20px; }
 }
 </style>
+<!-- 14 Ara 2026: Product yerine MobileApplication. Abonelik fiziksel ürün değil;
+     Product türü Search Console'da kargo/iade/marka/puan uyarıları üretiyordu. -->
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "MERALOJİ PRO",
-    "description": "Sınırsız konum analizi, sınırsız bölge taraması, saatlik skor grafiği, 7 günlük tahmin, uydu su sıcaklığı ve dip yapısı haritası.",
-    "url": "https://meraloji.com/pricing.html",
+    "@type": "MobileApplication",
+    "@id": "https://meraloji.com/#uygulama",
+    "name": "MERALOJİ F.I.S.H. System",
+    "description": "MERALOJİ PRO: sınırsız konum analizi, sınırsız bölge taraması, saatlik skor grafiği, 7 günlük tahmin, uydu su sıcaklığı ve dip yapısı haritası.",
+    "url": "https://meraloji.com",
     "image": "https://meraloji.com/logo.png",
-    "brand": {
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "Android 7.0+",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.meraloji.fish",
+    "publisher": {
         "@type": "Organization",
         "@id": "https://meraloji.com/#kurulus",
         "name": "MERALOJİ F.I.S.H. Engine"
