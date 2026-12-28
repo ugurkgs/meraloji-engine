@@ -1189,7 +1189,14 @@ function tavsiye(fish, field, lang) {
 }
 // [2026-12-28] Boy metni kullanıcının dilinde (legalSizeEn/Es/El zaten vardı ama
 // sunucu her dile Türkçe gönderiyordu). Alan yoksa eskisi gibi undefined kalır.
+// [2026-12-28] Avı yasak türde (protected) boy yerine HER türde aynı metin gider
+// (sahip isteği): eskiden fish-search null yolluyordu, satır boş kalıyordu; türlerin
+// kendi metinleri de farklıydı (YASAK / AVI YASAK / Avı yasak / hiç yok).
+// 4.5.3 (51) ve 5.2.0 (52) sayı olmayan metni olduğu gibi gösteriyor (MainActivity).
 function boyMetni(fish, lang) {
+    // Sabit fonksiyonun İÇİNDE: tools/motor.js fonksiyonları tek tek söküyor.
+    const AVI_YASAK = { tr: 'Avı yasak', en: 'Fishing banned', es: 'Pesca prohibida', el: 'Απαγορεύεται η αλιεία' };
+    if (fish.protected === true) return AVI_YASAK[lang] || AVI_YASAK.tr;
     return fish.legalSize == null ? fish.legalSize : getLoc(fish, 'legalSize', lang);
 }
 
@@ -10835,7 +10842,7 @@ app.get('/api/fish-search', async (req, res) => {
                     rig: tavsiye(fish, 'rig', lang),
                     hook: tavsiye(fish, 'hook', lang),
                 },
-                legalSize: isProtected ? null : boyMetni(fish, lang),
+                legalSize: boyMetni(fish, lang),   // avı yasaksa "Avı yasak" (bkz. boyMetni)
                 isProtected: isProtected,
                 note: getLoc(fish, 'note', lang),
                 peakHoursDesc: getLoc(fish, 'peakHoursDesc', lang),
