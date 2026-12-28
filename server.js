@@ -77,9 +77,10 @@ try {
 let hazarDerinlik = () => undefined;
 let hazarMi = () => false;
 let hazarTuzluluk = () => 12.8;
+let hazarSuSicakligi = () => undefined;
 try {
     const _hz = require('./hazar');
-    ({ hazarDerinlik, hazarMi, hazarTuzluluk } = _hz);
+    ({ hazarDerinlik, hazarMi, hazarTuzluluk, hazarSuSicakligi } = _hz);
     if (hazarMi(38.9, 51)) acilisLog('ok', 'Hazar derinliği', 'yüklendi');
     else acilisLog('uyari', 'Hazar derinliği', 'ızgara YOK — GEBCO yoluna düşülecek');
 } catch (e) {
@@ -3725,7 +3726,12 @@ function capeAlertLevel(cape, weatherCode, precipProb, rain) {
 }
 
 // [DÜZELTME 1] Su sıcaklığı için bölgesel varsayılan değerler
-function getDefaultWaterTemp(region, month, lat) {
+// `tarih` yalnız Hazar'da kullanılır (günlere yayılmış ortalama, bkz. hazar.js); verilmezse bugün.
+function getDefaultWaterTemp(region, month, lat, tarih = new Date()) {
+    if (region === 'Hazar Denizi') {
+        const hz = hazarSuSicakligi(month, tarih);
+        if (hz !== undefined) return hz;
+    }
     // [TROPİK 2026-12-01] Tablo Türkiye için; bilinmeyen bölge EGE'ye düşüyordu (Endonezya Aralık → 16 °C).
     if (tropikKusak(lat)) return 28;
     if (parseFloat(lat) < 0) month = (month + 6) % 12;
@@ -3734,19 +3740,18 @@ function getDefaultWaterTemp(region, month, lat) {
         'MARMARA': [10, 9, 10, 12, 16, 22, 25, 26, 23, 19, 15, 12],
         'EGE': [15, 14, 15, 16, 19, 23, 25, 26, 24, 21, 18, 16],
         'AKDENİZ': [17, 16, 17, 18, 21, 25, 28, 28, 27, 24, 21, 18],
-        'AÇIK DENİZ': [16, 15, 16, 17, 20, 24, 26, 27, 25, 22, 19, 17],
-        'Hazar Denizi': [8, 7, 8, 12, 17.5, 23, 26, 27, 24.5, 20, 15, 10.5]   // Bakü aylık ortalamaları
+        'AÇIK DENİZ': [16, 15, 16, 17, 20, 24, 26, 27, 25, 22, 19, 17]
     };
     const regionTemps = temps[region] || temps['EGE'];
     return regionTemps[month] || 18;
 }
 
-function safeWaterTemp(val, region, month, lat) {
+function safeWaterTemp(val, region, month, lat, tarih) {
     if (val === undefined || val === null || isNaN(val) || val === 0) {
-        return getDefaultWaterTemp(region, month, lat);
+        return getDefaultWaterTemp(region, month, lat, tarih);
     }
     if (val < 2 || val > 35) {
-        return getDefaultWaterTemp(region, month, lat);
+        return getDefaultWaterTemp(region, month, lat, tarih);
     }
     return Number(val);
 }
@@ -9332,7 +9337,7 @@ app.get('/api/forecast', async (req, res) => {
             if (isLand) {
                 tempWater = 0;
             } else {
-                const omDeger = safeWaterTemp(rawWaterTemp, regionName, targetDate.getMonth(), lat);
+                const omDeger = safeWaterTemp(rawWaterTemp, regionName, targetDate.getMonth(), lat, targetDate);
                 if (i === 0 && sstSat !== null) {
                     const fuze = sstBirlestir(sstSat, omDeger, gridDistanceKm, logUser);
                     tempWater = fuze.deger;
