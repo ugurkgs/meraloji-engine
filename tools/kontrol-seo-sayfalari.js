@@ -158,12 +158,13 @@ console.log('\n── sitemap / robots ─────────────�
 {
     const sm = fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8');
     const loclar = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    ol(`sitemap ${loclar.length} URL içeriyor`, loclar.length === sayfalar.length + 4,
-        `beklenen ${sayfalar.length + 4}`);
+    ol(`sitemap ${loclar.length} URL içeriyor`, loclar.length === sayfalar.length + 5,
+        `beklenen ${sayfalar.length + 5}`);
 
     const eksik = loclar.filter(l => {
         const p = l.replace('https://meraloji.com', '');
         if (p === '/') return !fs.existsSync(path.join(PUB, 'index.html'));
+        if (p === '/en/') return !fs.existsSync(path.join(PUB, 'en', 'index.html'));
         if (p === '/balik/') return !fs.existsSync(path.join(CIK, 'index.html'));
         if (p.startsWith('/balik/')) return !fs.existsSync(path.join(PUB, p + '.html'));
         return !fs.existsSync(path.join(PUB, p));

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Yakınlaştırma engellenmiyor: sayfa okunmak için, erişilebilirlik önce gelir. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fishing Forecast App and Spot Map | Meraloji</title>
+    <meta name="description" content="Pick a spot on the map and see how well water temperature, waves, wind and pressure suit each species right now. Free on Google Play.">
+    <link rel="canonical" href="https://meraloji.com/en/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MERALOJİ">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://meraloji.com/en/">
+    <meta property="og:title" content="Fishing Forecast App and Spot Map | Meraloji">
+    <meta property="og:description" content="Pick a spot on the map and see how well water temperature, waves, wind and pressure suit each species right now. Free on Google Play.">
+    <meta property="og:image" content="https://meraloji.com/icons/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fishing Forecast App and Spot Map | Meraloji">
+    <meta name="twitter:description" content="Pick a spot on the map and see how well water temperature, waves, wind and pressure suit each species right now. Free on Google Play.">
+    <meta name="twitter:image" content="https://meraloji.com/icons/og-image.png">
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <meta name="theme-color" content="#040D1A">
+    <meta name="apple-mobile-web-app-title" content="MERALOJİ">
+
+    <link rel="alternate" hreflang="tr" href="https://meraloji.com/">
+    <link rel="alternate" hreflang="en" href="https://meraloji.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://meraloji.com/en/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..600&family=Rajdhani:wght@700&display=swap">
+    <link rel="stylesheet" href="/ana/stil.css?v=2">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "@id": "https://meraloji.com/#uygulama",
+    "name": "MERALOJİ F.I.S.H. System",
+    "alternateName": [
+        "Meraloji",
+        "Meraloji Fishing Forecast"
+    ],
+    "description": "Fishing forecast app. Tap any point at sea to get a 0–100 habitat suitability score for each species, calculated from water temperature, waves, current, pressure, moon phase and other environmental parameters.",
+    "url": "https://meraloji.com",
+    "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.meraloji.fish",
+        "https://www.instagram.com/meraloji_fish_system/"
+    ],
+    "installUrl": "https://play.google.com/store/apps/details?id=com.meraloji.fish",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.meraloji.fish",
+    "applicationCategory": "SportsApplication",
+    "applicationSubCategory": "Fishing forecast",
+    "operatingSystem": "Android 7.0+",
+    "softwareVersion": "5.2.0",
+    "inLanguage": [
+        "tr",
+        "en",
+        "es",
+        "el"
+    ],
+    "isAccessibleForFree": true,
+    "screenshot": [
+        "https://meraloji.com/ekran/tur-listesi.webp",
+        "https://meraloji.com/ekran/skor.webp",
+        "https://meraloji.com/ekran/skor-analizi.webp",
+        "https://meraloji.com/ekran/termoklin.webp",
+        "https://meraloji.com/ekran/gelgit.webp",
+        "https://meraloji.com/ekran/basinc.webp",
+        "https://meraloji.com/ekran/hava.webp",
+        "https://meraloji.com/ekran/parametreler.webp"
+    ],
+    "featureList": [
+        "Species-by-species suitability score for any sea spot on the map",
+        "Satellite sea surface temperature (NASA MUR) blended with model data",
+        "Seabed depth (EMODnet, GEBCO)",
+        "Area scan: the highest scoring points within a radius",
+        "Hunt Mode: alerts before conditions change, for 6 hours",
+        "Catch log with the conditions of the moment",
+        "Hourly score chart and 7-day forecast"
+    ],
+    "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "TRY",
+        "lowPrice": "0",
+        "highPrice": "299.99",
+        "offerCount": "3",
+        "url": "https://meraloji.com/pricing.html"
+    },
+    "author": {
+        "@type": "Organization",
+        "@id": "https://meraloji.com/#kurulus"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "@id": "https://meraloji.com/#kurulus"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://meraloji.com/#kurulus",
+    "name": "MERALOJİ F.I.S.H. Engine",
+    "url": "https://meraloji.com",
+    "logo": "https://meraloji.com/logo.png",
+    "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.meraloji.fish",
+        "https://www.instagram.com/meraloji_fish_system/"
+    ],
+    "email": "meralojifishsystem@gmail.com",
+    "areaServed": {
+        "@type": "Country",
+        "name": "Türkiye"
+    }
+}
+    </script>
+</head>
+<body>
+
+<div class="ust" id="ust"><div class="w">
+  <a class="kilit" href="/en/"><img src="/logo-mark.png" width="552" height="320" alt="">Meraloji</a>
+  <nav>
+    <a href="#skor">Two days</a><a href="#veri">Data</a><a href="#motor">Engine</a>
+    <a href="#uygulama">App</a><a href="#ekranlar">Screens</a><a href="#denizler">Species</a>
+  </nav>
+  <div class="dil"><a href="/" lang="tr" hreflang="tr">Türkçe</a><span lang="en" aria-current="page">English</span></div>
+</div></div>
+
+<main>
+
+<!-- ═══ AÇILIŞ: telefondaki saat arkadaki denizi değiştirir ═══ -->
+<header class="acilis" id="acilis">
+  <canvas id="c-acilis" aria-hidden="true"></canvas>
+  <div class="w">
+    <div class="acilis-y">
+      <h1>Live sea data, scored by fish biology.</h1>
+      <p>Meraloji is a <b>fishing forecast app</b>. It compares current readings from sources such as
+         NASA MUR, Open-Meteo Marine and EMODnet with each species' own temperature tolerance, season
+         and depth behaviour. Tap a spot on the map and get a <b>0–100 habitat suitability score</b> for it.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.meraloji.fish"><svg width="21" height="23" viewBox="0 0 24 26" aria-hidden="true"><path d="M2 1.4v23.2c0 .8.5 1.2 1.1.8l16.5-11.2c.5-.4.5-1 0-1.4L3.1.6C2.5.2 2 .6 2 1.4z" fill="currentColor"/></svg>Get it free on Google Play</a>
+      <p class="not">Slide the hour on the phone: light, sea and scores change together.</p>
+    </div>
+    <div class="tel">
+      <div class="tel-ic"><div class="ekran">
+        <div class="durum" aria-hidden="true"><span id="durum-saat">07:00</span><i></i><span>5G</span></div>
+        <div class="yer"><div><strong>Karaburun shore</strong><small>38.60° N, 26.40° E</small></div>
+          <div class="halka"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/><circle id="halka" cx="27" cy="27" r="24" stroke-dasharray="150.8"/></svg><span class="skor" id="halka-n">78</span></div></div>
+        <div class="zaman">
+          <div class="zaman-ust"><span class="skor" id="saat">07:00</span><span id="pencere">Dawn bite</span></div>
+          <div class="egri"><svg id="egri" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="saat-e" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+            <input id="kaydir" type="range" min="0" max="23" step="1" value="7" aria-label="Hour of the day"></div>
+        </div>
+        <ul class="turler" id="turler"></ul>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ İKİ GÜN: çizgiyi sürükle ═══ -->
+<section class="bolum" id="skor">
+  <div class="w">
+    <h2>Same spot, two different days</h2>
+    <p class="giris">The engine doesn't just add up good conditions. It also counts the limits of the fish:
+       when waves cloud the water or the temperature nears the species' threshold, the score <b>drops</b>.</p>
+  </div>
+  <div class="kiyas" id="kiyas">
+    <canvas id="c-kiyas" aria-hidden="true"></canvas>
+    <div class="yan a"><div><div class="skor">73</div><strong>Sea bass, 14 December, 07:20</strong><p>Waves at 0.4 m, pressure falling, dawn window open. The kind of day you want for bass.</p></div></div>
+    <div class="yan b"><div><div class="skor">32</div><strong>Sea bass, 17 December, 07:20</strong><p>Same season, same water. But 2.1 m waves have killed the visibility and pressure is rising. Save the trip.</p></div></div>
+    <div class="cizgi"></div>
+    <input type="range" id="ayir" min="0" max="100" value="50" aria-label="Slide between the calm day and the stormy day">
+  </div>
+  <div class="w"><p class="not">The score shows how well conditions suit a species. It does not guarantee a catch. Conditions for the sample days on this page are assumed; the scores come from the Meraloji engine.</p></div>
+</section>
+
+<!-- ═══ İNİŞ: veri kaynakları yerli yerinde ═══ -->
+<section class="inis" id="veri">
+  <div class="inis-s">
+    <canvas id="c-inis" aria-hidden="true"></canvas>
+    <div class="w">
+      <ol class="adim" id="adim">
+        <li class="on"><h2>It reads from orbit to the seabed</h2><p>A satellite in orbit measures the temperature of the sea surface. When satellite and model disagree, the two are blended by confidence: pixel count, age of the reading and its deviation all count.</p><small>NASA MUR, NOAA CoastWatch</small></li>
+        <li><h3>Weather</h3><p>Wind, pressure trend, cloud, rain and air temperature.</p><small>Open-Meteo</small></li>
+        <li><h3>Waves and current</h3><p>Wave height, period and direction, and the surface current.</p><small>Open-Meteo Marine</small></li>
+        <li><h3>Shore structures</h3><p>Piers, jetties and breakwaters.</p><small>© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, ODbL</small></li>
+        <li><h3>Plankton</h3><p>Chlorophyll-a, which marks where bait gathers.</p><small>Sentinel-3</small></li>
+        <li><h3>Depth</h3><p>The real depth of the spot you tap and the slope of the bottom.</p><small>EMODnet Bathymetry, GEBCO</small></li>
+      </ol>
+    </div>
+    <ul class="olcer" id="olcer">
+      <li><button aria-current="step">Satellite</button></li><li><button>Weather</button></li><li><button>Surface</button></li><li><button>Shore</button></li><li><button>Plankton</button></li><li><button>Seabed</button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ MOTOR ═══ -->
+<section class="bolum motor" id="motor">
+  <div class="w">
+    <h2>Five components, one score</h2>
+    <p class="giris">No single formula produces the score. Five components are worked out separately, then combined.
+       The app shows how each one affects the result.</p>
+    <div class="radar">
+      <svg id="radar" viewBox="-30 0 600 470" role="img" aria-label="Radar chart of the five components for two-banded bream at 07:00"></svg>
+      <ul class="eksen" id="eksen">
+        <li><button><strong>Season</strong><span>How active the species is, month by month.</span></button></li>
+        <li><button><strong>Temperature</strong><span>How close is the water to the range this species likes?</span></button></li>
+        <li><button><strong>Conditions</strong><span>Waves, clarity, wind and region.</span></button></li>
+        <li><button><strong>Activity</strong><span>Dawn, dusk and solunar windows.</span></button></li>
+        <li><button><strong>Triggers</strong><span>Sudden changes. Falling pressure adds points, the opposite takes them away.</span></button></li>
+      </ul>
+    </div>
+
+    <div class="egriler">
+      <div>
+        <svg viewBox="0 0 560 250" role="img" aria-label="Wide temperature curve of mullet, narrow curve of whiting" id="egri1"></svg>
+        <h3>Every species has its own curve</h3>
+        <p>Each fish has a temperature it likes, and the score falls along a bell curve as the water moves away from it.
+           How fast depends on the species. Tolerant mullet still does fine at the edges, while fussy whiting drops quickly.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 560 250" role="img" aria-label="Temperature curve shifting towards the water of recent days" id="egri2"></svg>
+        <h3>Fish remember last week</h3>
+        <p>The ideal temperature in the book is fixed. A real fish isn't. If the last 7 days ran cold,
+           its comfort zone shifts that way too. The engine allows for this, within limits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soz"><div class="w">
+  <h2>No AI guesswork. A deterministic engine.</h2>
+  <div>
+    <p>No language model is asked about your spot. The score is calculated by an algorithm that combines measured data with fish biology.</p>
+    <p>Same coordinates, same hour, same conditions: always the same number.</p>
+  </div>
+</div></section>
+
+<!-- ═══ UYGULAMA ═══ -->
+<section id="uygulama">
+  <div class="w">
+    <h2>Before you go, at the water, back home</h2>
+
+    <div class="is">
+      <div class="parca"><svg viewBox="0 0 650 551" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Five-kilometre scan off Karaburun with suitable spots marked">
+        <defs><path id="kiyi" d="M950 950L53 950L53 933L57 929L58 916L62 922L67 924L67 933L71 938L75 950L282 950L283 949L309 950L310 947L320 936L338 935L341 940L346 929L347 919L350 915L350 910L356 903L363 903L366 898L370 899L388 875L392 875L394 864L401 855L401 850L406 848L414 838L417 838L430 822L430 813L435 806L439 806L446 797L450 797L453 792L461 792L464 788L468 788L472 783L476 781L476 776L468 764L464 764L459 758L459 753L444 734L444 725L441 721L441 715L444 711L444 693L441 688L441 679L444 674L444 665L447 660L448 651L451 646L444 619L437 614L437 610L430 600L430 596L417 579L414 579L403 593L399 593L395 598L388 598L379 586L379 577L387 563L390 549L385 547L381 542L367 542L363 538L355 538L351 533L348 533L343 522L343 498L345 496L352 496L356 491L359 492L363 496L370 496L374 501L381 501L385 505L395 505L399 510L406 510L410 505L417 505L421 501L428 501L435 510L439 510L441 517L446 519L448 526L461 542L464 542L476 559L479 566L484 568L484 573L495 586L495 596L499 600L499 624L504 635L508 635L511 640L544 640L550 632L551 626L559 625L571 614L571 600L575 596L575 591L571 586L569 579L564 577L564 568L569 561L573 561L577 565L587 566L600 549L600 545L604 540L604 512L609 505L613 505L626 485L625 480L620 472L617 473L609 464L602 464L599 459L591 459L587 454L584 454L579 447L579 443L573 441L567 434L567 429L540 394L537 394L529 385L526 385L522 380L515 381L497 357L493 357L486 348L482 348L472 339L468 339L457 330L454 330L450 325L424 325L412 309L410 301L406 301L403 297L395 297L392 293L385 293L377 283L374 283L370 279L367 279L359 269L348 265L338 256L334 256L330 251L326 251L316 242L312 242L305 232L301 232L298 228L290 228L287 223L236 223L232 228L222 228L214 237L211 237L209 244L203 251L200 251L190 263L190 272L187 276L187 290L190 295L190 323L178 339L160 339L156 334L153 334L144 346L144 369L140 373L140 378L131 390L120 390L109 399L98 399L92 392L93 360L89 355L89 341L86 336L86 323L82 318L82 314L86 309L86 300L98 279L104 276L104 272L109 265L113 265L125 249L125 239L133 230L133 221L138 219L144 212L143 193L140 188L140 179L149 163L153 163L156 159L160 159L173 142L173 129L171 126L163 126L156 117L146 112L140 106L147 96L147 92L135 71L131 71L127 66L123 71L94 71L86 63L88 57L98 52L104 45L100 41L100 17L90 1L88 0L950 0L950 482L943 482L941 489L934 499L933 508L941 517L941 522L950 533ZM5 485L5 480L12 473L25 473L29 468L37 468L55 450L69 450L75 461L71 466L71 471L63 480L63 485L67 489L67 499L78 517L72 524L54 524L44 515L33 515L25 505L15 506L11 501L8 501L2 489L5 485ZM394 642L399 635L410 635L415 642L415 674L419 679L419 688L422 693L422 702L419 707L419 711L413 718L406 718L404 715L404 711L401 706L401 693L394 679L394 642ZM329 840L334 834L341 834L345 829L366 829L368 831L368 840L376 850L375 855L379 859L374 875L356 875L349 866L341 866L329 850L329 840ZM0 447L6 452L6 457L9 462L5 466L2 480L0 482ZM393 780L401 771L401 762L404 758L404 753L410 746L414 746L419 753L419 781L406 792L396 792L394 790L393 780ZM310 679L316 672L323 672L326 667L338 667L341 663L346 669L346 674L341 681L337 681L326 690L312 690L310 679ZM227 244L232 237L240 237L243 233L258 232L260 235L258 246L251 246L247 251L240 251L236 256L232 251L229 251L227 244ZM230 739L243 727L254 727L260 734L254 741L250 741L247 746L232 746L230 739ZM40 209L51 209L54 205L69 205L75 212L69 213L66 219L43 219L38 212L40 209ZM231 711L236 704L247 704L252 711L243 723L240 723L236 727L231 721L231 711ZM329 711L330 704L341 704L347 711L347 721L345 723L338 723L329 711ZM419 646L421 644L428 644L434 651L425 667L419 665L419 646ZM513 619L515 616L526 616L528 628L526 630L515 630L513 619ZM372 753L377 746L381 746L385 742L386 762L372 753Z" transform="translate(-150 -199.5)"/></defs><path d="M0 0H650V551H0Z" fill="#0F4568"/><use href="#kiyi" fill="none" stroke="#165A83" stroke-width="92" stroke-linejoin="round"/><use href="#kiyi" fill="none" stroke="#125074" stroke-width="90" stroke-linejoin="round"/><use href="#kiyi" fill="none" stroke="#1C6D9A" stroke-width="62" stroke-linejoin="round"/><use href="#kiyi" fill="none" stroke="#165C85" stroke-width="60" stroke-linejoin="round"/><use href="#kiyi" fill="none" stroke="#2583B4" stroke-width="36" stroke-linejoin="round"/><use href="#kiyi" fill="none" stroke="#1B6B99" stroke-width="34" stroke-linejoin="round"/><use href="#kiyi" fill="none" stroke="#3BA6D6" stroke-width="16" stroke-linejoin="round"/><use href="#kiyi" fill="none" stroke="#2380AF" stroke-width="14" stroke-linejoin="round"/><use href="#kiyi" fill="none" stroke="#6FD3F2" stroke-width="4" stroke-linejoin="round"/><use href="#kiyi" fill="#071120"/><g id="harita" transform="translate(0 -49.5)"></g></svg><div class="tarayan" style="height:90.7%"></div></div>
+      <div>
+        <h3>Area scan</h3>
+        <p>Scans dozens of points within the radius you set and marks the highest scores on the map.
+           Points on land or in the shallows are dropped for you.</p>
+        <span class="ucret">PRO, free for the first 7 days</span>
+      </div>
+    </div>
+
+    <div class="is ters">
+      <div class="parca koyu"><img src="/ana/deniz-gunduz.webp" width="900" height="760" loading="lazy" alt=""><div class="orta">
+        <div class="kart bild"><img src="/icons/icon-96.png" width="96" height="96" alt=""><div><b>Wind is changing</b>Rising to 18 km/h between 14:45 and 15:15</div></div>
+        <div class="kart alti"><b>Hunt Mode, 6 hours</b><svg id="alti" viewBox="0 0 400 96" role="img" aria-label="Six-hour wind curve rising at 14:45"></svg></div>
+      </div></div>
+      <div>
+        <h3>Hunt Mode</h3>
+        <p>Start it when you reach the water. It watches conditions for six hours and tells you before they change.
+           Nothing runs constantly in the background.</p>
+        <span class="ucret">PRO, free for the first 7 days</span>
+      </div>
+    </div>
+
+    <div class="is">
+      <div class="parca koyu"><img src="/ana/deniz-aksam.webp" width="900" height="760" loading="lazy" alt=""><div class="orta">
+        <div class="kart kayit"><header><b>Golden grey mullet</b><span>Sample entry</span></header>
+          <div>Water<span class="skor">24.4°</span></div><div>Waves<span class="skor">0.3 m</span></div><div>Moon<span class="skor">69%</span></div></div>
+      </div></div>
+      <div>
+        <h3>Catch log</h3>
+        <p>Log a catch and the weather, water, waves, moon phase and clarity of that moment are saved with it.
+           Over time you see your own pattern.</p>
+        <span class="ucret">Free</span>
+      </div>
+    </div>
+
+    <div class="is ters">
+      <div class="parca koyu"><img src="/ana/deniz-alti.webp" width="900" height="760" loading="lazy" alt=""><div class="orta">
+        <div class="kart uyar sari"><div><b>Weever active</b>Watch where you step.</div></div>
+        <div class="kart uyar"><div><b>Your bait may go quickly</b>Tie it on tightly with bait thread.</div></div>
+        <div class="kart uyar"><div><b>Live bait chance</b>Bait species look active at this spot.</div></div>
+      </div></div>
+      <div>
+        <h3>Special alerts</h3>
+        <p>Tells you when bait thieves are about, points out live bait, and warns of venomous or stinging species such as weever.
+           With nothing to report, it stays hidden.</p>
+        <span class="ucret">Free</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EKRANLAR ═══ -->
+<section class="bolum ekranlar" id="ekranlar">
+  <div class="w">
+    <h2>Tap a spot, read the sea</h2>
+    <p class="giris">Real screens from one analysis off Karaburun, Aegean Sea, 11 September 2026. They are shown in Turkish; the app also runs in English.
+       The free version includes the score and the top 3 species. The rest is PRO, and <b>new accounts get everything free for 7 days.</b></p>
+  </div>
+  <div class="galeri" tabindex="0" role="region" aria-label="App screens, scroll sideways">
+    <figure><div class="cer"><img src="/ekran/tur-listesi.webp" width="600" height="1159" loading="lazy" decoding="async" alt="Meraloji analysis screen: habitat scores off Karaburun. Black seabream 71%, cuttlefish 69%, brown meagre 69%, squid 64%"></div><figcaption><b>Species list</b><span>How well conditions at that spot suit each species.</span></figcaption></figure>
+    <figure><div class="cer"><img src="/ekran/skor.webp" width="600" height="1159" loading="lazy" decoding="async" alt="Current suitability gauge for the same spot: 70.1%, data quality 95%"></div><figcaption><b>Score now</b><span>The score of the spot and the quality of the data.</span></figcaption></figure>
+    <figure><div class="cer"><img src="/ekran/skor-analizi.webp" width="600" height="1159" loading="lazy" decoding="async" alt="Score analysis screen: hourly curve, radar chart and parameter bars"></div><figcaption><b>Behind the score</b><span>Score curve through the day, best hour and five components.</span></figcaption></figure>
+    <figure><div class="cer"><img src="/ekran/termoklin.webp" width="600" height="1159" loading="lazy" decoding="async" alt="Thermocline simulation: thermocline at 40 metres, salinity 38.0 PSU, temperature profile by depth"></div><figcaption><b>Water column</b><span>Thermocline depth and salinity.</span></figcaption></figure>
+    <figure><div class="cer"><img src="/ekran/gelgit.webp" width="600" height="1159" loading="lazy" decoding="async" alt="Tide simulation: water rising, next high at 02:00"></div><figcaption><b>Tide</b><span>Rising or falling, and the time of the next high.</span></figcaption></figure>
+    <figure><div class="cer"><img src="/ekran/basinc.webp" width="600" height="1159" loading="lazy" decoding="async" alt="Pressure simulation: 1015 hPa, down 1.0 hPa in 3 hours"></div><figcaption><b>Pressure</b><span>The reading now and the change over 3 hours.</span></figcaption></figure>
+    <figure><div class="cer"><img src="/ekran/hava.webp" width="600" height="1159" loading="lazy" decoding="async" alt="Weather simulation: 29 °C, clear sky, sun azimuth and elevation, water 23.7 °C"></div><figcaption><b>Sun and light</b><span>Sun angle and height, air and water temperature.</span></figcaption></figure>
+    <figure><div class="cer"><img src="/ekran/parametreler.webp" width="600" height="1159" loading="lazy" decoding="async" alt="Parameter table: water 22.6 °C, air 24 °C, waves 0.3 m, pressure 1015 hPa, salinity 38 PSU, oxygen 5.0 mg/L"></div><figcaption><b>All the data</b><span>Temperature, waves, wind, current, salinity, oxygen, chlorophyll and more.</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══ DENİZLER ═══ -->
+<section class="denizler" id="denizler">
+  <div class="w">
+    <h2>80+ species around Turkey</h2>
+    <p class="giris">Season, temperature tolerance, depth, bait and tactics for every species, across four seas.
+       Size limits in the app follow the Turkish recreational fishing regulation and apply only in Turkey; elsewhere, check your local rules.</p>
+  <div class="harita-l">
+  <svg class="tr" viewBox="0 0 860 637" role="img" aria-label="Map of Turkey: Black Sea 38, Marmara 61, Aegean 72, Mediterranean 71 species">
+    <defs><path id="tr-k" d="M1056 0L1056 637L657 637L655 621L649 615L646 615L646 613L643 609L646 607L646 602L651 597L648 589L652 588L659 577L647 554L656 544L671 534L673 529L671 519L667 514L660 510L648 522L638 523L638 526L639 523L639 526L640 524L644 526L639 529L638 534L635 536L626 535L621 538L620 536L601 526L594 525L594 523L590 519L578 519L558 535L551 544L545 548L545 555L541 557L538 562L537 557L532 555L530 561L522 565L522 568L520 565L516 565L514 570L509 566L505 569L502 568L498 569L490 568L485 574L477 571L468 576L442 566L430 547L422 538L420 539L419 538L407 534L405 531L400 531L389 523L383 522L381 519L370 517L370 515L369 517L360 514L345 515L342 513L338 514L334 520L333 532L335 536L329 550L332 554L328 555L329 558L324 563L324 558L311 555L306 560L303 558L304 560L299 562L295 561L287 568L285 567L287 566L284 566L281 568L278 565L279 563L275 564L278 563L265 561L264 558L261 561L246 549L248 546L246 543L247 538L245 536L241 538L243 536L242 532L244 532L245 530L245 532L247 531L245 527L236 522L231 529L231 530L234 530L231 534L230 531L231 531L228 530L227 527L223 524L220 526L220 524L217 526L218 522L216 518L220 519L218 517L216 518L213 516L212 519L208 517L208 512L203 515L206 516L204 519L199 517L199 519L196 519L196 517L199 516L196 515L194 518L198 524L190 527L186 534L182 536L179 537L177 533L184 533L186 530L183 529L184 528L183 526L181 528L178 527L188 524L185 522L187 520L188 522L187 518L183 521L183 519L175 523L164 521L161 524L161 529L154 527L149 530L142 527L146 522L156 521L158 518L162 519L169 517L182 519L184 517L180 514L183 512L181 509L186 508L190 510L190 507L192 507L192 505L199 501L200 499L186 501L186 502L173 501L167 504L155 504L154 505L149 504L145 501L143 503L143 501L140 502L138 507L136 506L134 499L138 495L135 494L139 494L139 491L141 493L142 492L148 497L155 493L153 493L152 489L154 487L155 490L157 489L155 487L155 485L157 484L159 485L156 482L151 486L150 486L151 482L147 484L150 479L149 477L147 481L143 479L143 476L146 474L145 472L140 475L140 478L132 477L134 473L134 467L130 468L132 462L130 461L133 461L133 459L120 454L122 451L126 452L135 448L136 442L134 440L137 434L135 430L129 429L119 422L112 425L109 416L106 415L107 413L106 411L98 412L95 420L94 417L94 419L92 418L91 414L83 411L83 407L83 409L80 411L74 408L74 405L78 403L77 399L78 401L79 399L79 402L82 404L83 401L84 403L89 399L87 395L90 397L91 395L86 391L84 394L85 390L82 387L81 379L85 376L91 378L94 385L98 387L99 392L95 392L95 395L101 404L102 403L100 401L102 395L108 401L121 396L125 397L130 394L125 392L117 394L111 388L113 389L110 385L111 382L108 383L103 378L105 377L104 371L110 369L114 372L114 369L116 369L114 365L117 364L118 366L118 363L124 360L122 359L123 356L121 358L118 355L111 358L108 355L108 348L113 346L113 344L109 339L106 338L103 331L96 330L99 326L98 328L100 329L101 324L107 322L108 317L111 317L112 314L116 314L117 307L113 306L110 308L98 308L82 314L68 316L64 314L70 300L68 292L70 288L68 286L71 273L79 272L84 264L84 258L91 256L94 251L96 251L105 242L119 243L122 243L125 239L132 239L137 236L140 241L138 242L139 244L147 248L165 249L173 244L169 242L168 243L165 238L161 236L161 234L165 232L167 234L172 233L182 235L181 238L174 243L177 246L189 242L196 241L211 242L219 245L228 242L235 245L243 245L245 240L249 240L245 236L238 237L227 233L229 229L240 222L256 221L263 218L267 219L271 215L273 219L289 216L296 217L296 214L287 215L284 213L277 212L263 214L261 214L259 209L255 210L257 206L248 202L241 196L240 193L246 185L244 182L249 177L255 176L274 181L298 184L309 183L316 177L345 187L360 189L373 186L380 183L384 177L384 169L395 165L412 154L428 147L434 140L444 134L445 135L450 130L456 128L474 125L500 112L520 116L543 115L558 119L570 116L574 119L588 118L595 112L597 106L601 106L604 112L612 111L613 113L608 113L606 121L617 137L628 143L635 145L658 135L657 137L658 136L663 139L668 147L668 157L685 175L688 175L695 171L697 165L709 167L721 173L721 178L723 180L738 183L738 185L744 186L752 193L756 191L761 183L763 185L768 185L767 189L769 192L773 193L773 196L791 199L798 199L803 202L812 201L818 197L823 198L827 194L832 194L836 191L843 192L850 188L857 192L866 186L870 187L876 195L882 193L889 195L891 198L900 197L906 201L910 201L927 191L932 192L945 187L951 180L964 178L979 166L984 164L992 156L994 147L996 148L995 145L1003 139L1006 131L1005 113L1000 104L1002 99L998 97L999 93L993 82L991 66L986 54L974 49L969 50L963 34L958 35L951 27L935 26L931 22L924 19L921 21L917 18L915 7L898 0L210 0L208 3L203 0L189 0L186 2L181 15L175 17L177 20L173 32L174 38L173 46L174 57L164 57L163 60L164 61L158 63L159 70L151 69L147 75L148 79L144 78L138 83L143 82L144 80L146 82L145 79L148 80L148 77L151 80L152 77L157 77L159 81L163 81L163 86L167 87L167 89L165 91L165 94L182 115L183 124L180 124L179 129L186 141L185 144L193 153L217 166L238 175L247 176L242 182L244 185L243 188L239 193L237 192L239 195L230 198L226 196L217 198L213 188L212 189L214 193L212 196L204 191L194 188L181 192L178 197L172 197L164 193L151 196L147 206L140 213L138 219L130 224L122 226L119 230L101 238L102 240L98 242L95 248L81 257L82 262L71 270L69 269L76 254L73 248L95 234L101 233L104 229L108 229L110 227L108 223L96 223L92 227L87 225L68 227L64 223L62 216L66 213L63 215L61 210L63 210L63 208L61 209L60 208L61 209L57 207L33 206L20 199L16 201L8 198L10 195L8 193L3 194L0 198L0 0ZM475 637L476 630L475 622L484 626L509 627L541 618L548 615L551 610L555 611L561 606L576 600L574 605L567 608L557 616L549 621L544 628L537 629L534 637ZM0 637L1 621L3 627L23 627L26 630L40 626L46 627L44 630L43 632L45 630L46 633L44 633L43 637L60 637L64 634L70 637L79 628L76 632L77 637ZM77 351L70 351L65 345L77 339L77 336L70 336L67 343L64 344L57 343L50 336L54 328L57 330L66 327L71 326L71 322L81 321L81 324L86 326L83 330L92 338L96 350L92 350L92 345L89 342L87 344L93 351L92 353L84 354L77 351ZM177 575L171 584L165 587L166 586L163 582L166 571L161 566L166 564L168 558L174 553L187 547L192 547L193 544L195 549L188 564L185 568L185 574L181 572L177 575ZM61 417L52 409L55 405L58 405L60 398L50 386L51 383L60 382L64 382L67 386L68 384L70 386L68 391L69 393L69 405L66 407L66 412L62 413L61 417ZM27 272L20 283L22 288L21 290L14 285L17 281L15 280L11 285L14 289L8 289L10 285L8 286L7 285L3 286L4 280L2 274L14 273L16 274L17 278L21 276L22 272L24 273L27 270L27 272ZM120 450L114 452L113 455L109 455L103 450L95 452L94 448L104 442L116 445L118 447L117 444L124 444L122 447L124 450L120 450ZM35 498L33 507L27 510L23 505L21 498L21 496L22 497L32 488L35 492L35 498ZM123 608L127 604L130 593L134 591L133 598L129 607L133 611L132 613L135 615L130 618L128 623L125 619L127 616L127 611L123 608ZM122 521L118 523L119 528L115 525L115 521L120 521L125 514L137 510L141 514L130 518L127 522L122 521ZM58 262L61 261L58 264L44 266L40 264L40 262L48 257L56 254L59 256L58 262ZM64 465L59 465L59 463L65 455L72 456L78 452L82 451L79 456L64 465ZM17 500L11 505L6 502L6 499L9 497L8 496L14 492L13 494L18 493L15 497L17 500ZM7 460L0 455L0 453L3 452L4 454L9 455L14 456L14 463L11 464L7 460ZM27 236L31 234L37 234L42 237L42 240L34 242L27 236ZM60 512L52 520L48 521L45 519L51 518L52 516L50 516L60 508L65 511L60 512ZM151 224L153 222L160 221L164 224L156 228L152 227L151 224ZM123 507L117 509L115 507L116 502L118 502L115 499L113 498L117 499L120 503L122 502L123 507ZM15 524L16 519L18 519L24 525L24 529L21 530L18 525L15 524ZM76 534L84 535L83 530L87 533L87 535L82 535L81 538L82 540L79 540L76 534ZM18 471L19 471L18 467L20 466L22 469L23 466L26 468L28 468L28 470L24 472L19 472L18 473L18 471ZM21 551L25 551L26 549L25 544L22 543L25 543L29 548L29 551L27 553L21 551ZM121 620L113 627L111 626L111 624L114 621L121 620ZM138 546L138 543L140 544L141 542L143 547L147 548L144 550L141 546L139 548L138 546ZM166 533L170 530L169 532L172 531L173 534L173 537L170 538L171 536L168 536L169 534L166 535L166 533ZM106 490L108 488L111 489L110 491L113 492L112 495L111 496L112 494L109 495L110 492L106 490ZM4 531L6 526L11 525L8 529L4 531ZM32 382L37 383L37 387L34 386L32 382ZM127 535L128 533L130 532L133 534L132 537L127 535ZM44 551L46 548L52 552L46 553L44 551ZM58 286L64 286L65 289L63 290L58 286ZM6 500L4 508L2 504L1 503L6 500ZM92 481L92 475L96 476L97 478L94 477L93 479L94 483L92 481Z"/></defs><path d="M0 0H1056V637H0Z" fill="#0F4568"/><use href="#tr-k" fill="none" stroke="#165A83" stroke-width="92" stroke-linejoin="round"/><use href="#tr-k" fill="none" stroke="#125074" stroke-width="90" stroke-linejoin="round"/><use href="#tr-k" fill="none" stroke="#1C6D9A" stroke-width="62" stroke-linejoin="round"/><use href="#tr-k" fill="none" stroke="#165C85" stroke-width="60" stroke-linejoin="round"/><use href="#tr-k" fill="none" stroke="#2583B4" stroke-width="36" stroke-linejoin="round"/><use href="#tr-k" fill="none" stroke="#1B6B99" stroke-width="34" stroke-linejoin="round"/><use href="#tr-k" fill="none" stroke="#3BA6D6" stroke-width="16" stroke-linejoin="round"/><use href="#tr-k" fill="none" stroke="#2380AF" stroke-width="14" stroke-linejoin="round"/><use href="#tr-k" fill="none" stroke="#6FD3F2" stroke-width="4" stroke-linejoin="round"/>
+    <use href="#tr-k" fill="#071120"/><path d="M1038 389L1045 384L1045 381L1050 380L1047 372L1056 369L1056 391L1038 389ZM510 387L488 372L492 359L500 354L497 342L500 340L505 345L508 352L505 355L505 362L513 371L515 359L521 378L525 379L516 382L512 391L510 387ZM385 430L394 439L396 446L399 444L401 447L403 453L387 459L387 450L378 433L385 430ZM352 410L351 417L356 418L357 430L352 440L346 432L351 423L350 418L344 416L345 412L354 406L352 410ZM393 381L393 388L386 396L381 394L377 386L376 384L393 381ZM282 238L280 242L274 243L261 240L259 237L264 234L277 235L282 238Z" fill="#125074"/>
+    <path d="M196 214L268 148" stroke="#F4F8FC" stroke-width="1.2"/><circle cx="196" cy="214" r="4" fill="#F4F8FC"/>
+    <text class="n" x="672" y="96">38</text><text x="672" y="124">Black Sea</text>
+    <text class="n" x="316" y="112">61</text><text x="316" y="142">Marmara</text>
+    <text class="n" x="100" y="352">72</text><text x="100" y="382">Aegean</text>
+    <text class="n" x="334" y="522">71</text><text x="334" y="552">Mediterranean</text>
+  </svg>
+  <div>
+    <div class="dz">
+      <div><h3>Aegean</h3><span>Dentex</span><span>White grouper</span><span>Saddled seabream</span><span>White seabream</span></div>
+      <div><h3>Mediterranean</h3><span>Greater amberjack</span><span>Pink dentex</span><span>Dolphinfish</span><span>Barracuda</span></div>
+      <div><h3>Marmara</h3><span>Sea bass</span><span>Bluefish</span><span>Whiting</span><span>Turbot</span></div>
+      <div><h3>Black Sea</h3><span>Atlantic bonito</span><span>Horse mackerel</span><span>Anchovy</span><span>Turbot</span></div>
+    </div>
+  </div>
+  </div>
+  </div>
+</section>
+
+<!-- ═══ KAPANIŞ ═══ -->
+<section class="kapanis">
+  <canvas id="c-son" aria-hidden="true"></canvas>
+  <div class="w">
+    <h2>Don't leave your next trip to luck.</h2>
+    <p>Download it, tap your own spot and see what the engine makes of today. Every feature is free for the first 7 days.</p>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.meraloji.fish"><svg width="21" height="23" viewBox="0 0 24 26" aria-hidden="true"><path d="M2 1.4v23.2c0 .8.5 1.2 1.1.8l16.5-11.2c.5-.4.5-1 0-1.4L3.1.6C2.5.2 2 .6 2 1.4z" fill="currentColor"/></svg>Get it free on Google Play</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  <a class="kilit" href="/en/"><img src="/logo-mark.png" width="552" height="320" loading="lazy" alt="">Meraloji</a>
+  <nav>
+    <a href="/privacy.html">Privacy</a><a href="https://www.instagram.com/meraloji_fish_system/">Instagram</a>
+  </nav>
+  <p class="not">Android 7.0 or later. English, Turkish, Spanish, Greek.<br>© 2026 MERALOJİ F.I.S.H. Engine, meralojifishsystem@gmail.com</p>
+</div></footer>
+
+<div class="mob" id="mob"><a class="play" href="https://play.google.com/store/apps/details?id=com.meraloji.fish"><svg width="21" height="23" viewBox="0 0 24 26" aria-hidden="true"><path d="M2 1.4v23.2c0 .8.5 1.2 1.1.8l16.5-11.2c.5-.4.5-1 0-1.4L3.1.6C2.5.2 2 .6 2 1.4z" fill="currentColor"/></svg>Get it free on Google Play</a></div>
+
+<script>window.METIN = {"tur": ["Two-banded bream", "Sea bass", "Brown meagre", "Striped seabream"], "pencere": ["Dawn bite", "Dusk bite", "Daytime", "Night"], "eksen": ["Season", "Temperature", "Conditions", "Activity", "Triggers"], "radarNot": "Sample: two-banded bream, 07:00", "soguk": "Cold water", "sicak": "Warm water", "dar": "Whiting", "genis": "Mullet", "bugun": "Fish today", "kitap": "By the book"};</script>
+<script src="/ana/deniz.js?v=2"></script>
+<script src="/ana/sahne.js?v=2"></script>
+
+<script>
+    // ── SİTE SAYACI + PLAY KAYNAK ETİKETİ [2026-09-11] ───────────────────
+    // 1) Reklam bağlantısı ?utm_source=…&utm_campaign=… taşıyorsa değerler
+    //    Google Play bağlantılarına `referrer` olarak aktarılır; Play Console
+    //    kurulumu o kaynağa yazar. Etiket yoksa utm_source=meraloji.com —
+    //    siteden gelen kurulumlar yine diğer kaynaklardan ayrışır.
+    // 2) Ziyaret (oturum başına BİR kez) ve Play tıklaması /api/site-olay'a
+    //    gider. Yalnız sayı: çerez yok, kimlik yok (bkz. server.js SİTE SAYACI).
+    // fetch keepalive: Play'e geçerken sayfa kapansa da istek tamamlanır.
+    // sendBeacon KULLANILMADI — JSON gövdeli beacon Chrome'da reddediliyor.
+    // Her şey try içinde: ölçüm bozulsa bile butonlar çalışmaya devam eder.
+    (function () {
+        var PLAY = 'https://play.google.com/store/apps/details?id=com.meraloji.fish';
+        var temiz = function (v) { return String(v || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 40); };
+        var utm = {};
+        try {
+            var q = new URLSearchParams(location.search);
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+                var v = temiz(q.get(k));
+                if (v) utm[k] = v;
+            });
+            // Play'den geri dönen ya da sayfa içinde gezen ziyaretçi etiketini kaybetmesin
+            if (utm.utm_source) sessionStorage.setItem('mrj_utm', JSON.stringify(utm));
+            else utm = JSON.parse(sessionStorage.getItem('mrj_utm') || '{}');
+        } catch (e) { }
+
+        function olay(tur) {
+            try {
+                fetch('/api/site-olay', {
+                    method: 'POST', keepalive: true,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ olay: tur, kaynak: utm.utm_source || '', kampanya: utm.utm_campaign || '' })
+                }).catch(function () { });
+            } catch (e) { }
+        }
+
+        var ref = 'utm_source=' + (utm.utm_source || 'meraloji.com')
+                + '&utm_medium=' + (utm.utm_medium || 'web')
+                + '&utm_campaign=' + (utm.utm_campaign || 'anasayfa-en');
+        document.querySelectorAll('a[href="' + PLAY + '"]').forEach(function (a) {
+            a.href = PLAY + '&referrer=' + encodeURIComponent(ref);
+            a.addEventListener('click', function () { olay('play'); });
+        });
+
+        try {
+            if (!sessionStorage.getItem('mrj_ziyaret')) {
+                sessionStorage.setItem('mrj_ziyaret', '1');
+                olay('ziyaret');
+            }
+        } catch (e) { olay('ziyaret'); }
+    })();
+</script>
+
+<script>
+    // Servis çalışanı kaydı — KORUNMALI. Kayıt kalkarsa güncellenmiş sw.js
+    // hiç kurulmaz; eski kullanıcı eski önbellekteki sayfayı görmeye devam eder.
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/sw.js').catch(function () { });
+        });
+    }
+</script>
+</body>
+</html>
