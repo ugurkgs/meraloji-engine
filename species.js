@@ -83,7 +83,7 @@ const SPECIES_DB = {
         sstTrendPref: "COOLING",
         regions: ["MARMARA", "EGE", "KARADENİZ", "AKDENİZ"],
         depth: { min: 1, opt: 8, max: 40 },
-        advice: { bait: "Yaprak Zargana, İstavrit Fleto", lure: "Kaşık, Ağır Rapala, Poşhter", rig: "Uzun Olta, Mantarlı Çinekop, Hırsızlı Zoka", hook: "1 - 4/0 Uzun Pala + Çelik Tel", baitEn: "Garfish fillet, horse mackerel fillet", baitEl: "Garfish fillet, horse mackerel fillet", baitEs: "Garfish fillet, horse mackerel fillet", lureEn: "Metal spoon, heavy Rapala, feathered jig", lureEl: "Metal spoon, heavy Rapala, feathered jig", lureEs: "Cuchara metálica, Pesado Rapala, feathered Jig", rigEn: "Long trace, float rig, sabiki", rigEl: "Long trace, float rig, sabiki", rigEs: "Bajo de línea largo, Aparejo de flotador, Sabiki", hookEn: "1 - 4/0 long shank + wire trace", hookEl: "1 - 4/0 long shank + wire trace", hookEs: "1 - 4/0 Pata larga + wire trace" },
+        advice: { bait: "Yaprak Zargana, İstavrit Fleto", lure: "Kaşık, Ağır Rapala, Poşhter", rig: "Uzun Olta, Mantarlı Çinekop, Hırsızlı Zoka", hook: "1 - 4/0 Uzun Pala + Çelik Tel", baitEn: "Garfish fillet, horse mackerel fillet", baitEl: "Φιλέτο ζαργάνας, φιλέτο σαφριδιού", baitEs: "Filete de aguja, filete de jurel", lureEn: "Metal spoon, heavy Rapala, feathered jig", lureEl: "Metal spoon, heavy Rapala, feathered jig", lureEs: "Cuchara metálica, Pesado Rapala, feathered Jig", rigEn: "Long trace, float rig, sabiki", rigEl: "Long trace, float rig, sabiki", rigEs: "Bajo de línea largo, Aparejo de flotador, Sabiki", hookEn: "1 - 4/0 long shank + wire trace", hookEl: "1 - 4/0 long shank + wire trace", hookEs: "1 - 4/0 Pata larga + wire trace" },
         legalSize: "18 cm", legalSizeEn: "18 cm", legalSizeEs: "18 cm", legalSizeEl: "18 εκ.",
         note: "20 cm altındakilerin (defne yaprağı) bırakılması önerilir; yasal alt boy 18 cm. Çelik tel zorunlu — keskin dişler misina keser.", noteEn: "Releasing fish under 20cm is recommended (legal minimum 18cm). Wire trace essential.", noteEl: "Συνιστάται η απελευθέρωση ψαριών κάτω των 20 εκ. (νόμιμο ελάχιστο 18 εκ.). Απαραίτητο συρμάτινο παράμαλλο.", noteEs: "Se recomienda soltar los ejemplares de menos de 20 cm (talla mínima legal 18 cm). Imprescindible el bajo de acero."
     },
@@ -1019,7 +1019,7 @@ const SPECIES_DB = {
         peakHours: "DAY", peakHoursDesc: "Sabah/Akşam", peakHoursDescEn: "Morning/Evening", peakHoursDescEl: "Morning/Evening", peakHoursDescEs: "Durante el día",
         tempRange: { min: 8, opt: 16, max: 22 },
         seasons: { winter: 0.85, spring: 0.40, summer: 0.35, autumn: 0.90 },  // [2026-08-29] ilkbahar zirvesi -> sonbahar. Eski deger ilkbahari 0.85 ile en yuksek yapiyordu; ilkbahar-yaz uskumrunun GOC ve UREME donemi. Kaynaklar (av takvimi + tuketim takvimi) Eylul-Subat'i isaret ediyor.
-        monthlyActivity: [0.55, 0.5, 0.7, 0.85, 0.9, 0.4, 0.3, 0.35, 0.6, 0.8, 0.75, 0.6],
+        monthlyActivity: [0.75, 0.65, 0.45, 0.35, 0.30, 0.25, 0.25, 0.35, 0.80, 0.95, 0.90, 0.80],  // [2026-12-28] ilkbahar zirvesi kaldırıldı, Eylül-Şubat yüksek (sahip onayı). 29 Ağu seasons düzeltmesi takvim öncelikli olduğu için ÖLÜ kalmıştı. Kaynak: FAO W5020E + Öztürk & Öztürk 1996 — Marmara'da kışlar, Mart-Mayıs yumurtlayıp Karadeniz'e çıkar, Ekim-Kasım döner; sahibin kaynağı Eylül-Şubat verimli, Mart-Ağustos göç/üreme.
         activity: "DAY",
         pressureSensitivity: 0.5,
         wavePref: 0.4, clarityPref: "CLEAR",
@@ -1587,7 +1587,7 @@ const SPECIES_DB = {
         peakHours: "DAWN_DUSK", peakHoursDesc: "Sabah-Akşam", peakHoursDescEn: "Morning-Evening", peakHoursDescEl: "Morning-Evening", peakHoursDescEs: "Amanecer y atardecer",
         tempRange: { min: 14, opt: 20, max: 26 },
         seasons: { winter: 0.35, spring: 0.60, summer: 0.80, autumn: 0.90 },
-        monthlyActivity: [0.3, 0.25, 0.45, 0.6, 0.75, 0.85, 0.9, 0.95, 0.9, 0.8, 0.55, 0.35],
+        monthlyActivity: [0.35, 0.30, 0.30, 0.30, 0.30, 0.35, 0.45, 0.70, 0.90, 0.95, 0.85, 0.50],  // [2026-12-28] zirve Haziran-Eylül -> Eylül-Kasım (sahip onayı). Eski dizi 18 Mart ilk yüklemeden, kaynaksız; Temmuz tekneden Ekim'i geçiyordu. Kaynak: Öztürk & Öztürk 1996 (CIESM, Özarslan 1974) — lüfer Boğaz'dan güneye Ağustos-Ekim döner, yaz yavrusu çinekop sonbaharda Marmara'ya iner. Lüferden (zirve Ekim-Kasım) bir adım önce yükselir, shoreMonths (Ağu-Kas) ile uyumlu.
         activity: "CREPUSCULAR",
         pressureSensitivity: 0.5,
         wavePref: 0.5, clarityPref: "MODERATE",
