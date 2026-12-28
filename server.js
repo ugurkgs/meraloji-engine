@@ -1000,6 +1000,28 @@ function getLang(req) {
 }
 function i18n(lang) { return SERVER_i18n[lang] || SERVER_i18n.tr; }
 
+// [2026-12-28] ANALİZ ÖNBELLEĞİ DİLE GÖRE AYRI. Eskiden anahtar yalnız hücre + saatti:
+// 1,1 km hücreyi ilk kim hangi dilde isterse, 3 saat boyunca o hücreye gelen HERKES
+// tür adı, yem, not ve boyu o dilde alıyordu (canlıda ölçüldü: önce lang=en, sonra
+// lang=tr → ikisi de İngilizce). Artık anahtarın sonunda dil var.
+// DIŞ İSTEK ARTMAZ: ikinci dil yalnız hesabı yeniden yapar; hava/deniz (raw_weather_/
+// raw_marine_), uydu SST, klorofil, dip, açık su, model yayılımı kendi önbelleğinden
+// gelir; kıyı→deniz kaydırması da hücre başına önbellekte (snap_v1_). getLang yalnız
+// 4 dil döndürür, anahtar sayısı en çok 4 katına çıkabilir (pratikte çoğu hücre TR).
+const ANALIZ_DILLERI = Object.keys(SERVER_i18n);
+function analizAnahtari(gLat, gLon, saat, lang) {
+    return `forecast_v24_${gLat}_${gLon}_h${saat}_${lang}`;
+}
+/** Dilden bağımsız okuyanlar için (av kaydı koşulları, bayat yedek): önce istenen dil. */
+function analizHerhangiDilde(gLat, gLon, saat, oncelik) {
+    for (const l of [oncelik, ...ANALIZ_DILLERI]) {
+        if (!l) continue;
+        const v = cache.get(analizAnahtari(gLat, gLon, saat, l));
+        if (v) return v;
+    }
+    return undefined;
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 // LOG DÜZENİ — temiz "kullanıcı hikâyesi" + gürültü filtresi
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1167,7 +1189,14 @@ function tavsiye(fish, field, lang) {
 }
 // [2026-12-28] Boy metni kullanıcının dilinde (legalSizeEn/Es/El zaten vardı ama
 // sunucu her dile Türkçe gönderiyordu). Alan yoksa eskisi gibi undefined kalır.
+// [2026-12-28] Avı yasak türde (protected) boy yerine HER türde aynı metin gider
+// (sahip isteği): eskiden fish-search null yolluyordu, satır boş kalıyordu; türlerin
+// kendi metinleri de farklıydı (YASAK / AVI YASAK / Avı yasak / hiç yok).
+// 4.5.3 (51) ve 5.2.0 (52) sayı olmayan metni olduğu gibi gösteriyor (MainActivity).
 function boyMetni(fish, lang) {
+    // Sabit fonksiyonun İÇİNDE: tools/motor.js fonksiyonları tek tek söküyor.
+    const AVI_YASAK = { tr: 'Avı yasak', en: 'Fishing banned', es: 'Pesca prohibida', el: 'Απαγορεύεται η αλιεία' };
+    if (fish.protected === true) return AVI_YASAK[lang] || AVI_YASAK.tr;
     return fish.legalSize == null ? fish.legalSize : getLoc(fish, 'legalSize', lang);
 }
 
@@ -2766,6 +2795,18 @@ function refreshSatelliteSSTInBackground(lat, lon, logUser = null, forecastCache
                         cache.del(forecastCacheKey);
                         console.log(`[SST-BG] forecast önbelleği düşürüldü: ${forecastCacheKey} — sonraki istek uydu SST ile üretilecek`);
                     }
+                    // [2026-12-28] Anahtar dille bitiyorsa aynı hücre-saatin öbür dilleri de
+                    // aynı SST'siz veriden üretildi; aynı kuralla (yalnız satelliteSst:false) düşür.
+                    const _dilEki = forecastCacheKey.match(/_(tr|en|es|el)$/);
+                    if (_dilEki) {
+                        const _kok = forecastCacheKey.slice(0, -_dilEki[0].length);
+                        for (const l of ANALIZ_DILLERI) {
+                            const k = `${_kok}_${l}`;
+                            if (k === forecastCacheKey) continue;
+                            const c = cache.get(k);
+                            if (c && c.dataQuality && c.dataQuality.satelliteSst === false) cache.del(k);
+                        }
+                    }
                 }
             }
         })
@@ -3201,7 +3242,10 @@ const anonFreeIpCache = new NodeCache({ stdTTL: 86400 });
 // seyrekleşmesini izle. Seyrekleştiyse bu sayı 30'a döner — kötüye kullanıma
 // karşı asıl gerekçe hâlâ geçerli. Seyrekleşmediyse gerçek kötüye kullanım
 // var demektir, o zaman ayrı bakılır.
-const ANON_FREE_IP_DAILY_MAX = 100;
+//
+// [2026-12-28] 100 → 30, sahip onayı. 4.5.1 ve sonrası favorilerde kimlik
+// doğrulamalı çağrı kullanıyor; köprüye gerek kalmadı.
+const ANON_FREE_IP_DAILY_MAX = 30;
 
 // ── TEKRAR DENEMESİ HAKKI (source=retry) ─────────────────────────────────
 // [2026-08-22 açık · 2026-08-23 kapatıldı]
@@ -8197,10 +8241,40 @@ function veriKaynagiKapisi(data, istemciSurumu) {
     return kalan;
 }
 
-function applySanitization(data, isProUser) {
+/**
+ * Yanıtın son süzgeci. PRO / deneme / hediye / anonFree → gövde OLDUĞU GİBİ gider.
+ * @param secenek  isteğe bağlı; secenek.widget: istek ana ekran widget'ından mı (source=widget)
+ */
+function applySanitization(data, isProUser, secenek) {
     if (isProUser) {
         return { ...data, isPro: true };
     }
+
+    // [2026-12-28] SAATLİK DİZİ + ANLIK PRO ALANLARI KAPANDI.
+    // Üst düzeydeki basınç/oksijen sıfırlanıyordu ama 24 saatlik dizinin her saatinde
+    // skor, basınç, oksijen, akıntı… açık gidiyordu; uygulamada hepsi PRO kilidinin
+    // arkasında, yanıtı doğrudan okuyan biri bedava alıyordu.
+    //
+    // ACİL GERİ DÖNÜŞ: Render'da UCRETSIZ_SIKI_SUZGEC=false → bu kurallar hiç çalışmaz,
+    // davranış birebir eskisi olur. Kod göndermek gerekmez. Ayar yoksa süzgeç AÇIK.
+    //
+    // NEDEN 0 DEĞİL null: 0 geçerli bir ölçümdür ("0 km/h"). 4.5.0, 4.5.1, 4.5.3 ve
+    // 5.2.0 kaynağında bu alanların okumaları null korumalı. Alan SİLİNMEZ, dizi
+    // uzunluğu DEĞİŞMEZ.
+    //
+    // Sabitler fonksiyonun İÇİNDE: tools/kontrol-veri-sizintisi.js fonksiyonu tek
+    // başına söküp çalıştırıyor.
+    const siki = process.env.UCRETSIZ_SIKI_SUZGEC !== 'false';
+    // Saatlik dizi BEYAZ LİSTE: motora yeni alan eklenirse kendiliğinden KAPALI başlar.
+    const SAATLIK_ACIK = new Set([
+        'hourOffset', 'time',              // Fırtına Arkası kartı 0. saatin zamanını okuyor
+        'cape', 'capeAlert',               // fırtına güvenlik uyarısı
+        'hasActiveFish',                   // var/yok bayrağı, sayı taşımaz
+        'cloud', 'visibility', 'windGust'  // bulut/görüş/hamle bu turda dokunulmadı
+    ]);
+    const GUN_VE_ANLIK_KAPALI = ['chlorophyll', 'thermoclineDepth', 'currentDirection',
+        'swellDirection', 'swellPeriod'];
+    const kapat = (o, alanlar) => { for (const a of alanlar) if (a in o) o[a] = null; };
 
     const sanitizedForecast = data.forecast ? data.forecast.map(day => {
         const base = { ...day };
@@ -8210,6 +8284,8 @@ function applySanitization(data, isProUser) {
         base.current = 0; base.swellHeight = 0; base.precipProb = 0;
         base.hourlyScores = [];
         base.activityWindows = null;
+        // Anlıkta kapatılan klorofil/termoklin/yönler bugünün gününde de aynen duruyor.
+        if (siki) kapat(base, GUN_VE_ANLIK_KAPALI);
 
         base.fishList = day.fishList.slice(0, 3).map(f => ({
             key: f.key, name: f.name, icon: f.icon, score: f.score, // Balık skorunu göster
@@ -8234,6 +8310,24 @@ function applySanitization(data, isProUser) {
         // Teknik metrikleri sıfırla (Temel metrikler açık kalır: temp, airTemp, wave, wind)
         base.oxygen = 0; base.upwelling = 0; base.clarity = 0;
         base.salinity = 0; base.pressure = 0; base.current = 0;
+
+        if (siki) {
+            kapat(base, [...GUN_VE_ANLIK_KAPALI, 'precipProb', 'pressureChange', 'activityWindows']);
+            // ⚠ WIDGET İSTİSNASI: ana ekran widget'ında PRO kilidi yok ve null'ı "0.0 m"
+            // diye YAZIYOR (WidgetUpdateWorker: optDouble(.., 0)). Seçtiği kutuda sahte
+            // "ölü dalga yok" görmesin diye bu İKİ anlık değer widget isteğinde kalır.
+            // Yeni APK'da widget kilidi gelince istisna kaldırılmalı.
+            if (!(secenek && secenek.widget)) kapat(base, ['tide', 'swellHeight']);
+            if ('hourlyScores' in base) base.hourlyScores = [];
+            if (Array.isArray(base.pressureSeries)) base.pressureSeries = base.pressureSeries.map(() => null);
+            if (Array.isArray(base.hourlyTimeline)) {
+                base.hourlyTimeline = base.hourlyTimeline.map(saat => {
+                    const o = {};
+                    for (const a of Object.keys(saat)) o[a] = SAATLIK_ACIK.has(a) ? saat[a] : null;
+                    return o;
+                });
+            }
+        }
 
         // ┌─ ÖZEL UYARILAR — PRO KAPISI [2026-09-01] ──────────────────────────┐
         // │ SIZINTIYDI. `{ ...data.instant }` bir YÜZEYSEL KOPYA; teknik       │
@@ -8429,7 +8523,7 @@ app.get('/api/forecast', async (req, res) => {
         // hava/uydu verisiyle karşılaştırılsın diye; önbellek anahtarı kipe göre ayrılır.
         const _dipKip = (process.env.ALLOW_UNVERIFIED_PURCHASES === 'true'
             && ['kapali', 'tam', 'temkinli'].includes(req.query.dipKip)) ? req.query.dipKip : null;
-        const cacheKey = `forecast_v24_${gLat}_${gLon}_h${clickHour}` + (_dipKip ? `_dip${_dipKip}` : '');
+        const cacheKey = analizAnahtari(gLat, gLon, clickHour, lang) + (_dipKip ? `_dip${_dipKip}` : '');
         const cachedData = cache.get(cacheKey);
 
         // [GÜVENLİK - Y1] anonFree yalnızca GERÇEKTEN anonim (giriş yapmamış) istemcide
@@ -8526,7 +8620,7 @@ app.get('/api/forecast', async (req, res) => {
             if (!isRetry) retryHakkiAc(_kimlik, _hucre, data);
             const cikti = applySanitization(
                 guvenKapisi(veriKaynagiKapisi(saatNedenKapisi(ruzgarKalkaniKapisi(ozelUyariKapisi(listeyiSurumeGoreKes(data, _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum),
-                isProUser);
+                isProUser, { widget: req.query.source === 'widget' });
             // [2026-08-24] DENEME DURUMU ARTIK İSTEMCİYE BİLDİRİLİYOR.
             //
             // SORUN: deneme kullanıcısı `isPro:true` alıyordu (6064: isProUser =
@@ -8633,7 +8727,7 @@ app.get('/api/forecast', async (req, res) => {
                       + ` bayrak=${icBayrak ? 'acik' : 'KAPALI'}`
                       + ` surum=${icSurum === null ? 'YOK' : icSurum}(>=${INLAND_HAVA_MIN_SURUM}? ${icSurumYeter ? 'evet' : 'HAYIR'})`
                       + ` baslik=${JSON.stringify(req.headers['x-app-version'] || null)}`);
-            const icKey = `inland_v2_${icKapi}_${gLat}_${gLon}_h${clickHour}`;
+            const icKey = `inland_v2_${icKapi}_${gLat}_${gLon}_h${clickHour}_${lang}`;   // [2026-12-28] dil ayrı
             let icYanit = cache.get(icKey);
             if (!icYanit) {
                 icYanit = await icBolgeYaniti(lat, lon, gLat, gLon, lang,
@@ -8689,7 +8783,9 @@ app.get('/api/forecast', async (req, res) => {
                 ? Promise.resolve(cache.get(`raw_marine_${gLat}_${gLon}`))
                 : deduplicatedFetch(`m_${gLat}_${gLon}`, () => queuedFetch(marineUrl)),
             skipBathymetry ? Promise.resolve(null) : fetchBathymetry(lat, lon, 4500).catch(() => null),
-            chlFromCache ? Promise.resolve(chlFromCache) : fetchChlorophyll(lat, lon).catch(() => null),
+            chlFromCache ? Promise.resolve(chlFromCache)
+                : cache.get(`plankton_yok_${gLat}_${gLon}`) ? Promise.resolve(null)   // [2026-12-28] bkz. aşağı
+                : fetchChlorophyll(lat, lon).catch(() => null),
             fetchSatelliteSST(lat, lon, logUser).catch(() => null),
             fetchSubstrate(lat, lon, false, logUser, _dipKip).catch(() => null),
             fetchModelYayilimi(parseFloat(lat), parseFloat(lon)).catch(() => null)   // [2026-10-25] tahmin güveni
@@ -8731,7 +8827,7 @@ app.get('/api/forecast', async (req, res) => {
             let staleSaat = null;
             for (let geri = 0; geri < 24; geri++) {
                 const h = (clickHour - geri + 24) % 24;
-                const bulunan = cache.get(`forecast_v24_${gLat}_${gLon}_h${h}`);
+                const bulunan = analizHerhangiDilde(gLat, gLon, h, lang);   // önce aynı dil
                 if (bulunan) { staleData = bulunan; staleSaat = h; break; }
             }
             if (staleData) {
@@ -8778,13 +8874,21 @@ app.get('/api/forecast', async (req, res) => {
 
         // Klorofil + SST — artık yukarıda paralel Promise.all içinde çekildi
         let chlorophyllData = chlorophyllDataPre || null;
-        if (chlorophyllData && db && !chlFromCache) {
-            // Yeni çekildi — Firestore'a kaydet (fire-and-forget)
+        if (chlorophyllData && !chlFromCache) {
+            // Yeni çekildi — RAM'e yaz; Firestore varsa oraya da (fire-and-forget).
+            // [2026-12-28] RAM yazımı db'ye bağlı değil: canlıda db hep var (davranış aynı);
+            // db'siz yerel sunucuda her istek klorofili yeniden çekiyordu ve dış istek
+            // ölçümünü bozuyordu (analiz önbelleği dile göre ayrılınca fark edildi).
             const chlCacheKey = `plankton_${parseFloat(lat).toFixed(1)}_${parseFloat(lon).toFixed(1)}`;
-            db.collection('planktonCache').doc(chlCacheKey)
+            if (db) db.collection('planktonCache').doc(chlCacheKey)
                 .set({ result: chlorophyllData, savedAt: Date.now() }).catch(() => { });
             planktonMemoryCache.set(chlCacheKey, chlorophyllData); // RAM'e de yaz
         }
+        // [2026-12-28] Boş klorofil sonucu da hücre başına 3 saat hatırlanır. Eskiden hücrenin
+        // bütün yanıtı 3 saat saklandığı için boş sonuç zaten tekrar sorulmuyordu; analiz önbelleği
+        // dile göre ayrılınca ikinci dil (kara/bulutlu noktada) NOAA + Copernicus'a ~20 istek
+        // daha atıyordu. Aynı hücre, aynı süre → davranış eskisinin karşılığı.
+        if (!chlorophyllData && !chlFromCache) cache.set(`plankton_yok_${gLat}_${gLon}`, true, 10800);
         const chlorophyll = chlorophyllData?.chlorophyll ?? null;
 
         // SST — paralel fetch sonucu (sstSatPre)
@@ -8871,11 +8975,18 @@ app.get('/api/forecast', async (req, res) => {
         let snapInfo = null;
         if (isLand && landReason === 'CERTAIN_LAND') {
             try {
-                const snap = await findNearestSeaPoint(lat, lon);
+                // [2026-12-28] Sonuç hücre başına 3 saat saklanır: analiz önbelleği dile
+                // göre ayrıldığı için aynı hücreye ikinci dilde gelen istek kaydırmayı
+                // (EMODnet taraması + Open-Meteo deniz isteği) yeniden yapmasın. Hücre
+                // paylaşımı eskisiyle aynı: önceden de hücrenin ilk yanıtı herkese gidiyordu.
+                const _snapKey = `snap_v1_${gLat}_${gLon}`;
+                const _snapHit = cache.get(_snapKey);
+                const snap = _snapHit ? _snapHit.snap : await findNearestSeaPoint(lat, lon);
                 if (snap) {
                     // Snap noktasının marine verisini çek — past_days=7 (tempShock için)
                     const snapMarineUrl = omKey(`https://${OM_MARINE_HOST}/v1/marine?latitude=${snap.lat}&longitude=${snap.lon}&daily=wave_height_max&hourly=sea_level_height_msl,wave_height,wave_period,wave_direction,wind_wave_height,swell_wave_height,swell_wave_period,swell_wave_direction,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&past_days=7&timezone=auto`);
-                    const snapMarine = await safeFetchJSON(snapMarineUrl, 10000);
+                    const snapMarine = (_snapHit && _snapHit.snapMarine) ? _snapHit.snapMarine : await safeFetchJSON(snapMarineUrl, 10000);
+                    if (!_snapHit && snapMarine && !snapMarine.error) cache.set(_snapKey, { snap, snapMarine }, 10800);
 
                     // Marine verisi geçerliyse snap'i uygula
                     const snapWaves = snapMarine?.hourly?.wave_height?.filter(v => v !== null && v !== undefined) || [];
@@ -10784,7 +10895,7 @@ app.get('/api/fish-search', async (req, res) => {
                     rig: tavsiye(fish, 'rig', lang),
                     hook: tavsiye(fish, 'hook', lang),
                 },
-                legalSize: isProtected ? null : boyMetni(fish, lang),
+                legalSize: boyMetni(fish, lang),   // avı yasaksa "Avı yasak" (bkz. boyMetni)
                 isProtected: isProtected,
                 note: getLoc(fish, 'note', lang),
                 peakHoursDesc: getLoc(fish, 'peakHoursDesc', lang),
@@ -12879,10 +12990,8 @@ async function warmCacheForSpot(lat, lon) {
     const lonF = parseFloat(lon).toFixed(4);
     const { gLat, gLon } = snapToGrid(lat, lon);
     const clickHour = new Date().getHours();
-    const cacheKey = `forecast_v24_${gLat}_${gLon}_h${clickHour}`;
-
-    // Zaten cache'de varsa tekrar çekme
-    if (cache.get(cacheKey)) return;
+    // Zaten cache'de varsa tekrar çekme (dil fark etmez — ham veri ortak)
+    if (analizHerhangiDilde(gLat, gLon, clickHour)) return;
 
     try {
         const weatherUrl = omKey(`https://${OM_HOST}/v1/forecast?latitude=${latF}&longitude=${lonF}&daily=temperature_2m_max,wind_speed_10m_max,wind_direction_10m_dominant&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,surface_pressure,cloud_cover,precipitation,uv_index,cape,wind_gusts_10m,precipitation_probability,weather_code,visibility&past_days=1&timezone=auto`);
@@ -14538,8 +14647,9 @@ app.post('/api/catch-report', async (req, res) => {
         // anahtar değişir. Bu yüzden bir önceki saate de bakılıyor.
         const suSaat = new Date().getHours();
         const oncekiSaat = (suSaat + 23) % 24;
-        let cached = cache.get(`forecast_v24_${gLat}_${gLon}_h${suSaat}`);
-        if (!cached) cached = cache.get(`forecast_v24_${gLat}_${gLon}_h${oncekiSaat}`);
+        // [2026-12-28] Anahtar dile göre ayrıldı; koşullar sayısal, hangi dil olursa olsun.
+        let cached = analizHerhangiDilde(gLat, gLon, suSaat);
+        if (!cached) cached = analizHerhangiDilde(gLat, gLon, oncekiSaat);
 
         // Önbellek ıskası mümkün: Render yeniden başlar (RAM uçar) ya da uydu
         // SST arkadan gelince kayıt bilerek düşürülür (~1775). ISKA KAYBI DEĞİL:

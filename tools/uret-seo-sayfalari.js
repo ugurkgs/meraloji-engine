@@ -77,11 +77,11 @@ const KATEGORI = {
 // Tür anahtarı (species.js'teki kayıt nesnesinden). Yardımcılar yalnız s alıyor.
 const ANAHTAR = new Map(Object.entries(S).map(([k, s]) => [s, k]));
 
-// Takvimi gözden geçirilene kadar sayfada 12 aylık takvim yerine eski mevsim
-// verisi kullanılan türler (sahip, 28 Ara 2026). Motordaki takvime dokunulmaz.
-// çinekop: takvim zirvesi Haziran–Eylül, balıkçı bilgisi ve mevsim verisi sonbahar.
-// uskumru: takvim zirvesi Nisan-Mayıs + Ekim, mevsim verisi sonbahar (sahip, 28 Ara).
-const TAKVIM_KULLANMA = new Set(['cinekop', 'uskumru']);
+// Sayfada 12 aylık takvim yerine eski mevsim verisi kullanılacak türler.
+// 28 Ara 2026: çinekop ve uskumru burada geçici duruyordu; takvimleri motorda
+// Eylül-Kasım zirvesine düzeltilince çıkarıldı. Takvimi şüpheli yeni bir tür
+// olursa buraya eklenir (motordaki takvime dokunulmaz).
+const TAKVIM_KULLANMA = new Set([]);
 
 /** 12 aylık etkinlik takvimi geçerliyse dizi, değilse null. */
 function aylikTakvim(s) {
