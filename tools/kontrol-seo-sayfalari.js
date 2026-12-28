@@ -50,6 +50,10 @@ console.log('\n── yapı ─────────────────�
 
     const langYok = sayfalar.filter(s => !s.h.includes('<html lang="tr">'));
     ol('dil etiketi tr', langYok.length === 0);
+
+    const sayacYok = sayfalar.filter(s => !s.h.includes('<script src="/sayac.js?v='));
+    ol('site sayacı her sayfada yüklü', sayacYok.length === 0,
+        sayacYok.slice(0, 3).map(s => s.f).join(', '));
 }
 
 // ── 2) Meta uzunlukları ─────────────────────────────────────────────────────

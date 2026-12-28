@@ -1401,6 +1401,8 @@ try {
 //
 // Açmak için: ilgili bayrağı true yap. Başka hiçbir yere dokunmak gerekmez.
 // Eski dokümanlar Firestore'da duruyor; silmek ayrı bir karar.
+// [2026-12-28] DURUM: ISTATISTIK_SITE yeniden AÇIK (14 Ara 2026) ve bütün site
+// sayfalarını sayıyor; yukarıdaki "üçü de kapalı" yalnız öteki ikisi için geçerli.
 const ISTATISTIK_AVMODU = false;
 const ISTATISTIK_GUNLUK = false;
 const ISTATISTIK_SITE   = true;    // [2026-12-14] yeniden açıldı — sahip site ziyaret + Play tıklamasını görmek istedi
@@ -1546,7 +1548,13 @@ app.use(express.static(publicPath, { extensions: ['html'] }));
 //     kaynak.<utm_source>.{ziyaret,play}
 //     kampanya.<utm_campaign>.{ziyaret,play}
 //     saat.<00-23>                   → ziyaretlerin Türkiye saatine dağılımı
-// Okumak için: node tools/site-sayac.js
+//     sayfa.<ad>.{goruntu,play}      → [2026-12-28] sayfa sayfa; goruntu =
+//                                      o sayfayı açan oturum sayısı
+// Gönderen: public/sayac.js (ana sayfalar, balık sayfaları, nedir,
+// nasil-calisir, pricing). 28 Ara 2026'ya kadar yalnız ana sayfalar vardı.
+// Olaylar: ziyaret (oturumun ilk sayfası), sayfa (aynı oturumda sonraki
+// sayfalar; ziyaret toplamını ARTIRMAZ), play.
+// Okumak için: /yonetim sayfası ya da node tools/site-sayac.js
 //
 // NEDEN LİMİTER'IN ÖNÜNDE: /api/ limiter'ı (IP başına 15 dk'da 100) uygulamanın
 // kendi istekleriyle PAYLAŞILIYOR. Paylaşımlı mobil IP (CGNAT) arkasında
@@ -1561,19 +1569,29 @@ app.use(express.static(publicPath, { extensions: ['html'] }));
 // bağımsız: gün başına en fazla ~288. BEDELİ: deploy/yeniden başlatmada son
 // ≤5 dakikanın sayısı kaybolur. Pazarlama sayacı için kabul edilebilir.
 //
-// ŞİŞİRMEYE KARŞI: IP başına günde 20 olay; fazlası sessizce 204 alır ve
-// sayılmaz. Tarayıcı ziyareti oturum başına bir kez gönderiyor, yani gerçek
-// bir ziyaretçi bu tavana yaklaşmaz. Tarayıcı taklidi yapan bot adları
+// ŞİŞİRMEYE KARŞI: IP başına günde 60 olay; fazlası sessizce 204 alır ve
+// sayılmaz. Tarayıcı her sayfayı oturum başına bir kez gönderiyor, yani gerçek
+// bir ziyaretçi bu tavana yaklaşmaz. (28 Ara 2026'da 20'den çıkarıldı: balık
+// sayfaları eklendi, birkaç tür gezen kişi 20'yi doldurabilirdi.) Tarayıcı taklidi yapan bot adları
 // (bot, crawl, spider, headless…) hiç sayılmıyor.
 //
 // Kaynak/kampanya adları süzülüyor (küçük harf, [a-z0-9_-], ≤32) ve günde
 // en fazla 40 farklı ad tutuluyor, fazlası "diger"e düşüyor — rastgele
 // utm_source gönderip dokümanı şişirmek mümkün olmasın.
 const siteSayacIpCache = new NodeCache({ stdTTL: 86400, checkperiod: 3600 });
-const SITE_SAYAC_IP_GUNLUK = 20;
+const SITE_SAYAC_IP_GUNLUK = 60;
 const SITE_SAYAC_AD_TAVANI = 40;
+// Sayılan sayfaların tam listesi; dışındaki ad "diger" olur (uç herkese açık,
+// uydurma sayfa adlarıyla doküman şişirilemesin). Balıklar diskten okunur ki
+// yeni tür sayfası eklenince burası unutulmasın.
+const SITE_SAYAC_SAYFALAR = new Set(['anasayfa', 'en', 'balik', 'nedir', 'nasil-calisir', 'pricing']);
+try {
+    for (const f of fs.readdirSync(path.join(publicPath, 'balik')))
+        if (f.endsWith('.html') && f !== 'index.html') SITE_SAYAC_SAYFALAR.add('balik-' + f.slice(0, -5));
+} catch (e) { /* klasör yoksa balık sayfaları "diger" sayılır */ }
+const siteSayacBos = () => ({ ziyaret: 0, play: 0, kaynak: {}, kampanya: {}, saat: {}, sayfa: {} });
 const SITE_SAYAC_BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|curl|wget|python-requests/i;
-let siteSayacTampon = {};   // { '2026-09-11': { ziyaret, play, kaynak:{}, kampanya:{}, saat:{} } }
+let siteSayacTampon = {};   // { '2026-09-11': { ziyaret, play, kaynak:{}, kampanya:{}, saat:{}, sayfa:{} } }
 
 function siteSayacTrZaman() {
     // Türkiye yaz/kış saati uygulamıyor (2016'dan beri sabit UTC+3).
@@ -1603,10 +1621,10 @@ function siteSayacIp(req) {
 app.post('/api/site-olay', (req, res) => {
     // Her durumda 204: sayfa cevabı beklemiyor, hata bile ziyaretçiyi etkilemesin.
     res.status(204).end();
-    if (!ISTATISTIK_SITE) return;   // [2026-09-13] kapalı — bkz. bayrak açıklaması
+    if (!ISTATISTIK_SITE) return;   // bkz. bayrak açıklaması
     try {
         const olay = req.body && req.body.olay;
-        if (olay !== 'ziyaret' && olay !== 'play') return;
+        if (olay !== 'ziyaret' && olay !== 'play' && olay !== 'sayfa') return;
         if (SITE_SAYAC_BOT.test(String(req.headers['user-agent'] || ''))) return;
 
         const { gun, saat } = siteSayacTrZaman();
@@ -1615,8 +1633,18 @@ app.post('/api/site-olay', (req, res) => {
         if (kullanilan >= SITE_SAYAC_IP_GUNLUK) return;
         siteSayacIpCache.set(ipAnahtar, kullanilan + 1);
 
-        const t = siteSayacTampon[gun] || (siteSayacTampon[gun] =
-            { ziyaret: 0, play: 0, kaynak: {}, kampanya: {}, saat: {} });
+        const t = siteSayacTampon[gun] || (siteSayacTampon[gun] = siteSayacBos());
+
+        // Önbellekteki eski ana sayfa `sayfa` alanı göndermez; o zaman yalnız
+        // toplamlar artar, sayfa tablosuna yazılmaz.
+        const hamSayfa = req.body.sayfa;
+        if (typeof hamSayfa === 'string' && hamSayfa) {
+            const ad = SITE_SAYAC_SAYFALAR.has(hamSayfa) ? hamSayfa : 'diger';
+            const s = t.sayfa[ad] || (t.sayfa[ad] = { goruntu: 0, play: 0 });
+            if (olay === 'play') s.play++; else s.goruntu++;
+        }
+        if (olay === 'sayfa') return;   // aynı oturumun sonraki sayfası, yeni ziyaret değil
+
         const adSec = (harita, ad) => (ad in harita || Object.keys(harita).length < SITE_SAYAC_AD_TAVANI)
             ? ad : 'diger';
         const kaynak   = adSec(t.kaynak,   siteSayacAd(req.body.kaynak, 'dogrudan'));
@@ -1644,7 +1672,7 @@ async function siteSayacYaz() {
         // BOŞ HARİTA GÖNDERİLMEZ: merge:true boş bir haritayı "yaprak alan" sayıp
         // mevcut haritanın YERİNE koyar. Dilimde yalnız play olduysa `saat: {}`
         // o günün bütün saat dağılımını silerdi.
-        for (const alan of ['kaynak', 'kampanya', 'saat']) {
+        for (const alan of ['kaynak', 'kampanya', 'saat', 'sayfa']) {
             const a = artir(t[alan]);
             if (Object.keys(a).length) belge[alan] = a;
         }
@@ -1654,14 +1682,17 @@ async function siteSayacYaz() {
             await db.collection('stats').doc('site_' + gun).set(belge, { merge: true });
         } catch (e) {
             // Yazılamayan günü tampona geri koy; bir sonraki turda tekrar denenir.
-            const g = siteSayacTampon[gun] || (siteSayacTampon[gun] =
-                { ziyaret: 0, play: 0, kaynak: {}, kampanya: {}, saat: {} });
+            const g = siteSayacTampon[gun] || (siteSayacTampon[gun] = siteSayacBos());
             g.ziyaret += t.ziyaret; g.play += t.play;
             for (const alan of ['kaynak', 'kampanya'])
                 for (const [a, v] of Object.entries(t[alan])) {
                     const h = g[alan][a] || (g[alan][a] = { ziyaret: 0, play: 0 });
                     h.ziyaret += v.ziyaret; h.play += v.play;
                 }
+            for (const [a, v] of Object.entries(t.sayfa)) {
+                const h = g.sayfa[a] || (g.sayfa[a] = { goruntu: 0, play: 0 });
+                h.goruntu += v.goruntu; h.play += v.play;
+            }
             for (const [s, n] of Object.entries(t.saat)) g.saat[s] = (g.saat[s] || 0) + n;
             console.log(`[SITE] ⚠️ ${gun} yazılamadı, sonraki tura kaldı: ${e.message}`);
         }
@@ -14480,6 +14511,35 @@ app.get('/api/yonetim/hediyeler', async (req, res) => {
                          verildi: x.verildi, bitis: x.bitis, aktif: x.bitis > Date.now() }))
             .sort((a, b) => b.verildi - a.verildi);
         res.json({ liste });
+    } catch (e) { res.status(500).json({ hata: e.message }); }
+});
+
+// Site sayacı tablosu [2026-12-28] — SALT OKUNUR, stats/site_<gün> toplamları.
+// Yalnız gün toplamları döner; kişiye ait hiçbir şey yok (bkz. SİTE SAYACI).
+app.get('/api/yonetim/site-sayac', async (req, res) => {
+    if (!yonetimYetkili(req)) return res.status(403).json({ hata: 'yetkisiz' });
+    if (!db) return res.status(503).json({ hata: 'veritabanı hazır değil' });
+    try {
+        const gun = Math.max(1, Math.min(90, parseInt(req.query.gun, 10) || 30));
+        const adlar = [];
+        for (let i = gun - 1; i >= 0; i--)
+            adlar.push(new Date(Date.now() + 3 * 3600000 - i * 86400000).toISOString().slice(0, 10));
+        const belgeler = await db.getAll(...adlar.map(g => db.collection('stats').doc('site_' + g)));
+
+        const cevap = { ziyaret: 0, play: 0, gunler: [], sayfa: {}, kaynak: {} };
+        const ekle = (harita, ad, z, p) => {
+            const h = harita[ad] || (harita[ad] = { ziyaret: 0, play: 0 });
+            h.ziyaret += z || 0; h.play += p || 0;
+        };
+        belgeler.forEach((b, i) => {
+            const v = b.exists ? b.data() : {};
+            const z = v.ziyaret || 0, p = v.play || 0;
+            cevap.ziyaret += z; cevap.play += p;
+            cevap.gunler.push({ gun: adlar[i], ziyaret: z, play: p });
+            for (const [ad, h] of Object.entries(v.sayfa || {})) ekle(cevap.sayfa, ad, h.goruntu, h.play);
+            for (const [ad, h] of Object.entries(v.kaynak || {})) ekle(cevap.kaynak, ad, h.ziyaret, h.play);
+        });
+        res.json(cevap);
     } catch (e) { res.status(500).json({ hata: e.message }); }
 });
 

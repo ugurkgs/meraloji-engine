@@ -29,9 +29,7 @@ const BOLUMLER = [
     ['comeback', 'GERİ DÖNÜŞ KAMPANYASI',            'denetim-comeback.js', []],
     ['deneme',   'DENEMESİ BİTENLER (önümüzdeki 10 gün)', 'deneme-bitenler.js', []],
     ['gozlem',   'GÖZLEM (av kaydı + nokta notu)',   'gozlem-sayim.js',     []],
-    // site-sayac.js BİLEREK YOK: sayaç 13 Eyl 2026'dan beri kapalı
-    // (server.js ISTATISTIK_SITE = false), bölüm hep 0 gösterip yanıltıyordu.
-    // Sayaç yeniden açılırsa buraya geri ekle.
+    ['site',     'SİTE SAYACI (ziyaret + Play tıklaması)', 'site-sayac.js',  []],
     ['duyuru',   'DUYURU DURUMU',                    'duyuru-kontrol.js',   []],
     ['pro',      'PRO ERİŞİM DENETİMİ',              'denetim-pro.js',      []],
 ];
