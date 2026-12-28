@@ -34,10 +34,29 @@ function isleyiciKur(govde, bagimliliklar) {
     return f(...adlar.map(a => bagimliliklar[a]));
 }
 
+
+// [2026-12-28] Analiz önbelleği anahtarı dille bitiyor; okuyucu GERÇEK yardımcıyı
+// (analizAnahtari + analizHerhangiDilde) kaynaktan söküp sahte önbellekle kurar.
+function analizYardimcisiKur(cache) {
+    const al = (ad) => {
+        const b = src.indexOf('function ' + ad + '(');
+        if (b < 0) throw new Error('function ' + ad + '( bulunamadı');
+        let d = 0;
+        for (let i = src.indexOf('{', b); i < src.length; i++) {
+            if (src[i] === '{') d++;
+            else if (src[i] === '}') { d--; if (!d) return src.slice(b, i + 1); }
+        }
+        throw new Error(ad + ' kapanmıyor');
+    };
+    return new Function('cache', "const ANALIZ_DILLERI = ['tr', 'en', 'es', 'el'];\n"
+        + al('analizAnahtari') + '\n' + al('analizHerhangiDilde') + '\nreturn analizHerhangiDilde;')(cache);
+}
+
 // ── Sahte ortam ─────────────────────────────────────────────────────────────
 function ortamKur() {
     const yazilan = { catchReports: [], spotNotes: [] };
     const ram = new Map();
+    const _cache = { get: (k) => ram.get(k), set: (k, v) => { ram.set(k, v); } };
     return {
         yazilan, ram,
         bagimliliklar: {
@@ -50,10 +69,8 @@ function ortamKur() {
                     }
                 })
             },
-            cache: {
-                get: (k) => ram.get(k),
-                set: (k, v) => { ram.set(k, v); }
-            },
+            cache: _cache,
+            analizHerhangiDilde: analizYardimcisiKur(_cache),
             SPECIES_DB: {
                 cipura: {}, karagoz: {}, mirmir: {}, balon_baligi: {}, lidaki: {}
             },
@@ -88,7 +105,7 @@ function sahteReq(govde, girisli = true, pro = false) {
 // Artık gerçek sunucu saati kullanılıyor; kaydırma sınır durumu içindir.
 function onbellegeAnalizKoy(ram, la, lo, saatKaydir = 0) {
     const saat = (new Date().getHours() + 24 + saatKaydir) % 24;
-    ram.set(`forecast_v24_${Math.round(la * 100) / 100}_${Math.round(lo * 100) / 100}_h${saat}`, {
+    ram.set(`forecast_v24_${Math.round(la * 100) / 100}_${Math.round(lo * 100) / 100}_h${saat}_tr`, {   // [2026-12-28] anahtar dille biter
         // NOKTANIN yerel saati — sunucu saatinden de cihaz saatinden de farklı
         // olabilir. localHour bunu almalı.
         clickHour: 14,

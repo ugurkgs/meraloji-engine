@@ -82,13 +82,31 @@ const KAPI = (() => {
     })()`);
 })();
 
+
+// [2026-12-28] Analiz önbelleği anahtarı dille bitiyor; okuyucu GERÇEK yardımcıyı
+// (analizAnahtari + analizHerhangiDilde) kaynaktan söküp sahte önbellekle kurar.
+function analizYardimcisiKur(cache) {
+    const al = (ad) => {
+        const b = SRC.indexOf('function ' + ad + '(');
+        if (b < 0) throw new Error('function ' + ad + '( bulunamadı');
+        let d = 0;
+        for (let i = SRC.indexOf('{', b); i < SRC.length; i++) {
+            if (SRC[i] === '{') d++;
+            else if (SRC[i] === '}') { d--; if (!d) return SRC.slice(b, i + 1); }
+        }
+        throw new Error(ad + ' kapanmıyor');
+    };
+    return new Function('cache', "const ANALIZ_DILLERI = ['tr', 'en', 'es', 'el'];\n"
+        + al('analizAnahtari') + '\n' + al('analizHerhangiDilde') + '\nreturn analizHerhangiDilde;')(cache);
+}
+
 /** Bloğu, sahte bir önbellek ve res ile çalıştırır. */
-function calistir({ clickHour, dolusaatler, gLat = '40.33', gLon = '42.59' }) {
+function calistir({ clickHour, dolusaatler, gLat = '40.33', gLon = '42.59', lang = 'tr', kayitDili = 'tr' }) {
     const kayit = { json: null, konsol: [] };
     const cache = {
         get: (k) => {
-            const m = k.match(/_h(\d+)$/);
-            if (!m) return undefined;
+            const m = k.match(/_h(\d+)_(tr|en|es|el)$/);
+            if (!m || m[2] !== kayitDili) return undefined;
             const h = parseInt(m[1], 10);
             return dolusaatler.includes(h) ? { SAAT: h, veri: 'kayit-' + h } : undefined;
         }
@@ -101,12 +119,12 @@ function calistir({ clickHour, dolusaatler, gLat = '40.33', gLon = '42.59' }) {
     // gerçekte olmayan bir ortamda koşardı.
     const fn = new Function('cache', 'clickHour', 'gLat', 'gLon', 'res',
         'applySanitization', 'isProUser', 'console',
-        '_gonder',
+        '_gonder', 'analizHerhangiDilde', 'lang',
         blokAktif + '\nreturn null;');
     fn(cache, clickHour, gLat, gLon, res,
        (x) => ({ ...x, sanitize: true }), true,
        { log: (...a) => kayit.konsol.push(a.join(' ')) },
-       (d) => ({ ...KAPI(d, 46), sanitize: true }));
+       (d) => ({ ...KAPI(d, 46), sanitize: true }), analizYardimcisiKur(cache), lang);
     return kayit;
 }
 
@@ -115,7 +133,11 @@ function testleriKos() {
     const t = (ad, k) => { if (k) gecen++; else kalanlar.push(ad); };
 
     // ══ ASIL DEĞİŞMEZ: en TAZE kayıt seçilmeli ══
-    let r = calistir({ clickHour: 19, dolusaatler: [17, 18, 19] });
+    // [2026-12-28] Dil: başka dildeki kayıt da yedek sayılır (503'ten iyidir)
+    let r = calistir({ clickHour: 19, dolusaatler: [19], lang: 'tr', kayitDili: 'en' });
+    t('yalnız İngilizce kayıt varken Türkçe istek yine yedek alır', r.json && r.json.SAAT === 19);
+
+    r = calistir({ clickHour: 19, dolusaatler: [17, 18, 19] });
     t('19:00 — h=19 seçildi (eski hata h=17 seçerdi)', r.json && r.json.SAAT === 19);
     t('19:00 — yaş 0 bildirildi', r.json && r.json._staleAgeHours === 0);
 
