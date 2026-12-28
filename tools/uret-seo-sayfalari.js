@@ -667,6 +667,7 @@ ${foto ? `<meta property="og:image" content="${SITE}${foto}">` : ''}
   <p>Meraloji — Türkiye kıyıları için balık aktiflik tahmini.</p>
   <p><a href="/balik/">Tüm balık türleri</a> · <a href="/privacy.html">Gizlilik</a></p>
 </footer>
+<script src="/sayac.js?v=1" defer></script>
 </body>
 </html>
 `;
@@ -841,6 +842,7 @@ const dizin = `<!DOCTYPE html>
   </ul>`).join('\n  ')}
 </main>
 <footer class="alt"><p>Meraloji — Türkiye kıyıları için balık aktiflik tahmini.</p></footer>
+<script src="/sayac.js?v=1" defer></script>
 </body>
 </html>
 `;
@@ -902,6 +904,7 @@ ${sorular.map(x => `<details><summary>${kacir(x.s)}</summary><p>${kacir(x.c)}</p
   <p>Meraloji — Türkiye kıyıları için balık aktiflik tahmini.</p>
   <p><a href="/balik/">Tüm balık türleri</a> · <a href="/privacy.html">Gizlilik</a></p>
 </footer>
+<script src="/sayac.js?v=1" defer></script>
 </body>
 </html>
 `;

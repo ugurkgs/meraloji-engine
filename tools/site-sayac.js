@@ -13,6 +13,10 @@
  *  · Sunucu sayıları bellekte biriktirip 5 dakikada bir yazıyor. Bugünün
  *    satırı en fazla 5 dakika geride; deploy anında son ≤5 dakika kaybolur.
  *  · "ziyaret" oturum başına BİR kez sayılıyor, sayfayı yenilemek artırmaz.
+ *  · 28 Aralık 2026'ya kadar yalnız ana sayfalar sayılıyordu; toplam o gün
+ *    balık ve bilgi sayfalarının eklenmesiyle yükselir, trafik artışı değildir.
+ *  · SAYFAYA GÖRE tablosunda "ziyaret" o sayfayı açan oturum sayısıdır; bir
+ *    ziyaretçi birden çok sayfada görünebilir, toplamı ziyaretten büyüktür.
  *  · "play" = Google Play butonuna basan. Kurulum DEĞİL — kurulum sayısı
  *    Play Console → Kullanıcı edinme'de, utm_source'a göre.
  *  · Oran = play / ziyaret. Reklamın siteye getirdiği kişinin yüzde kaçının
@@ -57,7 +61,7 @@ const sag = (n, en) => String(n).padStart(en);
 
     const enb = Math.max(1, ...veri.map(x => (x.v && x.v.ziyaret) || 0));
     let tz = 0, tp = 0;
-    const kaynak = {}, kampanya = {}, saat = new Array(24).fill(0);
+    const kaynak = {}, kampanya = {}, sayfa = {}, saat = new Array(24).fill(0);
     for (const { gun, v } of veri) {
         const z = (v && v.ziyaret) || 0, p = (v && v.play) || 0;
         tz += z; tp += p;
@@ -70,6 +74,10 @@ const sag = (n, en) => String(n).padStart(en);
         for (const [ad, h] of Object.entries(v.kampanya || {})) {
             const k = kampanya[ad] || (kampanya[ad] = { ziyaret: 0, play: 0 });
             k.ziyaret += h.ziyaret || 0; k.play += h.play || 0;
+        }
+        for (const [ad, h] of Object.entries(v.sayfa || {})) {
+            const k = sayfa[ad] || (sayfa[ad] = { ziyaret: 0, play: 0 });
+            k.ziyaret += h.goruntu || 0; k.play += h.play || 0;
         }
         for (const [s, n] of Object.entries(v.saat || {})) saat[parseInt(s, 10)] += n || 0;
     }
@@ -85,6 +93,7 @@ const sag = (n, en) => String(n).padStart(en);
         console.log('');
     };
     tablo('KAYNAĞA GÖRE (utm_source · "dogrudan" = etiketsiz)', kaynak);
+    tablo('SAYFAYA GÖRE (28 Aralık 2026\'dan beri)', sayfa);
     tablo('KAMPANYAYA GÖRE (utm_campaign · "yok" = etiketsiz)', kampanya);
 
     const es = Math.max(...saat);
