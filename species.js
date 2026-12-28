@@ -1085,7 +1085,7 @@ const SPECIES_DB = {
     },
 
     "lokum": {
-        name: "Lokum Balığı", nameEn: "Silver Biddy", nameEl: "Σιλάγκο", nameEs: "Sillago de Suez", icon: "🐟", scientificName: "Sillago suezensis",
+        name: "Lokum Balığı", nameEn: "Suez sillago", nameEl: "Σιλάγκο", nameEs: "Sillago de Suez", icon: "🐟", scientificName: "Sillago suezensis",
         photoId: 85,
         category: "KUMSAL",
         
