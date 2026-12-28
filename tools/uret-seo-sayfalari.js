@@ -162,6 +162,41 @@ function aylar(s) {
     };
 }
 
+// Motorun saat sınıfı (peakHours) ile yazılı saat notu (peakHoursDesc) çelişen
+// türler: motor "gece" derken not "gündüz" diyor (uskumruda tersi). Hangisinin
+// doğru olduğu netleşene kadar bu sayfalarda saat cevabı ÜRETİLMEZ.
+const SAAT_CELISKI = new Set(['hamsi', 'sardalya', 'papalina', 'caca', 'uskumru']);
+const SAAT_CUMLE = {
+    DAY: 'en çok gündüz tutulur.',
+    NIGHT: 'en çok gece tutulur.',
+    DAWN_DUSK: 'en çok sabah gün doğarken ve akşam gün batarken tutulur.',
+    CREPUSCULAR: 'en çok sabah gün doğarken ve akşam gün batarken tutulur.',
+    ALL: 'gündüz de gece de tutulabilir.',
+};
+
+/**
+ * "Hangi saatlerde tutulur?" — YALNIZ mevcut veriden: peakHours sınıfı + saat notu.
+ * Notta saat aralığı varsa (ör. eşkina 22:00 - 03:00) olduğu gibi geçer; yoksa
+ * saat UYDURULMAZ, günün dilimi söylenir.
+ */
+function saatler(s) {
+    if (SAAT_CELISKI.has(ANAHTAR.get(s))) return null;
+    const not = String(s.peakHoursDesc || '').trim();
+    // Not "gündüz ve gece" diyorsa (kalkan) tek dilim yazmak notla çelişir.
+    const sinif = /^gündüz ve gece/i.test(not) ? 'ALL' : s.peakHours;
+    if (!SAAT_CUMLE[sinif] || !not) return null;
+    const c = [`${s.name} ${SAAT_CUMLE[sinif]}`];
+    // Tek kelimelik notlar ("Gündüz", "Sabah-Akşam") cümleyi tekrarlar, eklenmez.
+    if (!/^(gündüz|gece|alacakaranlık|sabah\s*[-/]\s*akşam)$/i.test(not)) {
+        // "Gündüz, kumlu dip" → "kumlu dip": dilim zaten ilk cümlede söylendi.
+        const kisa = not.replace(sinif === 'DAY' ? /^gündüz[,;]\s*/i : sinif === 'NIGHT' ? /^gece,\s*/i : /^$/, '')
+            .replace(/İkindi/g, 'ikindi').replace(/Öğlen/g, 'öğlen');
+        c.push(`Ayrıntı: ${kisa.charAt(0).toLocaleLowerCase('tr')}${kisa.slice(1)}.`);
+    }
+    if (ayFazi(s)) c.push(ayFazi(s));
+    return c.join(' ');
+}
+
 /** Mevsim çubuğu kademesi — ham katsayı yerine üç kelime. */
 function kademe(p) {
     if (p >= 0.7) return { ad: 'yüksek', c: 'k3' };
@@ -363,6 +398,7 @@ function sss(s) {
     const ms = mevsimSirali(s);
     const a = s.advice || {};
     const yl = yasal(s);
+    const saat = saatler(s);
 
     if (yl.sinif === 'yasak') {
         q.push({ s: `${s.name} avlamak yasak mı?`, c: YASAK_METIN(s.name) });
@@ -370,9 +406,11 @@ function sss(s) {
         q.push({
             s: `${s.name} ne zaman avlanır?`,
             c: `${s.name} için en verimli mevsim ${MEVSIM_DIR[ms[0].k]}.` +
-                (s.peakHoursDesc ? ` Gün içinde en aktif olduğu zaman: ${s.peakHoursDesc}.` : '') +
-                (ayFazi(s) ? ' ' + ayFazi(s) : ''),
+                (!saat && s.peakHoursDesc ? ` Gün içinde en aktif olduğu zaman: ${s.peakHoursDesc}.` : '') +
+                (!saat && ayFazi(s) ? ' ' + ayFazi(s) : ''),
         });
+
+        if (saat) q.push({ s: `${s.name} hangi saatlerde tutulur?`, c: saat });
 
         const ay = aylar(s);
         if (ay) q.push({ s: `${s.name} hangi aylarda tutulur?`, c: `${ay.metin} ${ay.not}` });
@@ -475,6 +513,7 @@ function sayfa(k, s, komsular) {
     const soru = sss(s);
     const ozetMetin = ozet(s);
     const ay = yasak ? null : aylar(s);
+    const saat = yasak ? null : saatler(s);
     const uyariUst = ustUyari(s);
     // photoId olması dosyanın VAR OLDUĞU anlamına gelmiyor — diskte doğrula.
     const foto = (s.photoId && fs.existsSync(path.join(PUB, 'fish', `${s.photoId}.jpg`)))
@@ -576,8 +615,11 @@ ${foto ? `<meta property="og:image" content="${SITE}${foto}">` : ''}
     <ol class="mevsim">
       ${ms.map(m => { const kd = kademe(m.p); return `<li class="${kd.c}"><span>${m.ad}</span><i></i><b>${kd.ad}</b></li>`; }).join('\n      ')}
     </ol>
-    ${s.peakHoursDesc ? `<p><strong>Gün içinde en aktif zaman:</strong> ${kacir(s.peakHoursDesc)}</p>` : ''}
-    ${ayFazi(s) ? `<p>${kacir(ayFazi(s))}</p>` : ''}`}
+    ${!saat && s.peakHoursDesc ? `<p><strong>Gün içinde en aktif zaman:</strong> ${kacir(s.peakHoursDesc)}</p>` : ''}
+    ${!saat && ayFazi(s) ? `<p>${kacir(ayFazi(s))}</p>` : ''}`}
+
+    ${saat ? `<h2>${kacir(s.name)} hangi saatlerde tutulur?</h2>
+    <p>${kacir(saat)}</p>` : ''}
 
     <h2>Nerede bulunur?</h2>
     <dl class="kunye">
@@ -711,11 +753,33 @@ for (const [k] of secili) {
     gorulen.set(sl, k);
 }
 
-// Benzer türler: aynı kategoriden, kendisi hariç, en fazla 6 tane.
+// Benzer türler: aynı kategoriden, kendisi hariç, en fazla 6 tane. Liste türün
+// KENDİSİNDEN SONRA başlayıp başa döner: hep ilk 6 alınırsa kalabalık kategorinin
+// sonundaki türlere (tekir, sardalya...) hiçbir balık sayfası bağlantı vermez.
 const kategoriye = new Map();
 for (const [k, s] of secili) {
     if (!kategoriye.has(s.category)) kategoriye.set(s.category, []);
     kategoriye.get(s.category).push({ k, ad: s.name });
+}
+
+const komsuListe = new Map(secili.map(([k, s]) => {
+    const l = kategoriye.get(s.category);
+    const i = l.findIndex(x => x.k === k);
+    return [k, [...l.slice(i + 1), ...l.slice(0, i)].slice(0, 6)];
+}));
+// Kategorisinde tek olan tür (lokum) hem liste alır hem verir: aynı denizlerde
+// yaşayan ve en yoğun derinliği en yakın 4 tür. Avı yasak tür önerilmez.
+for (const [k, s] of secili) {
+    if (kategoriye.get(s.category).length > 1) continue;
+    const uzak = (o) => Math.abs(Number(o.depth.opt) - Number(s.depth.opt));
+    const yakin = secili
+        .filter(([k2, o]) => k2 !== k && !o.protected && isFinite(Number((o.depth || {}).opt))
+            && s.regions.every(r => o.regions.includes(r)))
+        .sort((a, b) => uzak(a[1]) - uzak(b[1])).slice(0, 4);
+    for (const [k2, o] of yakin) {
+        komsuListe.get(k).push({ k: k2, ad: o.name });
+        komsuListe.get(k2).push({ k, ad: s.name });
+    }
 }
 
 // Yazılacak her şey önce burada toplanır: lastmod, eski içerikle KARŞILAŞTIRILARAK
@@ -726,9 +790,8 @@ const loc2yol = new Map(); // sitemap loc → mutlak yol
 cikti.set(path.join(CIK, 'stil.css'), STIL);
 let n = 0;
 for (const [k, s] of secili) {
-    const komsu = (kategoriye.get(s.category) || []).filter(x => x.k !== k).slice(0, 6);
     const yol = path.join(CIK, adres(k) + '.html');
-    cikti.set(yol, sayfa(k, s, komsu));
+    cikti.set(yol, sayfa(k, s, komsuListe.get(k)));
     loc2yol.set(`${SITE}/balik/${adres(k)}`, yol);
     n++;
 }
