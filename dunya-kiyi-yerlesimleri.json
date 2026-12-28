@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır.",
+ "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır. 2026-12-28: Fas güneyi ve Dahla eklendi (12 yerleşim, GeoNames koordinatları; Fas güneyi tür kapsamıyla birlikte).",
  "features": [
   {
    "type": "Feature",
@@ -467,6 +467,222 @@
     "coordinates": [
      -6.29408,
      34.87801
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "El Cedide",
+    "en": "El Jadida",
+    "es": "El Jadida",
+    "el": "Ελ Τζαντίντα",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.50882,
+     33.25682
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Azemmour",
+    "en": "Azemmour",
+    "es": "Azemmour",
+    "el": "Αζεμούρ",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.3425,
+     33.28952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Oualidia",
+    "en": "Oualidia",
+    "es": "Oualidia",
+    "el": "Ουαλιντία",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.03059,
+     32.73372
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Safi",
+    "en": "Safi",
+    "es": "Safí",
+    "el": "Σάφι",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.23718,
+     32.29939
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Essaouira",
+    "en": "Essaouira",
+    "es": "Esauira",
+    "el": "Εσαουίρα",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.77,
+     31.5125
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Taghazout",
+    "en": "Taghazout",
+    "es": "Taghazout",
+    "el": "Ταγαζούτ",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.71115,
+     30.54259
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Agadir",
+    "en": "Agadir",
+    "es": "Agadir",
+    "el": "Αγκαντίρ",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.59815,
+     30.42018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Sidi Ifni",
+    "en": "Sidi Ifni",
+    "es": "Sidi Ifni",
+    "el": "Σίντι Ίφνι",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -10.17299,
+     29.37975
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Tan-Tan",
+    "en": "Tan-Tan",
+    "es": "Tan-Tan",
+    "el": "Ταν-Ταν",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -11.10321,
+     28.43799
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Tarfaya",
+    "en": "Tarfaya",
+    "es": "Tarfaya",
+    "el": "Ταρφάγια",
+    "ulke": "MA",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -12.92604,
+     27.9392
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Layun",
+    "en": "Laayoune",
+    "es": "El Aaiún",
+    "el": "Λααγιούν",
+    "ulke": "EH",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.41583,
+     27.09611
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Dahla",
+    "en": "Dakhla",
+    "es": "Dajla",
+    "el": "Ντάχλα",
+    "ulke": "EH",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -15.95798,
+     23.68477
     ]
    }
   },

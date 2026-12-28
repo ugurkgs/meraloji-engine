@@ -186,6 +186,7 @@ const SERVER_i18n = {
             'İber Atlantiği & Biskay': 'İber Atlantiği & Biskay',
             'Cebelitarık Boğazı': 'Cebelitarık Boğazı',
             'Fas Atlantik Kıyısı': 'Fas Atlantik Kıyısı',
+            'Kuzeybatı Afrika Kıyısı': 'Kuzeybatı Afrika Kıyısı',
             'Kanarya Adaları': 'Kanarya Adaları',
             'İzlanda': 'İzlanda',
             'California': 'Kaliforniya',
@@ -397,6 +398,7 @@ const SERVER_i18n = {
             'İber Atlantiği & Biskay': 'Iberian Atlantic & Bay of Biscay',
             'Cebelitarık Boğazı': 'Strait of Gibraltar',
             'Fas Atlantik Kıyısı': 'Atlantic Coast of Morocco',
+            'Kuzeybatı Afrika Kıyısı': 'Northwest African Coast',
             'Kanarya Adaları': 'Canary Islands',
             'İzlanda': 'Iceland',
             'California': 'California',
@@ -608,6 +610,7 @@ const SERVER_i18n = {
             'İber Atlantiği & Biskay': 'Atlántico ibérico y golfo de Vizcaya',
             'Cebelitarık Boğazı': 'Estrecho de Gibraltar',
             'Fas Atlantik Kıyısı': 'Costa atlántica de Marruecos',
+            'Kuzeybatı Afrika Kıyısı': 'Costa noroeste de África',
             'Kanarya Adaları': 'Islas Canarias',
             'İzlanda': 'Islandia',
             'California': 'California',
@@ -819,6 +822,7 @@ const SERVER_i18n = {
             'İber Atlantiği & Biskay': 'Ιβηρικός Ατλαντικός & Βισκαϊκός Κόλπος',
             'Cebelitarık Boğazı': 'Στενά του Γιβραλτάρ',
             'Fas Atlantik Kıyısı': 'Ατλαντική ακτή του Μαρόκου',
+            'Kuzeybatı Afrika Kıyısı': 'Βορειοδυτική ακτή της Αφρικής',
             'Kanarya Adaları': 'Κανάρια Νησιά',
             'İzlanda': 'Ισλανδία',
             'California': 'Καλιφόρνια',
@@ -5234,6 +5238,11 @@ function serializeShoreBearing(info) {
 function isInHabitat(fish, lat, lon, regionName) {
     const latF = parseFloat(lat);
     const lonF = parseFloat(lon);
+
+    // [2026-12-28] Gözlem türleri (yunus, balina, kaplumbağa, dugong, resif süs balıkları…)
+    // av değildir; hiçbir noktada listelenmez ve puanlanmaz. Canlıda Ambon'da
+    // "Pilot Balina" ilk üçte çıkıyordu. Analiz, arama ve tarama hep bu kapıdan geçer.
+    if (fish.gozlemTuru === true) return false;
 
     // 1. ÖNCELİK: Koordinat Kutusu (Bbox) Kontrolü
     // Japonya, Florida veya belirli bir lokal bölge için en kesin yöntem.
