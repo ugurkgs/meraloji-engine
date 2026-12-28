@@ -71,6 +71,21 @@ try {
     acilisLog('hata', 'Nehir ağızları', 'rivermouth.js yüklenemedi, düzeltme KAPALI: ' + e.message);
 }
 
+// ── HAZAR DENİZİ (derinlik + tuzluluk) — bkz. hazar.js ───────────────────────
+// [2026-12-28] Hazar'ın yüzeyi okyanustan ~29 m alçak ve suyu 35 değil ~13 ppt.
+// Savunmacı: modül yüklenemezse sunucu ÇÖKMEZ, Hazar eski genel yola düşer.
+let hazarDerinlik = () => undefined;
+let hazarMi = () => false;
+let hazarTuzluluk = () => 12.8;
+try {
+    const _hz = require('./hazar');
+    ({ hazarDerinlik, hazarMi, hazarTuzluluk } = _hz);
+    if (hazarMi(38.9, 51)) acilisLog('ok', 'Hazar derinliği', 'yüklendi');
+    else acilisLog('uyari', 'Hazar derinliği', 'ızgara YOK — GEBCO yoluna düşülecek');
+} catch (e) {
+    acilisLog('hata', 'Hazar derinliği', 'hazar.js yüklenemedi, KAPALI: ' + e.message);
+}
+
 // ── KIYI YAPILARI (iskele/mendirek) — bkz. kiyiyapi.js ───────────────────────
 // [2026-09-26] ŞİMDİLİK YALNIZ ÖLÇÜM: analiz noktası bir yapıya yakınsa
 // [KIYI-YAPI] satırı loglanır; yanıta ve puanlamaya ETKİSİ YOK. Amaç: gerçek
@@ -187,6 +202,7 @@ const SERVER_i18n = {
             'Cebelitarık Boğazı': 'Cebelitarık Boğazı',
             'Fas Atlantik Kıyısı': 'Fas Atlantik Kıyısı',
             'Kuzeybatı Afrika Kıyısı': 'Kuzeybatı Afrika Kıyısı',
+            'Hazar Denizi': 'Hazar Denizi',
             'Kanarya Adaları': 'Kanarya Adaları',
             'İzlanda': 'İzlanda',
             'California': 'Kaliforniya',
@@ -399,6 +415,7 @@ const SERVER_i18n = {
             'Cebelitarık Boğazı': 'Strait of Gibraltar',
             'Fas Atlantik Kıyısı': 'Atlantic Coast of Morocco',
             'Kuzeybatı Afrika Kıyısı': 'Northwest African Coast',
+            'Hazar Denizi': 'Caspian Sea',
             'Kanarya Adaları': 'Canary Islands',
             'İzlanda': 'Iceland',
             'California': 'California',
@@ -611,6 +628,7 @@ const SERVER_i18n = {
             'Cebelitarık Boğazı': 'Estrecho de Gibraltar',
             'Fas Atlantik Kıyısı': 'Costa atlántica de Marruecos',
             'Kuzeybatı Afrika Kıyısı': 'Costa noroeste de África',
+            'Hazar Denizi': 'Mar Caspio',
             'Kanarya Adaları': 'Islas Canarias',
             'İzlanda': 'Islandia',
             'California': 'California',
@@ -823,6 +841,7 @@ const SERVER_i18n = {
             'Cebelitarık Boğazı': 'Στενά του Γιβραλτάρ',
             'Fas Atlantik Kıyısı': 'Ατλαντική ακτή του Μαρόκου',
             'Kuzeybatı Afrika Kıyısı': 'Βορειοδυτική ακτή της Αφρικής',
+            'Hazar Denizi': 'Κασπία Θάλασσα',
             'Kanarya Adaları': 'Κανάρια Νησιά',
             'İzlanda': 'Ισλανδία',
             'California': 'Καλιφόρνια',
@@ -3715,7 +3734,8 @@ function getDefaultWaterTemp(region, month, lat) {
         'MARMARA': [10, 9, 10, 12, 16, 22, 25, 26, 23, 19, 15, 12],
         'EGE': [15, 14, 15, 16, 19, 23, 25, 26, 24, 21, 18, 16],
         'AKDENİZ': [17, 16, 17, 18, 21, 25, 28, 28, 27, 24, 21, 18],
-        'AÇIK DENİZ': [16, 15, 16, 17, 20, 24, 26, 27, 25, 22, 19, 17]
+        'AÇIK DENİZ': [16, 15, 16, 17, 20, 24, 26, 27, 25, 22, 19, 17],
+        'Hazar Denizi': [8, 7, 8, 12, 17.5, 23, 26, 27, 24.5, 20, 15, 10.5]   // Bakü aylık ortalamaları
     };
     const regionTemps = temps[region] || temps['EGE'];
     return regionTemps[month] || 18;
@@ -4300,6 +4320,9 @@ const GELGIT_TAVAN_CM = 9;
 const GELGIT_OLCEK_ALT_CM = 13;
 const GELGIT_OLCEK_UST_CM = 20;
 function gelgitAkisi(marine, idx) {
+    // Hazar'da gelgit yok denecek kadar az. null dönseydi çağıran ay endeksine düşüp
+    // olmayan bir akışa puan verirdi.
+    if (hazarMi(marine?.latitude, marine?.longitude)) return 0;
     const s = marine?.hourly?.sea_level_height_msl;
     if (!s || !(idx >= 1)) return null;
     const h1 = s[idx], h0 = s[idx - 1];
@@ -4908,8 +4931,11 @@ async function acikSuYayiGetir(lat, lon) {
         // 2,5 sn: kullanıcı yeni bir konumda bunu BEKLİYOR. Uzun timeout, servis
         // yavaşladığında her yeni koordinata gecikme bindirir (NOAA'da aynı ders
         // alınmıştı: 5 sn → 2 sn). Gelmezse düzeltme yapılmaz, analiz sürer.
-        let el = null;
-        for (const url of adaylar) {
+        // Hazar'da kıyı −29 m'de: aşağıdaki "yükseklik > 0 = kara" kuralı alçak kıyıyı deniz
+        // sayardı. Yerel ızgara aynı işareti verir (kara = 1) ve ağ isteği gerekmez.
+        const hz = ps.map(p => hazarDerinlik(p[0], p[1]));
+        let el = hz.every(v => v !== undefined) ? hz : null;
+        for (const url of (el ? [] : adaylar)) {
             const r = await fetchWithTimeout(url, 2500);
             if (!r || !r.ok) {
                 console.log(`[YAY] elevation başarısız (${r ? r.status : 'yanıt yok'}) — ${url.split('?')[0]}`);
@@ -5323,7 +5349,7 @@ function getSalinity(region, lat, lon) {
         'KARADENİZ': 18, 'MARMARA': 22, 'EGE': 38,
         'AKDENİZ': 39, 'AÇIK DENİZ': 35, 'TÜRKİYE': 30
     };
-    const base = map[region] || 35;
+    const base = region === 'Hazar Denizi' ? hazarTuzluluk(lat) : (map[region] || 35);
     if (lat === undefined || lon === undefined || lat === null || lon === null) return base;
     const { w, drop } = riverInfluence(parseFloat(lat), parseFloat(lon));
     if (w <= 0) return base;
@@ -6708,7 +6734,8 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
             method: "-",
             penalties: i18n(lang).protected.penalties,
             activeTriggers: [], scoreDetails: {},
-            reason: i18n(lang).protected.reason
+            // i18n metni Türkiye tebliğine atıf yapar; yurt dışı türünde (regions boş) türün kendi notu.
+            reason: (fish.regions && fish.regions.length) ? i18n(lang).protected.reason : getLoc(fish, 'note', lang)
         };
     }
     // [TEMİZLİK 2026-08-03] moonPhase, isInstant ve moonAltitude buradan kaldırıldı:
@@ -8698,7 +8725,9 @@ app.get('/api/forecast', async (req, res) => {
         if (cachedData) {
             // EMODnet'i taze çek (koordinatlar cache key'e dahil değil)
             const bathymetryUrl2 = `https://rest.emodnet-bathymetry.eu/depth_sample?geom=POINT(${lon} ${lat})`;
-            const freshBathy = await fetchWithTimeout(bathymetryUrl2).catch(() => null);
+            // Hazar EMODnet kapsamında değil; derinlik zaten yerel ızgaradan geldi.
+            const freshBathy = hazarDerinlik(lat, lon) !== undefined ? null
+                : await fetchWithTimeout(bathymetryUrl2).catch(() => null);
             if (freshBathy && freshBathy.ok) {
                 try {
                     const b = await freshBathy.json();
@@ -8983,7 +9012,9 @@ app.get('/api/forecast', async (req, res) => {
                 // depth alanıyla istemciye de gidiyordu; kullanıcıya karada "derinlik" göstermek
                 // uydurma bilgidir. Rakımı ayrı ve doğru adıyla veriyoruz.
                 // Kıyı snap'i başarılı olursa aşağıda gerçek deniz derinliğiyle doldurulur.
-                elevationM = +bathymetryRaw.toFixed(1);
+                // Hazar ızgarası rakım taşımaz, yalnız "kara" der → ne rakım ne derinlik uydurulur.
+                if (hazarDerinlik(lat, lon) === undefined) elevationM = +bathymetryRaw.toFixed(1);
+                else depthData = { avg: null, min: null, max: null };
                 // depthData'nın KENDİSİ bilerek ellenmiyor — raporlanan değer elevationM'e
                 // taşındı, hesap yolundaki depthData aynen bırakıldı.
                 // [4.8 — 2026-08-11] Buradaki eski not "instant bloğu isLand ile korunmuyor,
@@ -11873,6 +11904,10 @@ async function _fetchBathymetryBase(lat, lon, timeoutMs = 5000) {
     const lonNum = parseFloat(lon);
     const latF = latNum.toFixed(4);
     const lonF = lonNum.toFixed(4);
+
+    // Hazar: GEBCO okyanus seviyesine göre verir, Hazar 29 m alçakta → yerel ızgara.
+    const hazar = hazarDerinlik(latNum, lonNum);
+    if (hazar !== undefined) return hazar;
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeoutMs);

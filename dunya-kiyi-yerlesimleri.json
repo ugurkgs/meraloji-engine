@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır. 2026-12-28: Fas güneyi ve Dahla eklendi (12 yerleşim, GeoNames koordinatları; Fas güneyi tür kapsamıyla birlikte).",
+ "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır. 2026-12-28: Fas güneyi ve Dahla eklendi (12 yerleşim, GeoNames koordinatları; Fas güneyi tür kapsamıyla birlikte). 2026-12-28: Hazar kıyısı eklendi (17 yerleşim, GeoNames koordinatları; Hazar tür kapsamıyla birlikte).",
  "features": [
   {
    "type": "Feature",
@@ -833,6 +833,284 @@
     "coordinates": [
      116.8593379,
      -1.2398711
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Bakü",
+    "en": "Baku",
+    "es": "Bakú",
+    "el": "Μπακού",
+    "ulke": "AZ",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     49.89201,
+     40.37767
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Sumqayıt",
+    "en": "Sumqayit",
+    "es": "Sumqayit",
+    "el": "Σουμγκαΐτ",
+    "ulke": "AZ",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     49.66861,
+     40.58972
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Lenkeran",
+    "en": "Lankaran",
+    "es": "Lankaran",
+    "el": "Λανκαράν",
+    "ulke": "AZ",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.85062,
+     38.75428
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Astara",
+    "ulke": "AZ",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.87498,
+     38.45598
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Neftçala",
+    "en": "Neftchala",
+    "ulke": "AZ",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     49.247,
+     39.3768
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Türkan",
+    "en": "Turkan",
+    "ulke": "AZ",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     50.22075,
+     40.3646
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Derbent",
+    "ulke": "RU",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.28987,
+     42.06779
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Mahaçkale",
+    "en": "Makhachkala",
+    "es": "Majachkalá",
+    "el": "Μαχατσκαλά",
+    "ulke": "RU",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.50236,
+     42.97638
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Kaspiysk",
+    "ulke": "RU",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.63919,
+     42.88165
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "İzberbaş",
+    "en": "Izberbash",
+    "ulke": "RU",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.86447,
+     42.56955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Aktau",
+    "ulke": "KZ",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     51.16667,
+     43.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Fort Şevçenko",
+    "en": "Fort-Shevchenko",
+    "ulke": "KZ",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     50.26388,
+     44.50654
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Türkmenbaşı",
+    "en": "Turkmenbashi",
+    "ulke": "TM",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     52.95517,
+     40.02216
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Çalus",
+    "en": "Chalus",
+    "ulke": "IR",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     51.4204,
+     36.655
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Ramser",
+    "en": "Ramsar",
+    "ulke": "IR",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     50.64802,
+     36.91796
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Babülser",
+    "en": "Babolsar",
+    "ulke": "IR",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     52.65011,
+     36.69929
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Enzeli",
+    "en": "Bandar-e Anzali",
+    "es": "Bandar-e Anzali",
+    "el": "Μπαντάρ-ε Ανζαλί",
+    "ulke": "IR",
+    "kaynak": "GeoNames"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     49.45785,
+     37.47318
     ]
    }
   }
