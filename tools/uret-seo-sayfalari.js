@@ -958,15 +958,16 @@ const bugun = new Date().toISOString().slice(0, 10);
 const eskiSm = fs.existsSync(path.join(PUB, 'sitemap.xml')) ? fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8') : '';
 const eskiTarih = new Map([...eskiSm.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
 const degisti = (yol) => !fs.existsSync(yol) || fs.readFileSync(yol, 'utf8') !== cikti.get(yol);
-// Ana sayfa bu betikle üretilmiyor (elle yazılır): son commit'e göre değişmiş mi?
-const anaDegisti = (() => {
+// Ana sayfalar (/ ve /en/) bu betikle üretilmiyor: son commit'e göre değişmiş mi?
+const elleDegisti = (dosya) => {
     try {
-        const head = execSync('git show HEAD:public/index.html', { cwd: KOK, encoding: 'utf8', maxBuffer: 1 << 24 });
-        return head !== fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
+        const head = execSync(`git show HEAD:public/${dosya}`, { cwd: KOK, encoding: 'utf8', maxBuffer: 1 << 24 });
+        return head !== fs.readFileSync(path.join(PUB, dosya), 'utf8');
     } catch (e) { return true; }
-})();
+};
+const ELLE = { [SITE + '/']: 'index.html', [SITE + '/en/']: 'en/index.html' };
 const tarih = (loc, yol) => {
-    const d = yol ? degisti(yol) : anaDegisti;
+    const d = yol ? degisti(yol) : elleDegisti(ELLE[loc]);
     return d ? bugun : (eskiTarih.get(loc) || bugun);
 };
 const url = (loc, pri, freq, yol) =>
@@ -974,6 +975,7 @@ const url = (loc, pri, freq, yol) =>
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${url(SITE + '/', '1.0', 'daily', null)}
+${url(SITE + '/en/', '0.9', 'weekly', null)}
 ${url(SITE + '/balik/', '0.9', 'weekly', loc2yol.get(SITE + '/balik/'))}
 ${url(SITE + '/nedir.html', '0.8', 'monthly', loc2yol.get(SITE + '/nedir.html'))}
 ${url(SITE + '/nasil-calisir.html', '0.8', 'monthly', loc2yol.get(SITE + '/nasil-calisir.html'))}
