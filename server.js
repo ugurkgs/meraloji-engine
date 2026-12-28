@@ -3242,7 +3242,10 @@ const anonFreeIpCache = new NodeCache({ stdTTL: 86400 });
 // seyrekleşmesini izle. Seyrekleştiyse bu sayı 30'a döner — kötüye kullanıma
 // karşı asıl gerekçe hâlâ geçerli. Seyrekleşmediyse gerçek kötüye kullanım
 // var demektir, o zaman ayrı bakılır.
-const ANON_FREE_IP_DAILY_MAX = 100;
+//
+// [2026-12-28] 100 → 30, sahip onayı. 4.5.1 ve sonrası favorilerde kimlik
+// doğrulamalı çağrı kullanıyor; köprüye gerek kalmadı.
+const ANON_FREE_IP_DAILY_MAX = 30;
 
 // ── TEKRAR DENEMESİ HAKKI (source=retry) ─────────────────────────────────
 // [2026-08-22 açık · 2026-08-23 kapatıldı]
