@@ -1,0 +1,15 @@
+{
+  "aciklama": "Hazar Denizi derinlik ızgarası. Değer = metre, 0 = kara. İlk satır en güney.",
+  "kaynak": "GEBCO_2026 Grid (GEBCO Compilation Group 2026)",
+  "olusturma": "2026-12-28",
+  "uretim": "GEBCO_2026 yüksekliği 0,005 derecelik ızgaraya en yakın hücreyle örneklendi; derinlik = -(yükseklik + 29) m; yalnız ana havzaya bağlı su hücreleri tutuldu, Karabogaz körfezi (aşırı tuzlu) çıkarıldı.",
+  "suYuzeyi_m": -29,
+  "kutu": {
+    "lat0": 36.3,
+    "lon0": 46.4
+  },
+  "adim": 0.005,
+  "genislik": 1720,
+  "yukseklik": 2220,
+  "denizHucre": 1518789
+}
