@@ -240,14 +240,16 @@ function yasal(s) {
     const bas = (v.match(/^\d+(?:[.,]\d+)?\s*(?:cm|gr|g|kg)\b/i) || [null])[0];
     const r = TEBLIG[ANAHTAR.get(s)];
     if (r) {
-        const oneri = (bas && bas.replace(/\s+/g, ' ') !== r.boy && parseFloat(bas) > parseFloat(r.boy)) ? bas : null;
+        // species.js 'önerilen 20 cm' yazabilir (çinekop) ya da baştaki boy tebliğden büyüktür.
+        const yazili = (v.match(/önerilen\s+(\d+(?:[.,]\d+)?\s*cm)/i) || [])[1];
+        const oneri = yazili || ((bas && parseFloat(bas) > parseFloat(r.boy)) ? bas : null);
         return {
             sinif: 'sayi', kisa: r.boy, oneri, not: r.not || null,
             tam: r.ek ? `${r.boy} (${r.ek})` : r.boy,
             agirlik: /gr|kg|\bg\b/.test(r.boy),
         };
     }
-    if (bas && /\(Etik\)/i.test(v)) return { sinif: 'onerilen', kisa: bas };
+    if (bas && /\((Etik|önerilen)\)/i.test(v)) return { sinif: 'onerilen', kisa: bas };
     return { sinif: 'yok' };
 }
 const YASAL_YOK = 'Amatör avcılık tebliğinde (6/2, Çizelge 7) bu tür için alt boy belirlenmemiş; güncel tebliği kontrol edin.';

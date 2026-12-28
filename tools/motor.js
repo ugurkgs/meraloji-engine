@@ -52,7 +52,7 @@ function sabitSok(src, ad) {
 
 // calculateFishScore'un çağırdığı üst düzey fonksiyonlar (bağımlılık taramasıyla bulundu)
 const FONKSIYONLAR = [
-    'safeNum', 'getSeason', 'getLoc', 'i18n', 'resolveBio', 'getLocalizedRegionName',
+    'safeNum', 'getSeason', 'getLoc', 'tavsiye', 'boyMetni', 'i18n', 'resolveBio', 'getLocalizedRegionName',
     'estimateDeepTemp', 'getGaussianScore', 'getTempGateMultiplier', 'calculateWindScore',
     'isInHabitat', 'calculateUpwelling', 'calculateOxygen', 'applyLightAttenuation',
     'angularDiff', 'asymptoticTriggerSum', 'calculateFishScore'

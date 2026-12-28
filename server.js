@@ -1158,6 +1158,19 @@ function getLoc(fish, field, lang, nested = null) {
     return obj[field] || "-";
 }
 
+// [2026-12-28] Avı yasak türe (protected) yem/takım önerisi GİTMEZ — sahip kararı.
+// Görüldü: /api/fish-search yılan balığı için "Solucan, Karides, Küçük Balık"
+// ve takım öneriyordu. Alan kaldırılmıyor, değeri "-" oluyor: eski APK "-"yi
+// zaten gösteriyor (calculateFishScore'un protected dalı da "-" döndürür).
+function tavsiye(fish, field, lang) {
+    return fish.protected === true ? "-" : getLoc(fish, field, lang, 'advice');
+}
+// [2026-12-28] Boy metni kullanıcının dilinde (legalSizeEn/Es/El zaten vardı ama
+// sunucu her dile Türkçe gönderiyordu). Alan yoksa eskisi gibi undefined kalır.
+function boyMetni(fish, lang) {
+    return fish.legalSize == null ? fish.legalSize : getLoc(fish, 'legalSize', lang);
+}
+
 function getLocalizedRegionName(name, lang) {
     if (!name) return name;
     const r = i18n(lang).regions;
@@ -6605,7 +6618,7 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
             category: fish.category, regions: fish.regions,
             peakHours: fish.peakHours,
             peakHoursDesc: getLoc(fish, 'peakHoursDesc', lang),
-            legalSize: fish.legalSize,
+            legalSize: boyMetni(fish, lang),
             note: getLoc(fish, 'note', lang),
             bait: "-", lure: "-", rig: "-", hook: "-",
             method: "-",
@@ -9329,12 +9342,12 @@ app.get('/api/forecast', async (req, res) => {
                                     bestHour: bestHourStr,
                                     bestHourScore: dailyResult.bestHourScore,
                                     hourlyScores: dailyResult.hourlyScores,
-                                    bait: getLoc(fish, 'bait', lang, 'advice'),
-                                    method: getLoc(fish, 'rig', lang, 'advice'),
-                                    lure: getLoc(fish, 'lure', lang, 'advice'),
-                                    rig: getLoc(fish, 'rig', lang, 'advice'),
+                                    bait: tavsiye(fish, 'bait', lang),
+                                    method: tavsiye(fish, 'rig', lang),
+                                    lure: tavsiye(fish, 'lure', lang),
+                                    rig: tavsiye(fish, 'rig', lang),
                                     note: getLoc(fish, 'note', lang),
-                                    legalSize: fish.legalSize, reason: result.reason,
+                                    legalSize: boyMetni(fish, lang), reason: result.reason,
                                     activation: result.activeTriggers.join(", "),
                                     scoreDetails: result.scoreDetails
                                 }
@@ -9724,12 +9737,12 @@ app.get('/api/forecast', async (req, res) => {
                                 bestHour: todayBestHour,
                                 bestHourScore: todayBestHourScore,
                                 hourlyScores: todayHourlyScores,
-                                bait: getLoc(fish, 'bait', lang, 'advice'),
-                                method: getLoc(fish, 'rig', lang, 'advice'),
-                                lure: getLoc(fish, 'lure', lang, 'advice'),
-                                rig: getLoc(fish, 'rig', lang, 'advice'),
+                                bait: tavsiye(fish, 'bait', lang),
+                                method: tavsiye(fish, 'rig', lang),
+                                lure: tavsiye(fish, 'lure', lang),
+                                rig: tavsiye(fish, 'rig', lang),
                                 note: getLoc(fish, 'note', lang),
-                                legalSize: fish.legalSize, reason: result.reason,
+                                legalSize: boyMetni(fish, lang), reason: result.reason,
                                 scoreDetails: result.scoreDetails
                             }
                         });
@@ -10761,17 +10774,17 @@ app.get('/api/fish-search', async (req, res) => {
                 pressureSensitivity: fish.pressureSensitivity,
                 currentPref: fish.currentPref,
                 wavePref: fish.wavePref,
-                bait: getLoc(fish, 'bait', lang, 'advice'),
-                method: getLoc(fish, 'rig', lang, 'advice'),
-                lure: getLoc(fish, 'lure', lang, 'advice'),
+                bait: tavsiye(fish, 'bait', lang),
+                method: tavsiye(fish, 'rig', lang),
+                lure: tavsiye(fish, 'lure', lang),
                 advice: {
-                    bait: getLoc(fish, 'bait', lang, 'advice'),
-                    lure: getLoc(fish, 'lure', lang, 'advice'),
-                    method: getLoc(fish, 'rig', lang, 'advice'),
-                    rig: getLoc(fish, 'rig', lang, 'advice'),
-                    hook: getLoc(fish, 'hook', lang, 'advice'),
+                    bait: tavsiye(fish, 'bait', lang),
+                    lure: tavsiye(fish, 'lure', lang),
+                    method: tavsiye(fish, 'rig', lang),
+                    rig: tavsiye(fish, 'rig', lang),
+                    hook: tavsiye(fish, 'hook', lang),
                 },
-                legalSize: isProtected ? null : fish.legalSize,
+                legalSize: isProtected ? null : boyMetni(fish, lang),
                 isProtected: isProtected,
                 note: getLoc(fish, 'note', lang),
                 peakHoursDesc: getLoc(fish, 'peakHoursDesc', lang),

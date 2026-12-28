@@ -224,7 +224,7 @@ const SPECIES_DB = {
             rigEn: "Multi-hook rig, float rig", rigEl: "Multi-hook rig, float rig", rigEs: "Multi-hook rig, float rig",
             hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12"
         },
-        legalSize: "11 cm", legalSizeEn: "11 cm", legalSizeEs: "11 cm", legalSizeEl: "11 εκ.",
+        legalSize: "11 cm (önerilen)", legalSizeEn: "11 cm (recommended)", legalSizeEs: "11 cm (recomendado)", legalSizeEl: "11 εκ. (συνιστώμενο)",
         note: "Sürü halinde gezer. Küçük yem ve ince misina şart.",
         noteEn: "Travels in schools. Small bait and thin lines are essential.", noteEl: "Travels in schools. Small bait and thin lines are essential.", noteEs: "Analizando condiciones óptimas para esta especie en tiempo real."
     },
@@ -458,7 +458,7 @@ const SPECIES_DB = {
         regions: ["MARMARA", "EGE", "KARADENİZ", "AKDENİZ"],
         depth: { min: 5, opt: 20, max: 250 },
         advice: { bait: "Karides Parçası, Tavuk Göğsü", lure: "Çapari, LRF Silikon, Micro Jig", rig: "Çapari, LRF", hook: "9 - 12 İnce", baitEn: "Shrimp piece, chicken breast", baitEl: "Shrimp piece, chicken breast", baitEs: "Camarón piece, Pechuga de pollo", lureEn: "Sabiki, LRF soft plastic, micro jig", lureEl: "Sabiki, LRF soft plastic, micro jig", lureEs: "Sabiki, LRF Vinilo, Micro jig", rigEn: "Sabiki, LRF", rigEl: "Sabiki, LRF", rigEs: "Sabiki, LRF", hookEn: "9 - 12 fine", hookEl: "9 - 12 fine", hookEs: "9 - 12 fine" },
-        legalSize: "13 cm", legalSizeEn: "13 cm", legalSizeEs: "13 cm", legalSizeEl: "13 εκ.",
+        legalSize: "12 cm", legalSizeEn: "12 cm", legalSizeEs: "12 cm", legalSizeEl: "12 εκ.",
         note: "Sürü halinde. Çapari ile kova doldurulur.",
         noteEn: "Schooling fish. Sabiki can fill a bucket quickly.", noteEl: "Schooling fish. Sabiki can fill a bucket quickly.", noteEs: "Schooling fish. Sabiki can fill a bucket quickly."
     },
@@ -529,7 +529,7 @@ const SPECIES_DB = {
         regions: ["EGE", "AKDENİZ"],
         depth: { min: 0, opt: 20, max: 50 },
         advice: { bait: "Hamsi, İstavrit", lure: "Metal Kaşık, Jig", rig: "Paternoster, Trolling", hook: "2 - 4", baitEn: "Anchovy, horse mackerel", baitEl: "Anchovy, horse mackerel", baitEs: "Boquerón, horse mackerel", lureEn: "Metal spoon, jig", lureEl: "Metal spoon, jig", lureEs: "Cuchara metálica, Jig", rigEn: "Paternoster, trolling", rigEl: "Paternoster, trolling", rigEs: "Paternoster, Curricán", hookEn: "2 - 4", hookEl: "2 - 4", hookEs: "2 - 4" },
-        legalSize: "18 cm", legalSizeEn: "18 cm", legalSizeEs: "18 cm", legalSizeEl: "18 εκ.",
+        legalSize: "18 cm (önerilen)", legalSizeEn: "18 cm (recommended)", legalSizeEs: "18 cm (recomendado)", legalSizeEl: "18 εκ. (συνιστώμενο)",
         note: "Sürü halinde yüzer. Yaz aylarında Ege ve Akdeniz kıyılarında yoğun.",
         noteEn: "Schooling fish. Dense in Aegean and Mediterranean shores in summer.", noteEl: "Schooling fish. Dense in Aegean and Mediterranean shores in summer.", noteEs: "Schooling fish. Dense in Aegean and Mediterranean shores in summer."
     },
@@ -694,7 +694,7 @@ const SPECIES_DB = {
         regions: ["MARMARA", "EGE", "AKDENİZ"],
         depth: { min: 10, opt: 60, max: 250 },
         advice: { bait: "Karides, Kalamar, Midye, Sülünez, Mamun", lure: "Jig, Silikon", rig: "Dip Takımı", hook: "2 - 6", baitEn: "Shrimp, squid, mussel, worm, Ragworm", baitEl: "Shrimp, squid, mussel, worm, Ragworm", baitEs: "Camarón, Calamar, Mejillón, Gusano, Gusano rojo", lureEn: "Jig, soft plastic", lureEl: "Jig, soft plastic", lureEs: "Jig, Vinilo", rigEn: "Bottom rig", rigEl: "Bottom rig", rigEs: "Aparejo de fondo", hookEn: "2 - 6", hookEl: "2 - 6", hookEs: "2 - 6" },
-        legalSize: "18 cm", legalSizeEn: "18 cm", legalSizeEs: "18 cm", legalSizeEl: "18 εκ.",
+        legalSize: "18 cm (önerilen)", legalSizeEn: "18 cm (recommended)", legalSizeEs: "18 cm (recomendado)", legalSizeEl: "18 εκ. (συνιστώμενο)",
         note: "Kayalık-kumluk karışık dipte gezer. Yem dibe oturmalı. Hafif akıntıda daha istekli vurur.",
         noteEn: "Roams mixed rocky-sandy bottom. Bait must reach bottom. More active in light current.", noteEl: "Roams mixed rocky-sandy bottom. Bait must reach bottom. More active in light current.", noteEs: "Roams mixed rocky-sandy bottom. Bait must reach bottom. More active in light current."
     },
@@ -810,7 +810,7 @@ const SPECIES_DB = {
         regions: ["EGE", "AKDENİZ", "MARMARA"],
         depth: { min: 0, opt: 15, max: 60 }, /* [2026-08-03] min 1→0: nokta 0,1 m okuduğunda server.js'teki "imkansız derinlik" dalı (d < min/2) devreye girip skoru ×0.05 ile sıfırlıyordu. Bu tür kendi optimumu zaten sığ olan bir kıyı balığı; bilek hizası suda beslendiği saha gözlemiyle doğrulandı. GÜVEN: YÜKSEK */
         advice: { bait: "Yengeç, Midye, Mamun", lure: "Silikon Karides", rig: "Şeytan Oltası, Dip Takımı", hook: "2 - 6", baitEn: "Crab, mussel, sand smelt", baitEl: "Crab, mussel, sand smelt", baitEs: "Cangrejo, Mejillón, Galera", lureEn: "Soft plastic shrimp", lureEl: "Soft plastic shrimp", lureEs: "Vinilo Camarón", rigEn: "Paternoster, bottom rig", rigEl: "Paternoster, bottom rig", rigEs: "Paternoster, Aparejo de fondo", hookEn: "2 - 6", hookEl: "2 - 6", hookEs: "2 - 6" },
-        legalSize: "18 cm", legalSizeEn: "18 cm", legalSizeEs: "18 cm", legalSizeEl: "18 εκ.",
+        legalSize: "18 cm (önerilen)", legalSizeEn: "18 cm (recommended)", legalSizeEs: "18 cm (recomendado)", legalSizeEl: "18 εκ. (συνιστώμενο)",
         note: "Sivri burunlu karagöz. Köpüklü su sever.",
         noteEn: "Sharp-nosed bream. Prefers foamy water.", noteEl: "Sharp-nosed bream. Prefers foamy water.", noteEs: "Sharp-nosed bream. Prefiere foamy water."
     },
@@ -935,7 +935,7 @@ const SPECIES_DB = {
         regions: ["EGE", "AKDENİZ"],
         depth: { min: 30, opt: 60, max: 200 },
         advice: { bait: "Canlı Kalamar, Teke", lure: "Jig, Inchiku", rig: "Jig Takımı, Derin Dip", hook: "2/0 - 4/0", baitEn: "Live squid, sand smelt", baitEl: "Live squid, sand smelt", baitEs: "Live Calamar, Galera", lureEn: "Jig, inchiku", lureEl: "Jig, inchiku", lureEs: "Jig, inchiku", rigEn: "Jig setup, deep bottom", rigEl: "Jig setup, deep bottom", rigEs: "Jig setup, deep bottom", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
-        legalSize: "25 cm", legalSizeEn: "25 cm", legalSizeEs: "25 cm", legalSizeEl: "25 εκ.",
+        legalSize: "25 cm (önerilen)", legalSizeEn: "25 cm (recommended)", legalSizeEs: "25 cm (recomendado)", legalSizeEl: "25 εκ. (συνιστώμενο)",
         note: "Derin suyun kralı. Jigging ile efsanevi av. Sert direnç gösterir.",
         noteEn: "King of the deep. Legendary catch on jigging. Fights hard.", noteEl: "King of the deep. Legendary catch on jigging. Fights hard.", noteEs: "King of the deep. Legendary catch on jigging. Fights hard."
     },
@@ -1105,7 +1105,7 @@ const SPECIES_DB = {
         regions: ["EGE", "AKDENİZ"],
         depth: { min: 0, opt: 10, max: 70 },
         advice: { bait: "Karides, Solucan, Deniz kurdu", lure: "Küçük jig", rig: "Hafif dip", hook: "8 - 12", baitEn: "Shrimp, ragworm, lugworm", baitEl: "Shrimp, ragworm, lugworm", baitEs: "Camarón, ragGusano, Gusano de tubo", lureEn: "Small jig", lureEl: "Small jig", lureEs: "Small Jig", rigEn: "Light bottom", rigEl: "Light bottom", rigEs: "Ligero bottom", hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12" },
-        legalSize: "15 cm", legalSizeEn: "15 cm", legalSizeEs: "15 cm", legalSizeEl: "15 εκ.",
+        legalSize: "15 cm (önerilen)", legalSizeEn: "15 cm (recommended)", legalSizeEs: "15 cm (recomendado)", legalSizeEl: "15 εκ. (συνιστώμενο)",
         note: "Lesepsiyen istilacı tür. Kumlu ve çamurlu sığ sularda sürü halinde. Yaz aylarında Akdeniz ve Ege kıyılarında çok yaygın. Dipte karides ve solucanla kolayca avlanır.",
         noteEn: "Lessepsian invasive species. Sandy and muddy shallow waters in schools. Very common in Aegean and Mediterranean shores in summer. Easily caught with shrimp and worm on bottom.", noteEl: "Lessepsian invasive species. Sandy and muddy shallow waters in schools. Very common in Aegean and Mediterranean shores in summer. Easily caught with shrimp and worm on bottom.", noteEs: "Lessepsian invasive species. Sandy and muddy shallow waters in schools. Very common in Aegean and Mediterranean shores in summer. Easily caught with shrimp and worm on bottom."
     },
@@ -1341,7 +1341,7 @@ const SPECIES_DB = {
         regions: ["MARMARA", "EGE", "AKDENİZ"],
         depth: { min: 20, opt: 80, max: 250 },
         advice: { bait: "Balık Eti", lure: "Yok", rig: "Ağır Dip", hook: "4/0 - 8/0", baitEn: "Fish strip", baitEl: "Fish strip", baitEs: "Tira de pescado", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Heavy bottom", rigEl: "Heavy bottom", rigEs: "Pesado bottom", hookEn: "4/0 - 8/0", hookEl: "4/0 - 8/0", hookEs: "4/0 - 8/0" },
-        legalSize: "30 cm", legalSizeEn: "30 cm", legalSizeEs: "30 cm", legalSizeEl: "30 εκ.",
+        legalSize: "30 cm (önerilen)", legalSizeEn: "30 cm (recommended)", legalSizeEs: "30 cm (recomendado)", legalSizeEl: "30 εκ. (συνιστώμενο)",
         note: "Çirkin ama çok lezzetli. Derin suda yaşar. Kuyruk eti makbul.",
         noteEn: "Ugly but very tasty. Lives in deep water. Tail meat is prized.", noteEl: "Ugly but very tasty. Lives in deep water. Tail meat is prized.", noteEs: "Ugly but very tasty. Lives in deep water. Tail meat is prized."
     },
@@ -1371,7 +1371,7 @@ const SPECIES_DB = {
         regions: ["KARADENİZ", "MARMARA", "EGE"],
         depth: { min: 5, opt: 25, max: 60 },
         advice: { bait: "Çapari", lure: "İnce Çapari", rig: "Surf, Çapari", hook: "10 - 14", baitEn: "Sabiki feathers", baitEl: "Sabiki feathers", baitEs: "Sabiki feathers", lureEn: "Fine sabiki", lureEl: "Fine sabiki", lureEs: "Fine Sabiki", rigEn: "Surf, sabiki", rigEl: "Surf, sabiki", rigEs: "Surf, Sabiki", hookEn: "10 - 14", hookEl: "10 - 14", hookEs: "10 - 14" },
-        legalSize: "9 cm", legalSizeEn: "9 cm", legalSizeEs: "9 cm", legalSizeEl: "9 εκ.",
+        legalSize: "9 cm (önerilen)", legalSizeEn: "9 cm (recommended)", legalSizeEs: "9 cm (recomendado)", legalSizeEl: "9 εκ. (συνιστώμενο)",
         note: "Karadeniz'in simgesi. Kış aylarında bollaşır. Tava için ideal.",
         noteEn: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying.", noteEl: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying.", noteEs: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying."
     },
@@ -1603,9 +1603,9 @@ const SPECIES_DB = {
         // 18-20cm "sarıkanat") genç evresidir; tutulması ve satışı YASAKTIR. legalSize "20 cm"
         // tek başına yanıltıcıydı — not eklenerek 20cm altının serbest bırakılması gerektiği
         // (yasal olarak lüfer sayılmadığı) açıkça belirtildi.
-        legalSize: "20 cm", legalSizeEn: "20 cm", legalSizeEs: "20 cm", legalSizeEl: "20 εκ.",
-        note: "Lüferin 20 cm altı yavru evresidir (15-18cm 'çinekop', 18-20cm 'sarıkanat'). 20 cm altındaki bireylerin tutulması ve satışı yasaktır — mutlaka serbest bırakın.",
-        noteEn: "Juvenile bluefish under 20cm (15-18cm 'çinekop', 18-20cm 'sarıkanat'). Keeping or selling fish under 20cm is illegal — always release.", noteEl: "Juvenile bluefish under 20cm. Keeping or selling fish under 20cm is illegal — always release.", noteEs: "Juvenile bluefish under 20cm. Keeping or selling fish under 20cm is illegal — always release."
+        legalSize: "18 cm (lüferin sınırı) · önerilen 20 cm", legalSizeEn: "18 cm (bluefish limit) · recommended 20 cm", legalSizeEs: "18 cm (límite de la anjova) · recomendado 20 cm", legalSizeEl: "18 εκ. (όριο του γοφαριού) · συνιστώμενο 20 εκ.",
+        note: "Lüferin 20 cm altı yavru evresidir (15-18cm 'çinekop', 18-20cm 'sarıkanat'). Yasal alt boy 18 cm (lüferin sınırı): 18 cm altındakilerin tutulması ve satışı yasaktır. Önerilen alt boy 20 cm — daha küçükleri serbest bırakın.",
+        noteEn: "Juvenile bluefish under 20cm (15-18cm 'çinekop', 18-20cm 'sarıkanat'). Legal minimum size is 18cm (the bluefish limit): keeping or selling fish under 18cm is illegal. Recommended minimum is 20cm — release smaller fish.", noteEl: "Νεαρό γοφάρι κάτω των 20 εκ. (15-18 εκ. 'çinekop', 18-20 εκ. 'sarıkanat'). Το νόμιμο ελάχιστο μέγεθος είναι 18 εκ. (το όριο του γοφαριού): η διατήρηση ή πώληση ψαριών κάτω των 18 εκ. απαγορεύεται. Συνιστώμενο ελάχιστο 20 εκ. — απελευθερώστε τα μικρότερα.", noteEs: "Anjova juvenil de menos de 20 cm (15-18 cm 'çinekop', 18-20 cm 'sarıkanat'). La talla mínima legal es 18 cm (la de la anjova): retener o vender ejemplares de menos de 18 cm es ilegal. Talla mínima recomendada: 20 cm — suelte los más pequeños."
     },
     // ═══════════════════════════════════════════════════════════════════
     // TİCARİ BALIKLAR (Hobi oltası ile zor ama bölgede bulunur)
@@ -1631,7 +1631,7 @@ const SPECIES_DB = {
         regions: ["EGE", "AKDENİZ", "MARMARA", "KARADENİZ"],
         depth: { min: 10, opt: 25, max: 100 },
         advice: { bait: "-", lure: "Tüylü Çapari", rig: "Çapari / Ağ", hook: "-", baitEn: "-", baitEl: "-", baitEs: "-", lureEn: "Feathered sabiki", lureEl: "Feathered sabiki", lureEs: "Feathered Sabiki", rigEn: "Sabiki / net", rigEl: "Sabiki / net", rigEs: "Sabiki / net", hookEn: "-", hookEl: "-", hookEs: "-" },
-        legalSize: "11 cm", legalSizeEn: "11 cm", legalSizeEs: "11 cm", legalSizeEl: "11 εκ.",
+        legalSize: "11 cm (önerilen)", legalSizeEn: "11 cm (recommended)", legalSizeEs: "11 cm (recomendado)", legalSizeEl: "11 εκ. (συνιστώμενο)",
         note: "Dikey göç yapar: gündüz 25-100m derin, gece 10-35m yüzeye çıkar. Gece çapari ile tutulabilir.",
         noteEn: "Vertical migration: 25-100m deep during day, rises to 10-35m at night. Can be caught with sabiki at night.", noteEl: "Vertical migration: 25-100m deep during day, rises to 10-35m at night. Can be caught with sabiki at night.", noteEs: "Vertical migration: 25-100m deep during day, rises to 10-35m at night. Can be caught with sabiki at night."
     },
@@ -1697,7 +1697,7 @@ const SPECIES_DB = {
         regions: ["EGE", "AKDENİZ", "MARMARA", "KARADENİZ"],
         depth: { min: 3, opt: 25, max: 80 },
         advice: { bait: "Kurt, Karides", lure: "Yok", rig: "Dip", hook: "8 - 12", baitEn: "Worm, shrimp", baitEl: "Worm, shrimp", baitEs: "Gusano, Camarón", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12" },
-        legalSize: "11 cm", legalSizeEn: "11 cm", legalSizeEs: "11 cm", legalSizeEl: "11 εκ.",
+        legalSize: "12 cm", legalSizeEn: "12 cm", legalSizeEs: "12 cm", legalSizeEl: "12 εκ.",
         note: "Barbunyaya benzer, çizgili. Kayalık kenarlarında.",
         noteEn: "Similar to red mullet but striped. Found along rocky edges.", noteEl: "Similar to red mullet but striped. Found along rocky edges.", noteEs: "Similar to red mullet but striped. Found along rocky edges."
     },
@@ -1949,7 +1949,7 @@ const SPECIES_DB = {
         regions: ["KARADENİZ"],
         depth: { min: 15, opt: 60, max: 200 },
         advice: { bait: "Karides, Kurt", lure: "Yok", rig: "Dip Takımı", hook: "No:4-6", baitEn: "Shrimp, worm", baitEl: "Shrimp, worm", baitEs: "Camarón, Gusano", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom rig", rigEl: "Bottom rig", rigEs: "Aparejo de fondo", hookEn: "No:4-6", hookEl: "No:4-6", hookEs: "No:4-6" },
-        legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
+        legalSize: "13 cm", legalSizeEn: "13 cm", legalSizeEs: "13 cm", legalSizeEl: "13 εκ.",
         note: "Soğuk su dip balığı. Kışın çok verimli.",
         noteEn: "Cold water bottom fish. Very productive in winter.", noteEl: "Cold water bottom fish. Very productive in winter.", noteEs: "Cold water bottom fish. Very productive in winter."
     },
@@ -2128,7 +2128,7 @@ const SPECIES_DB = {
         // [DÜZELTME] Not, türün genel olarak "nesli tehlikede" olduğunu söylüyordu ama
         // Türkiye'ye özgü somut yasal av dönemini (1 Ekim-31 Aralık dışında avı yasak,
         // kota sistemi) belirtmiyordu — kullanıcının fiilen uyması gereken kural buydu.
-        legalSize: "50 cm — dönemsel av yasağı var; tarihler doğrulanamadı, güncel tebliği kontrol edin (IUCN: Kritik Tehlikede, CITES Ek-II)", legalSizeEn: "50 cm — seasonal closure applies; dates unverified, check the current regulation (IUCN: Critically Endangered, CITES Appendix II)", legalSizeEs: "50 cm — veda estacional; fechas sin verificar, consulte la normativa vigente (UICN: En Peligro Crítico, CITES Apéndice II)", legalSizeEl: "50 εκ. — ισχύει εποχική απαγόρευση· οι ημερομηνίες δεν επιβεβαιώθηκαν, ελέγξτε την ισχύουσα ρύθμιση (IUCN: Κρισίμως Κινδυνεύον, CITES Παράρτημα II)",
+        legalSize: "Avı yasak", legalSizeEn: "Fishing banned", legalSizeEs: "Pesca prohibida", legalSizeEl: "Απαγορεύεται η αλιεία",
         note: "Gece avcısı. Lagün, nehir ağzı ve sığ kıyılarda bulunur. Amatör avcılıkta avı tamamen yasaktır (6/2 Tebliğ, Çizelge 1). Avrupa genelinde nesli kritik tehlike altında — yakalanırsa zarar vermeden suya bırakın.",
         noteEn: "Night predator. Found in lagoons, river mouths and shallow shores. In Turkey, recreational fishing for this species is completely banned (Communiqué 6/2, Table 1). Critically endangered across Europe — if caught, release it unharmed.", noteEl: "Νυχτερινός θηρευτής. Ζει σε λιμνοθάλασσες, εκβολές ποταμών και ρηχές ακτές. Στην Τουρκία η ερασιτεχνική αλιεία του απαγορεύεται πλήρως (Ανακοίνωση 6/2, Πίνακας 1). Κρισίμως κινδυνεύον είδος στην Ευρώπη — αν πιαστεί, απελευθερώστε το χωρίς να το τραυματίσετε.", noteEs: "Depredador nocturno. Vive en lagunas, desembocaduras y costas poco profundas. En Turquía su pesca recreativa está totalmente prohibida (Comunicado 6/2, Tabla 1). En peligro crítico en Europa: si lo captura, libérelo sin dañarlo."
     },
