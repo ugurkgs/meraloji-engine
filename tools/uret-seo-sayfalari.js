@@ -74,8 +74,17 @@ const KATEGORI = {
     'İSTİLACI': 'istilacı', KORUMA: 'koruma altındaki', 'TİCARİ': 'ticari değeri yüksek',
 };
 
+// Tür anahtarı (species.js'teki kayıt nesnesinden). Yardımcılar yalnız s alıyor.
+const ANAHTAR = new Map(Object.entries(S).map(([k, s]) => [s, k]));
+
+// Takvimi gözden geçirilene kadar sayfada 12 aylık takvim yerine eski mevsim
+// verisi kullanılan türler (sahip, 28 Ara 2026). Motordaki takvime dokunulmaz.
+// çinekop: takvim zirvesi Haziran–Eylül, balıkçı bilgisi ve mevsim verisi sonbahar.
+const TAKVIM_KULLANMA = new Set(['cinekop']);
+
 /** 12 aylık etkinlik takvimi geçerliyse dizi, değilse null. */
 function aylikTakvim(s) {
+    if (TAKVIM_KULLANMA.has(ANAHTAR.get(s))) return null;
     const ma = s.monthlyActivity;
     return (Array.isArray(ma) && ma.length === 12 && ma.every(v => isFinite(Number(v)))) ? ma.map(Number) : null;
 }
@@ -168,32 +177,88 @@ function yemler(s, n = 2) {
     return l.length ? l.slice(0, n).join(', ') : null;
 }
 
+// ── Resmî alt boylar ───────────────────────────────────────────────────────
+// 6/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği (2024/21, RG 11.08.2024
+// 32629) Çizelge 7 + 2025/12 (RG 16.04.2025) + 2026/26 (RG 16.09.2026 33372)
+// değişiklikleri. 28 Ara 2026'da Resmî Gazete görüntülerinden okundu.
+// Sitede "yasal boy" YALNIZ buradan yazılır. species.js'teki boy değerleri sahip
+// onayı bekliyor; burada olmayan türün boyu "yasal" diye yazılmaz.
+// Çizelge 7'nin son satırı: "Diğer türler — Yok" (amatör avda alt boy yok).
+//   boy: en az boy/ağırlık · ek: adet sınırı ve zaman yasağı (tebliğdeki gibi)
+const TEBLIG = {
+    levrek: { boy: '25 cm' },
+    lufer: { boy: '18 cm' },
+    cinekop: { boy: '18 cm', not: 'Çinekop lüferin yavrusudur; sınır lüferinkidir.' },
+    eskina: { boy: '35 cm', ek: 'günde en fazla 3 adet' },
+    minekop: { boy: '45 cm' },
+    cipura: { boy: '20 cm' },
+    lidaki: { boy: '20 cm', not: 'Lidaki çipuranın yavrusudur; sınır çipuranınkidir.' },
+    karagoz: { boy: '18 cm' },
+    ahtapot: { boy: '750 gr', ek: 'günde en fazla 1 adet; 15 Nisan–31 Ekim arası avı yasak' },
+    istavrit: { boy: '12 cm' },                     // 2026/26: 13 → 12 cm
+    barbun: { boy: '12 cm' },
+    kefal: { boy: '30 cm' },                        // has kefal, Mugil cephalus
+    akya: { boy: '30 cm', ek: 'günde en fazla 1 adet; 15 Nisan–15 Mayıs arası avı yasak' }, // sarıkuyruk
+    sinarit: { boy: '35 cm' },
+    lipsoz: { boy: '15 cm' },
+    sargoz: { boy: '21 cm' },
+    sarikulak: { boy: '30 cm' },
+    ceran: { boy: '20 cm' },                        // "Diğer kefaller"
+    mavraki: { boy: '20 cm' },                      // "Diğer kefaller"
+    granyoz: { boy: '25 cm' },                      // sarıağız
+    lambuga: { boy: '50 cm', ek: 'günde en fazla 1 adet; 1 Ocak–14 Ağustos arası avı yasak' },
+    uskumru: { boy: '20 cm' },
+    kolyoz: { boy: '18 cm' },
+    kirlangic: { boy: '18 cm' },
+    dil_baligi: { boy: '20 cm', ek: '1 Şubat–14 Mart arası avı yasak' },   // 2026/26
+    yazili_orkinos: { boy: '45 cm', ek: 'günde en fazla 2 adet' },
+    palamut: { boy: '25 cm', ek: '1 Nisan–14 Ağustos arası avı yasak' },
+    mezgit: { boy: '13 cm' },
+    mirlan: { boy: '13 cm' },                       // Merlangius merlangus
+    kalkan: { boy: '45 cm', ek: 'günde en fazla 1 adet; 15 Nisan–15 Haziran arası avı yasak' },
+    tekir: { boy: '12 cm' },
+    pisi: { boy: '20 cm' },
+    fangri: { boy: '15 cm' },                       // kırma mercan, Pagellus erythrinus
+    lahoz: { boy: '50 cm', ek: 'günde en fazla 1 adet; 1 Haziran–31 Ağustos arası avı yasak' },
+    med_leerfish: { boy: '40 cm', ek: 'günde en fazla 1 adet; 15 Nisan–15 Mayıs arası avı yasak' },
+};
+const TEBLIG_KAYNAK = '6/2 Amatör Avcılık Tebliği, Çizelge 7';
+
 /**
  * Yasal boy sınıfı. species.js'te serbest metin; sayfada anlamsız cümle
  * kurulmasın diye ayrıştırılıyor ("Yasal alt boy: Yok. Bu boyun altındaki...").
  *  yasak    → protected ya da "YASAK" (6/2 Tebliğ Çizelge 1: avlanması tamamen yasak)
- *  onerilen → "(Etik)" işaretli: resmî değil, önerilen boy
- *  sayi     → "13 cm", "750 gr", "45 cm — ..." (kisa = baştaki boy)
- *  yok      → "Yok", "-", "Yasal limit yok" ve benzeri
+ *  sayi     → TEBLIG tablosunda var (kisa = boy, tam = boy + adet/zaman yasağı)
+ *  onerilen → tebliğde yok, species.js "(Etik)" işaretli: resmî değil, önerilen boy
+ *  yok      → tebliğde yok (species.js'te sayı yazsa bile "yasal" denmez)
+ * Çinekop: yasal 18 cm (lüfer) + species.js'teki 20 cm "önerilen" olarak ayrıca.
  */
 function yasal(s) {
     const v = String(s.legalSize == null ? '' : s.legalSize).trim();
-    // Yalnız TAMAMEN yasak: "YASAK" / "AVI YASAK". "Haziran avı yasak" gibi
-    // DÖNEMSEL yasak içeren boy metni (lahoz) sayı sınıfında kalır.
     if (s.protected || /^(AVI\s+)?YASAK$/i.test(v)) return { sinif: 'yasak' };
     const bas = (v.match(/^\d+(?:[.,]\d+)?\s*(?:cm|gr|g|kg)\b/i) || [null])[0];
+    const r = TEBLIG[ANAHTAR.get(s)];
+    if (r) {
+        const oneri = (bas && bas.replace(/\s+/g, ' ') !== r.boy && parseFloat(bas) > parseFloat(r.boy)) ? bas : null;
+        return {
+            sinif: 'sayi', kisa: r.boy, oneri, not: r.not || null,
+            tam: r.ek ? `${r.boy} (${r.ek})` : r.boy,
+            agirlik: /gr|kg|\bg\b/.test(r.boy),
+        };
+    }
     if (bas && /\(Etik\)/i.test(v)) return { sinif: 'onerilen', kisa: bas };
-    if (bas) return { sinif: 'sayi', kisa: bas, tam: v };
     return { sinif: 'yok' };
 }
-const YASAL_YOK = 'Kayıtlarımızda bu tür için yasal alt boy bilgisi yok, güncel tebliği kontrol edin.';
+const YASAL_YOK = 'Amatör avcılık tebliğinde (6/2, Çizelge 7) bu tür için alt boy belirlenmemiş; güncel tebliği kontrol edin.';
+const BIRAK = (yl) => yl.agirlik ? 'Bu ağırlığın altındakiler suya geri bırakılmalıdır.' : 'Bu boyun altındaki balıklar suya geri bırakılmalıdır.';
 const YASAK_METIN = (ad) => `${ad} avı tamamen yasaktır (6/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği, Çizelge 1). Yakalanırsa zarar vermeden suya bırakılmalıdır.`;
 
 /** Yavru evre türleri (çinekop, lidaki): boy uyarısı sayfanın en üstünde. */
 function ustUyari(s) {
     const y = yasal(s);
     if (y.sinif !== 'sayi' || !/\(juv\.\)/.test(s.scientificName || '')) return null;
-    return `${s.name} için yasal alt boy ${y.kisa}. Bu boyun altındaki balığı tutmak yasaktır; tutulursa canlı olarak suya bırakılır.`;
+    return `${s.name} için yasal alt boy ${y.kisa}. Bu boyun altındaki balığı tutmak yasaktır; tutulursa canlı olarak suya bırakılır.` +
+        (y.not ? ` ${y.not}` : '') + (y.oneri ? ` Önerilen alt boy: ${y.oneri}.` : '');
 }
 
 /** Derinliğe göre erişim cümlesi — kıyıdan mı, tekneyle mi? */
@@ -331,12 +396,13 @@ function sss(s) {
     if (yl.sinif === 'sayi') {
         q.push({
             s: `${s.name} yasal avlanma boyu kaç cm?`,
-            c: `${s.name} için yasal alt boy sınırı ${yl.tam}. Bu boyun altındaki balıklar suya geri bırakılmalıdır.`,
+            c: `${s.name} için yasal alt boy sınırı ${yl.tam}. ${BIRAK(yl)}` +
+                (yl.oneri ? ` Önerilen alt boy: ${yl.oneri}.` : '') + ` Kaynak: ${TEBLIG_KAYNAK}.`,
         });
     } else if (yl.sinif === 'onerilen') {
         q.push({
             s: `${s.name} yasal avlanma boyu kaç cm?`,
-            c: `${YASAL_YOK} Önerilen alt boy: ${yl.kisa}.`,
+            c: `Önerilen alt boy: ${yl.kisa}. ${YASAL_YOK}`,
         });
     } else if (yl.sinif === 'yok') {
         q.push({ s: `${s.name} yasal avlanma boyu kaç cm?`, c: YASAL_YOK });
@@ -420,7 +486,8 @@ function sayfa(k, s, komsular) {
         ? `<div class="satir"><dt>${kacir(ad)}</dt><dd>${kacir(deger)}</dd></div>` : '';
 
     const yasalHtml = (() => {
-        if (yl.sinif === 'sayi') return `<p><strong>Yasal alt boy:</strong> ${kacir(yl.tam)}. Bu boyun altındaki balıklar suya geri bırakılmalıdır.</p>`;
+        if (yl.sinif === 'sayi') return `<p><strong>Yasal alt boy:</strong> ${kacir(yl.tam)}. ${BIRAK(yl)}` +
+            (yl.oneri ? ` <strong>Önerilen alt boy:</strong> ${kacir(yl.oneri)}.` : '') + ` Kaynak: ${kacir(TEBLIG_KAYNAK)}.</p>`;
         if (yl.sinif === 'onerilen') return `<p><strong>Önerilen alt boy:</strong> ${kacir(yl.kisa)}. ${kacir(YASAL_YOK)}</p>`;
         if (yl.sinif === 'yasak') return `<p><strong>Avı yasaktır.</strong> ${kacir(YASAK_METIN(s.name))}</p>`;
         return `<p>${kacir(YASAL_YOK)}</p>`;
@@ -625,7 +692,8 @@ const ESIK = (s) => {
 const YENI_ESIK = (s) => !!yemler(s) && isFinite(Number((s.depth || {}).opt))
     && Object.values(s.seasons || {}).some(v => Number(v) > 0);
 
-const yayinda = (k) => fs.existsSync(path.join(CIK, slug(k) + '.html'));
+// adres(): özel adresli tür (med_leerfish → akya-ciplak) yayına girdikten sonra da yayında sayılsın.
+const yayinda = (k) => fs.existsSync(path.join(CIK, adres(k) + '.html'));
 const adaylar = Object.entries(S).filter(([, s]) => ESIK(s));
 const disarida = adaylar.filter(([k, s]) => !yayinda(k) && !YENI_ESIK(s)).map(([k]) => k);
 const secili = adaylar.filter(([k, s]) => yayinda(k) || YENI_ESIK(s));

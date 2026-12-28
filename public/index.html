@@ -53,7 +53,7 @@
             "applicationCategory": "SportsApplication",
             "applicationSubCategory": "Balıkçılık tahmini",
             "operatingSystem": "Android 7.0+",
-            "softwareVersion": "4.5.1",
+            "softwareVersion": "5.2.0",
             "inLanguage": ["tr", "en", "es", "el"],
             "isAccessibleForFree": true,
             "screenshot": [
@@ -222,6 +222,7 @@ a:hover{text-decoration:underline}
 
 /* çubuk — "Aynı nokta, iki farklı gün" (#skor) bölümündeki bileşen çubukları */
 .bar{display:block;height:100%;border-radius:3px}
+.bar.k1{width:25%}.bar.k2{width:60%}.bar.k3{width:100%}
 
 /* ── gerçek ekran görüntüleri [2026-09-11] ─────────────────────────────── */
 /* Telefon çerçevesi CSS ile: görüntü dosyaları sade kalsın, çerçeve temayla
@@ -495,9 +496,9 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 40px}
   <!-- ═══ MOTOR ══════════════════════════════════════════════════════ -->
   <section id="motor">
     <p class="kicik">Motorun içi</p>
-    <h2 class="b">100 puanlık bütçe, beş bileşen</h2>
-    <p class="ac">Skor tek bir formülden çıkmıyor. Her bileşenin kendi tavanı var ve
-       toplamları 100 ediyor. Tetikleyiciler <b>artı da eksi de</b> çalışabilir:
+    <h2 class="b">Beş bileşen, tek skor</h2>
+    <p class="ac">Skor tek bir formülden çıkmıyor. Beş bileşen ayrı ayrı hesaplanıp
+       tek skorda birleşiyor. Tetikleyiciler <b>artı da eksi de</b> çalışabilir:
        ani basınç düşüşü puan ekler, ters yönde hareket puan siler.</p>
 
     <div class="butce">
@@ -525,30 +526,18 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 40px}
            eğrisiyle düşer — ama <b>düşüş hızı türün kendi toleransına bağlı</b>.
            Geniş toleranslı bir kefal kenarda makul kalır, dar toleranslı bir
            mezgit hızla düşer.</p>
-        <div class="kod">R = max(T<sub>opt</sub> − T<sub>min</sub>, T<sub>max</sub> − T<sub>opt</sub>)
-
-f(T) = exp( −( |T − T<sub>opt</sub>| ⁄ (R × 0.5) )² )
-
-<span class="yorum">|T − T_opt| ≤ 2 °C  →  f = 1.00  (konfor bandı)
-taban f = 0.10 · sınır dışında 0.03</span></div>
+        <p>Optimumun çevresinde dar bir konfor bandı var; dışında puan çan eğrisiyle
+           düşer ve eğrinin genişliği türün toleransına bağlı.</p>
       </div>
 
       <div class="fm">
         <div class="rol">Termal uyum · ACCLIM</div>
         <h3>Balık son haftayı hatırlar</h3>
         <p>Kitaptaki optimum sabittir, gerçek balık değil. Son günlerin suyu soğuksa
-           konfor bandı da kayar. Motor optimumu <b>deneyime doğru</b> kaydırır —
-           ama sınırlı: kitaptan kopmasın diye kayma yarı-aralığın %35'iyle sınırlı.</p>
-        <div class="kod">T<sub>opt</sub>′ = T<sub>opt</sub> + clamp( α·(T<sub>7g</sub> − T<sub>opt</sub>), ±β·R⁄2 )
-
-<span class="yorum">α = 0.35  optimumun deneyimi izleme gücü
-β = 0.35  azami kayma (yarı-aralık oranı)</span></div>
+           konfor bandı da kayar. Motor optimumu <b>deneyime doğru</b> kaydırır:
+           optimum son 7 günün suyuna doğru kayar, ama sınırlı ölçüde.</p>
       </div>
     </div>
-
-    <p class="ac" style="margin-top:26px">Bunlar sayfa için üretilmiş süs formüller değil,
-       motorun çalışan kodundan. Aynısı 877 türlük veri tabanının her satırında,
-       her analizde işliyor.</p>
 
     <div class="det">
       <h3>Yapay zekâ yok. Determinist bir motor var.</h3>
@@ -557,7 +546,7 @@ taban f = 0.10 · sınır dışında 0.03</span></div>
          algoritma motorunda hesaplanır.</p>
       <p>Sonucu bu belirler: <b>aynı koordinat, aynı saat, aynı koşullar her zaman
          aynı sayıyı verir.</b> Skorun neden o sayı olduğu adım adım izlenebilir —
-         hangi bileşenin kaç puan getirdiği uygulamada tek tek yazıyor.</p>
+         her bileşenin skoru nasıl etkilediği uygulamada görülüyor.</p>
     </div>
   </section>
 
@@ -584,11 +573,11 @@ taban f = 0.10 · sınır dışında 0.03</span></div>
           </div>
         </div>
         <div class="satirlar">
-          <div class="st"><span class="st-ad">Mevsim</span><div class="st-ray"><span class="bar" style="width:100%;background:var(--cyan)"></span></div><span class="st-n">tam</span></div>
-          <div class="st"><span class="st-ad">Sıcaklık</span><div class="st-ray"><span class="bar" style="width:82%;background:var(--cyan)"></span></div><span class="st-n">16,2°</span></div>
-          <div class="st"><span class="st-ad">Aktivite</span><div class="st-ray"><span class="bar" style="width:90%;background:var(--cyan)"></span></div><span class="st-n">şafak</span></div>
-          <div class="st"><span class="st-ad">Çevresel</span><div class="st-ray"><span class="bar" style="width:67%;background:var(--cyan)"></span></div><span class="st-n">0,4 m dalga</span></div>
-          <div class="st"><span class="st-ad">Tetikleyici</span><div class="st-ray"><span class="bar" style="width:83%;background:var(--tur)"></span></div><span class="st-n">basınç ↓</span></div>
+          <div class="st"><span class="st-ad">Mevsim</span><div class="st-ray"><span class="bar k3" style="background:var(--cyan)"></span></div><span class="st-n">tam</span></div>
+          <div class="st"><span class="st-ad">Sıcaklık</span><div class="st-ray"><span class="bar k3" style="background:var(--cyan)"></span></div><span class="st-n">16,2°</span></div>
+          <div class="st"><span class="st-ad">Aktivite</span><div class="st-ray"><span class="bar k3" style="background:var(--cyan)"></span></div><span class="st-n">şafak</span></div>
+          <div class="st"><span class="st-ad">Çevresel</span><div class="st-ray"><span class="bar k2" style="background:var(--cyan)"></span></div><span class="st-n">0,4 m dalga</span></div>
+          <div class="st"><span class="st-ad">Tetikleyici</span><div class="st-ray"><span class="bar k3" style="background:var(--tur)"></span></div><span class="st-n">basınç ↓</span></div>
         </div>
         <div class="gun-son">Şafak penceresi açık, basınç düşüyor, hafif çalkantı var —
            levrek için aranan gün.</div>
@@ -606,11 +595,11 @@ taban f = 0.10 · sınır dışında 0.03</span></div>
           </div>
         </div>
         <div class="satirlar">
-          <div class="st"><span class="st-ad">Mevsim</span><div class="st-ray"><span class="bar" style="width:100%;background:var(--cyan)"></span></div><span class="st-n">tam</span></div>
-          <div class="st"><span class="st-ad">Sıcaklık</span><div class="st-ray"><span class="bar" style="width:39%;background:var(--tur)"></span></div><span class="st-n">13,4°</span></div>
-          <div class="st"><span class="st-ad">Aktivite</span><div class="st-ray"><span class="bar" style="width:45%;background:var(--tur)"></span></div><span class="st-n">zayıf</span></div>
-          <div class="st"><span class="st-ad">Çevresel</span><div class="st-ray"><span class="bar" style="width:11%;background:var(--tur)"></span></div><span class="st-n">2,1 m dalga</span></div>
-          <div class="st"><span class="st-ad">Tetikleyici</span><div class="st-ray"><span class="bar" style="width:33%;background:var(--tur)"></span></div><span class="st-n">basınç ↑</span></div>
+          <div class="st"><span class="st-ad">Mevsim</span><div class="st-ray"><span class="bar k3" style="background:var(--cyan)"></span></div><span class="st-n">tam</span></div>
+          <div class="st"><span class="st-ad">Sıcaklık</span><div class="st-ray"><span class="bar k1" style="background:var(--tur)"></span></div><span class="st-n">13,4°</span></div>
+          <div class="st"><span class="st-ad">Aktivite</span><div class="st-ray"><span class="bar k2" style="background:var(--tur)"></span></div><span class="st-n">zayıf</span></div>
+          <div class="st"><span class="st-ad">Çevresel</span><div class="st-ray"><span class="bar k1" style="background:var(--tur)"></span></div><span class="st-n">2,1 m dalga</span></div>
+          <div class="st"><span class="st-ad">Tetikleyici</span><div class="st-ray"><span class="bar k1" style="background:var(--tur)"></span></div><span class="st-n">basınç ↑</span></div>
         </div>
         <div class="gun-son">Mevsim hâlâ tam puan — ama 2,1 m dalga görüşü kapatmış,
            basınç yükseliyor. Boşuna yol yapma.</div>
