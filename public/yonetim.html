@@ -54,6 +54,16 @@
   .rozet.aktif { background: var(--yesil); color: var(--zemin); }
   .rozet.bitti { background: var(--zemin); color: var(--soluk); border: 1px solid var(--kenar); }
   .soluk { color: var(--soluk); font-size: 13px; }
+  .rakamlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rakamlar div { background: var(--zemin); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--ikincil); }
+  .rakamlar b { display: block; font-size: 22px; color: var(--yazi); font-variant-numeric: tabular-nums; }
+  .tabloKap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding: 4px 0 6px; }
+  th { font-size: 12px; font-weight: 600; color: var(--ikincil); }
+  th, td { text-align: right; padding: 6px 0 6px 10px; border-top: 1px solid var(--kenar); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; word-break: break-word; }
+  select { background: var(--zemin); border: 1px solid var(--kenar); color: var(--yazi); border-radius: 10px; padding: 7px 10px; font-size: 14px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -68,6 +78,19 @@
       <button class="ana" id="btnGiris">Google ile giriş</button>
       <button class="ikinci" id="btnCikis" hidden>Çıkış</button>
     </div>
+  </section>
+
+  <section class="kart" id="sayacKart" hidden>
+    <div class="satir" style="justify-content:space-between">
+      <div class="etiket">SİTE SAYACI</div>
+      <select id="sayacGun" aria-label="Dönem">
+        <option value="7">Son 7 gün</option>
+        <option value="30" selected>Son 30 gün</option>
+        <option value="90">Son 90 gün</option>
+      </select>
+    </div>
+    <div id="sayac" style="display:grid;gap:14px"><div class="soluk">Yükleniyor…</div></div>
+    <div class="soluk">Sayılar en fazla 5 dakika geriden gelir. Balık ve bilgi sayfaları 28 Aralık 2026'da eklendi; öncesinde yalnız ana sayfa sayılıyordu. Bir ziyaretçi birden çok sayfa açabilir. "Play'e basan" kurulum değildir, kurulumlar Play Console'dadır.</div>
   </section>
 
   <section class="kart" id="hediyeKart" hidden>
@@ -185,6 +208,37 @@ async function listele() {
   });
 }
 
+// ── Site sayacı ──
+const SAYFA_ADI = { anasayfa: 'Ana sayfa', en: 'Ana sayfa (İngilizce)', balik: 'Balık türleri listesi',
+  nedir: 'Meraloji nedir?', 'nasil-calisir': 'Nasıl hesaplanır?', pricing: 'Fiyatlar', diger: 'Diğer' };
+const sayfaAdi = (k) => SAYFA_ADI[k] || k.replace(/^balik-/, 'Balık: ');
+const oran = (p, z) => z ? '%' + (100 * p / z).toFixed(1).replace('.', ',') : '–';
+let sayacSira = 0;
+
+function sayacTablo(baslik, ilkSutun, satirlar) {
+  if (!satirlar.length) return '';
+  return `<div class="tabloKap"><table><caption>${baslik}</caption>
+    <thead><tr><th scope="col">${ilkSutun}</th><th scope="col">Ziyaret</th><th scope="col">Play'e basan</th><th scope="col">Oran</th></tr></thead>
+    <tbody>${satirlar.map(([ad, z, p]) => `<tr><td>${kacis(ad)}</td><td>${z}</td><td>${p}</td><td>${oran(p, z)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+async function sayacGoster() {
+  const sira = ++sayacSira, k = $('sayac');
+  k.innerHTML = '<div class="soluk">Yükleniyor…</div>';
+  let kod, j;
+  try { ({ kod, j } = await api('/api/yonetim/site-sayac?gun=' + $('sayacGun').value)); } catch (e) { kod = 0; }
+  if (sira !== sayacSira) return;   // bu arada başka dönem seçildi
+  if (kod !== 200) { k.innerHTML = '<div class="soluk">Sayılar alınamadı.</div>'; return; }
+  const cok = (h) => Object.entries(h).map(([ad, x]) => [ad, x.ziyaret, x.play]).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+  const gunler = j.gunler.filter(g => g.ziyaret || g.play).reverse();
+  if (!gunler.length) { k.innerHTML = '<div class="soluk">Bu dönemde kayıt yok.</div>'; return; }
+  k.innerHTML = `<div class="rakamlar"><div><b>${j.ziyaret}</b>ziyaret</div><div><b>${j.play}</b>Play'e basan</div><div><b>${oran(j.play, j.ziyaret)}</b>oran</div></div>`
+    + sayacTablo('Sayfalar', 'Sayfa', cok(j.sayfa).map(([ad, z, p]) => [sayfaAdi(ad), z, p]))
+    + sayacTablo('Nereden geldiler', 'Kaynak etiketi', cok(j.kaynak).map(([ad, z, p]) => [ad === 'dogrudan' ? 'Etiketsiz (Google, doğrudan)' : ad, z, p]))
+    + sayacTablo('Günler', 'Gün', gunler.map(g => [g.gun.split('-').reverse().join('.'), g.ziyaret, g.play]));
+}
+$('sayacGun').onchange = sayacGoster;
+
 $('btnGiris').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
   .catch(e => { $('girisDurum').textContent = 'Giriş olmadı: ' + e.message; });
 $('btnCikis').onclick = () => auth.signOut();
@@ -231,13 +285,14 @@ $('btnVer').onclick = async () => {
 
 auth.onAuthStateChanged(async (u) => {
   $('btnGiris').hidden = !!u; $('btnCikis').hidden = !u;
-  $('hediyeKart').hidden = true; $('listeKart').hidden = true;
+  $('sayacKart').hidden = true; $('hediyeKart').hidden = true; $('listeKart').hidden = true;
   if (!u) { $('girisDurum').textContent = 'Bu sayfa yalnız Meraloji yöneticisi içindir.'; return; }
   $('girisDurum').textContent = 'Kontrol ediliyor…';
   const { kod } = await api('/api/yonetim/hediyeler');
   if (kod === 200) {
     $('girisDurum').textContent = 'Giriş: ' + (u.email || u.uid);
-    $('hediyeKart').hidden = false; $('listeKart').hidden = false;
+    $('sayacKart').hidden = false; $('hediyeKart').hidden = false; $('listeKart').hidden = false;
+    sayacGoster();
     listele();
   } else {
     $('girisDurum').textContent = 'Bu hesabın yönetim yetkisi yok (' + (u.email || u.uid) + ').';
