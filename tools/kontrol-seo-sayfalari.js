@@ -111,8 +111,14 @@ console.log('\n── benzersizlik ───────────────
         .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
     const kelimeler = govde.map(g => g.split(' ').filter(w => w.length > 2).length);
     const ort = Math.round(kelimeler.reduce((a, b) => a + b, 0) / kelimeler.length);
-    const az = kelimeler.filter(n => n < 180).length;
-    ol(`ortalama ${ort} kelime, hepsi 180+ (${az} sayfa altında)`, az === 0);
+    // [2026-12-28] Avı TAMAMEN yasak türlerin sayfası bilerek kısa: yem/takım ve
+    // 'ne zaman avlanır' bölümleri yok (avı öğretmiyoruz). Kurala dahil değiller,
+    // ama adları her koşuda yazılır ki kısalık gözden kaçmasın.
+    const yasak = sayfalar.map(s => s.h.includes('— Avı Yasak Bir Tür</h1>'));
+    const az = kelimeler.filter((n, i) => n < 180 && !yasak[i]).length;
+    ol(`ortalama ${ort} kelime, hepsi 180+ (${az} sayfa altında)`, az === 0,
+        sayfalar.filter((s, i) => kelimeler[i] < 180 && !yasak[i]).map(s => s.f).join(', '));
+    console.log(`    (avı yasak, kuraldan muaf: ${sayfalar.filter((s, i) => yasak[i]).map((s, i) => s.f).join(', ') || 'yok'})`);
 }
 
 // ── 5) Bağlantılar ve görseller ─────────────────────────────────────────────

@@ -4,23 +4,23 @@
     <meta charset="UTF-8">
     <!-- Yakınlaştırma engellenmiyor: sayfa okunmak için, erişilebilirlik önce gelir. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Meraloji — Balık Avı Tahmin Uygulaması | F.I.S.H. System</title>
-    <meta name="description" content="Meraloji, NOAA ve Open-Meteo Marine gibi kaynaklardan gelen canlı deniz verisini balık biyolojisiyle karşılaştırır; haritada dokunduğunuz her koordinat için 80 tür üzerinden habitat uyum skoru hesaplar.">
+    <title>Balık Tahmini ve Mera Haritası | Meraloji</title>
+    <meta name="description" content="Haritada noktanı seç; su sıcaklığı, dalga, rüzgâr ve basınca göre 80 türün o anki uyum skorunu gör. Google Play'den indir.">
     <link rel="canonical" href="https://meraloji.com/">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MERALOJİ">
     <meta property="og:locale" content="tr_TR">
     <meta property="og:url" content="https://meraloji.com/">
-    <meta property="og:title" content="Meraloji — Balık Avı Tahmin Uygulaması">
-    <meta property="og:description" content="Meraloji, NOAA ve Open-Meteo Marine gibi kaynaklardan gelen canlı deniz verisini balık biyolojisiyle karşılaştırır; haritada dokunduğunuz her koordinat için 80 tür üzerinden habitat uyum skoru hesaplar.">
+    <meta property="og:title" content="Balık Tahmini ve Mera Haritası | Meraloji">
+    <meta property="og:description" content="Haritada noktanı seç; su sıcaklığı, dalga, rüzgâr ve basınca göre 80 türün o anki uyum skorunu gör. Google Play'den indir.">
     <meta property="og:image" content="https://meraloji.com/icons/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Meraloji — Balık Avı Tahmin Uygulaması">
-    <meta name="twitter:description" content="Meraloji, NOAA ve Open-Meteo Marine gibi kaynaklardan gelen canlı deniz verisini balık biyolojisiyle karşılaştırır; haritada dokunduğunuz her koordinat için 80 tür üzerinden habitat uyum skoru hesaplar.">
+    <meta name="twitter:title" content="Balık Tahmini ve Mera Haritası | Meraloji">
+    <meta name="twitter:description" content="Haritada noktanı seç; su sıcaklığı, dalga, rüzgâr ve basınca göre 80 türün o anki uyum skorunu gör. Google Play'den indir.">
     <meta name="twitter:image" content="https://meraloji.com/icons/og-image.png">
 
     <link rel="manifest" href="/manifest.json">
@@ -70,7 +70,7 @@
                 "Haritada herhangi bir deniz noktası için tür bazlı avlanma skoru",
                 "80 balık türü — Ege, Akdeniz, Marmara ve Karadeniz",
                 "22 çevresel parametre: su sıcaklığı, dalga, akıntı, basınç, ay fazı, plankton, termoklin, görüş mesafesi",
-                "Uydu su sıcaklığı (NOAA) ile model verisinin füzyonu",
+                "Uydu su sıcaklığı (NASA MUR) ile model verisinin füzyonu",
                 "Deniz tabanı derinlik ve dip yapısı (EMODnet, GEBCO)",
                 "Nehir ağzı tuzluluk etkisi",
                 "Bölge tarama — yarıçap içindeki en yüksek skorlu noktalar",
@@ -408,7 +408,7 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 40px}
       </div>
 
       <h1>Canlı deniz verisi,<br><span>balık biyolojisiyle</span> hesaplanır.</h1>
-      <p class="alt-m">Meraloji; <b>NOAA</b>, <b>Open-Meteo Marine</b> ve <b>EMODnet</b>
+      <p class="alt-m">Meraloji bir <b>balık tahmini</b> uygulamasıdır: <b>NASA MUR</b>, <b>Open-Meteo Marine</b> ve <b>EMODnet</b>
          gibi kaynaklardan gelen anlık ölçümleri her türün kendi sıcaklık toleransı,
          mevsimi ve derinlik davranışıyla karşılaştırır. Haritada dokunduğun koordinat
          için <b>0–100 arası habitat uyum skoru</b> üretir.</p>
@@ -628,7 +628,7 @@ taban f = 0.10 · sınır dışında 0.03</span></div>
        sapması hesaba giriyor, hangisinin ne kadar katkı verdiği kayda geçiyor.</p>
 
     <div class="kunye">
-      <div class="kr"><b>NOAA</b><span>Uydu deniz yüzeyi sıcaklığı — piksel sayısı ve ölçümün kaç gün önce alındığıyla birlikte</span></div>
+      <div class="kr"><b>NASA MUR</b><span>Uydu deniz yüzeyi sıcaklığı (NOAA CoastWatch sunucusundan) — piksel sayısı ve ölçümün kaç gün önce alındığıyla birlikte</span></div>
       <div class="kr"><b>Open-Meteo Marine</b><span>Dalga yüksekliği, periyot ve yönü, yüzey akıntısı</span></div>
       <div class="kr"><b>Open-Meteo</b><span>Hava sıcaklığı, basınç eğilimi, rüzgâr, bulutluluk, yağış</span></div>
       <div class="kr"><b>EMODnet Bathymetry</b><span>Avrupa denizleri derinlik ızgarası — dokunduğun noktanın gerçek derinliği</span></div>
@@ -782,8 +782,8 @@ taban f = 0.10 · sınır dışında 0.03</span></div>
         }
 
         var ref = 'utm_source=' + (utm.utm_source || 'meraloji.com')
-                + '&utm_medium=' + (utm.utm_medium || 'site')
-                + (utm.utm_campaign ? '&utm_campaign=' + utm.utm_campaign : '');
+                + '&utm_medium=' + (utm.utm_medium || 'web')
+                + '&utm_campaign=' + (utm.utm_campaign || 'anasayfa');
         document.querySelectorAll('a[href="' + PLAY + '"]').forEach(function (a) {
             a.href = PLAY + '&referrer=' + encodeURIComponent(ref);
             a.addEventListener('click', function () { olay('play'); });

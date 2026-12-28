@@ -3,21 +3,33 @@
  * SEO SAYFA ÜRETİCİSİ — balık türü sayfaları + robots.txt + sitemap.xml
  *
  * NEDEN ÜRETİLİYOR, ELLE YAZILMIYOR: içerik species.js'ten geliyor. Tür verisi
- * değişince sayfalar da değişmeli; elle yazılan 241 sayfa ilk güncellemede
+ * değişince sayfalar da değişmeli; elle yazılan sayfalar ilk güncellemede
  * gerçekle uyumsuz hâle gelir ve yanlış bilgi yayınlamış oluruz.
  *
- * NEDEN 874 DEĞİL 241: sayfa ancak arkasında gerçek veri varsa değerlidir.
+ * NEDEN HER TÜR DEĞİL: sayfa ancak arkasında gerçek veri varsa değerlidir.
  * İçeriği zayıf yüzlerce sayfa Google'da "doorway page" sayılır ve SİTENİN
  * TAMAMINI aşağı çeker. Eşik: not + yem + rapala + takım + bilimsel ad + bölge.
  *
- * ŞABLON TUZAĞI: 241 sayfa birbirinin kopyası görünürse yine ceza yer. Bu
- * yüzden metinler veriye göre DALLANIYOR — mevsim skoru, derinlik, ay fazı,
- * bölge sayısı ve yumurtlama dönemi farklı cümleler üretiyor.
+ * ŞABLON TUZAĞI: sayfalar birbirinin kopyası görünürse yine ceza yer. Bu
+ * yüzden metinler veriye göre DALLANIYOR — mevsim, derinlik, ay fazı, bölge
+ * sayısı ve yumurtlama dönemi farklı cümleler üretiyor.
+ *
+ * [2026-12-28] Tıklama oranı düzenlemesi (sahip onaylı):
+ *  - title "{Tür} Ne Zaman, Hangi Yemle Tutulur?", description soru değil cevap
+ *  - H1 altında kısa cevap + Google Play bağlantısı (utm kaynak etiketiyle)
+ *  - "Hangi aylarda tutulur?" — 12 aylık takvim varsa aylar, yoksa mevsimin ayları
+ *    (ve bunun ay ay ölçüm olmadığı notu); ham katsayı/puan GÖSTERİLMEZ
+ *  - yasal boy dört sınıf: sayı / yok / önerilen / avı yasak (6/2 Tebliğ Çizelge 1)
+ *  - mevsim çubukları sayısız, üç kademe (az / orta / yüksek)
+ *  - lastmod yalnız içeriği değişen sayfada bugünün tarihi
+ *  - YENİ sayfalar: özel adres (SLUG_OZEL) + yem/derinlik/mevsim verisi şartı;
+ *    MEVCUT sayfaların adresine dokunulmaz (diskteki dosya adı esastır)
  *
  * Kullanım: node tools/uret-seo-sayfalari.js
  */
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
 
 const KOK = path.join(__dirname, '..');
 const PUB = path.join(KOK, 'public');
@@ -34,7 +46,23 @@ const kacir = (t) => String(t == null ? '' : t)
 // değeri sıfırlanır. Anahtar stabil olan taraf.
 const slug = (k) => String(k).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// Henüz yayında OLMAYAN türler için okunur adres. Yayındaki bir sayfanın adresi
+// buradan DEĞİŞMEZ: dosya diskte varsa eski adres kullanılır (bkz. adres()).
+const SLUG_OZEL = { med_leerfish: 'akya-ciplak' };
+const adres = (k) => fs.existsSync(path.join(CIK, slug(k) + '.html')) ? slug(k) : (SLUG_OZEL[k] || slug(k));
+
+// Google Play bağlantısı — hangi sayfadan geldiğini Play Console'da görmek için.
+const PLAY = (kampanya) => 'https://play.google.com/store/apps/details?id=com.meraloji.fish' +
+    '&amp;referrer=utm_source%3Dmeraloji.com%26utm_medium%3Dweb%26utm_campaign%3D' + encodeURIComponent(kampanya);
+
 const MEVSIM = { winter: 'Kış', spring: 'İlkbahar', summer: 'Yaz', autumn: 'Sonbahar' };
+// Türkçe ek uyumu: "kışdır" değil "kıştır" (ş sert ünsüz → -tır).
+const MEVSIM_DIR = { winter: 'kıştır', spring: 'ilkbahardır', summer: 'yazdır', autumn: 'sonbahardır' };
+const MEVSIM_DA = { winter: 'kışın', spring: 'ilkbaharda', summer: 'yazın', autumn: 'sonbaharda' };
+const MEVSIM_AY = { winter: [11, 0, 1], spring: [2, 3, 4], summer: [5, 6, 7], autumn: [8, 9, 10] };
+const MEVSIM_TAKVIM = ['spring', 'summer', 'autumn', 'winter'];
+const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+    'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const BOLGE = { MARMARA: 'Marmara', EGE: 'Ege', 'AKDENİZ': 'Akdeniz', 'KARADENİZ': 'Karadeniz' };
 const KATEGORI = {
     KUM_TABAN: 'kumluk tabanda yaşayan', KAYALIK: 'kayalık zeminde yaşayan',
@@ -46,11 +74,126 @@ const KATEGORI = {
     'İSTİLACI': 'istilacı', KORUMA: 'koruma altındaki', 'TİCARİ': 'ticari değeri yüksek',
 };
 
+/** 12 aylık etkinlik takvimi geçerliyse dizi, değilse null. */
+function aylikTakvim(s) {
+    const ma = s.monthlyActivity;
+    return (Array.isArray(ma) && ma.length === 12 && ma.every(v => isFinite(Number(v)))) ? ma.map(Number) : null;
+}
+
+// 12 aylık takvimi olan türde motor seasons'ı DEĞİL takvimi kullanır
+// (monthlyActivity önceliklidir). Sayfa da aynı kaynaktan konuşsun: mevsim
+// değeri = o mevsimin üç ayının ortalaması. Yoksa "Haziran–Eylül" diyen kısa
+// cevabın altında "en verimli dönemi sonbahar" yazar.
 function mevsimSirali(s) {
+    const t = aylikTakvim(s);
     const m = s.seasons || {};
     return Object.entries(MEVSIM)
-        .map(([k, ad]) => ({ ad, p: Number(m[k]) || 0 }))
+        .map(([k, ad]) => ({
+            k, ad,
+            p: t ? MEVSIM_AY[k].reduce((a, i) => a + t[i], 0) / 3 : (Number(m[k]) || 0),
+        }))
         .sort((a, b) => b.p - a.p);
+}
+
+/** Ay listesini takvim sırasıyla, yıl dönümünü de bitişik sayarak aralıklara böler. */
+function ayAraliklari(aylar) {
+    const var_ = new Set(aylar);
+    if (var_.size === 12) return ['yıl boyu'];
+    // Başlangıç: kendisinden önceki ay listede olmayan ay.
+    const bas = [...var_].filter(m => !var_.has((m + 11) % 12)).sort((a, b) => a - b);
+    return bas.map(b => {
+        let son = b;
+        while (var_.has((son + 1) % 12) && ((son + 1) % 12) !== b) son = (son + 1) % 12;
+        return son === b ? AY[b] : `${AY[b]}–${AY[son]}`;
+    });
+}
+
+/**
+ * "Hangi aylarda tutulur?" — YALNIZ mevcut veriden.
+ *  - 12 aylık etkinlik takvimi varsa: zirvenin %85'ine ulaşan aylar.
+ *  - Yoksa: en verimli mevsim(ler)in ayları + "ay ay ölçüm değildir" notu.
+ * Hiçbir yerde katsayı/puan yazılmaz. "Yalnız bu aylarda" anlamı çıkmasın diye
+ * "diğer aylarda da tutulabilir" cümlesi hep eklenir.
+ * Dönüş: { metin, not, yer (cümle içi zaman ifadesi: "Ağustos–Aralık aylarında") }
+ */
+function aylar(s) {
+    const v = aylikTakvim(s);
+    if (v) {
+        const enB = Math.max(...v), enK = Math.min(...v);
+        if (enB - enK < 0.25) return {
+            metin: 'Belirgin bir mevsim farkı göstermez; yıl boyu tutulabilir.',
+            not: 'Türün aylık etkinlik takvimine göredir.', yer: 'yıl boyu',
+        };
+        const ar = ayAraliklari(v.map((x, i) => x >= enB * 0.85 ? i : -1).filter(i => i >= 0));
+        const liste = ar.join(' ve ');
+        return {
+            metin: `En verimli aylar ${liste}. Diğer aylarda da tutulabilir.`,
+            not: 'Türün aylık etkinlik takvimine göredir.',
+            yer: `${liste} aylarında`,
+        };
+    }
+    const ms = mevsimSirali(s);
+    if (!ms[0].p) return null;
+    if (ms[0].p - ms[3].p < 0.25) return {
+        metin: 'Belirgin bir mevsim farkı göstermez; yıl boyu tutulabilir.',
+        not: 'Mevsim bilgisine göredir, ay ay ölçüm değildir.', yer: 'yıl boyu',
+    };
+    // Zirveye çok yakın ikinci mevsim de "en verimli" sayılır (en fazla iki).
+    const enler = ms.filter(m => ms[0].p - m.p <= 0.05).slice(0, 2)
+        .sort((a, b) => MEVSIM_TAKVIM.indexOf(a.k) - MEVSIM_TAKVIM.indexOf(b.k));
+    const adlar = enler.map(m => m.ad.toLocaleLowerCase('tr'));
+    const ar = ayAraliklari(enler.flatMap(m => MEVSIM_AY[m.k])).join(', ');
+    const yer = enler.length === 1 ? MEVSIM_DA[enler[0].k]
+        : `${adlar[0]} ve ${MEVSIM_DA[enler[1].k]}`;
+    return {
+        metin: `En verimli dönem ${adlar.join(' ve ')} (${ar}). Diğer aylarda da tutulabilir.`,
+        not: 'Mevsim bilgisine göredir, ay ay ölçüm değildir.',
+        yer,
+    };
+}
+
+/** Mevsim çubuğu kademesi — ham katsayı yerine üç kelime. */
+function kademe(p) {
+    if (p >= 0.7) return { ad: 'yüksek', c: 'k3' };
+    if (p >= 0.4) return { ad: 'orta', c: 'k2' };
+    return { ad: 'az', c: 'k1' };
+}
+
+/** İlk iki yem, küçük harf, parantez açıklamaları atılmış: "karides parçası, tavuk göğsü". */
+function yemler(s, n = 2) {
+    const b = (s.advice || {}).bait;
+    if (!b || /^\s*-\s*$/.test(b)) return null;
+    const l = String(b).split(',').map(x => x.replace(/\([^)]*\)/g, '').trim()).filter(Boolean)
+        .map(x => x.toLocaleLowerCase('tr'));
+    return l.length ? l.slice(0, n).join(', ') : null;
+}
+
+/**
+ * Yasal boy sınıfı. species.js'te serbest metin; sayfada anlamsız cümle
+ * kurulmasın diye ayrıştırılıyor ("Yasal alt boy: Yok. Bu boyun altındaki...").
+ *  yasak    → protected ya da "YASAK" (6/2 Tebliğ Çizelge 1: avlanması tamamen yasak)
+ *  onerilen → "(Etik)" işaretli: resmî değil, önerilen boy
+ *  sayi     → "13 cm", "750 gr", "45 cm — ..." (kisa = baştaki boy)
+ *  yok      → "Yok", "-", "Yasal limit yok" ve benzeri
+ */
+function yasal(s) {
+    const v = String(s.legalSize == null ? '' : s.legalSize).trim();
+    // Yalnız TAMAMEN yasak: "YASAK" / "AVI YASAK". "Haziran avı yasak" gibi
+    // DÖNEMSEL yasak içeren boy metni (lahoz) sayı sınıfında kalır.
+    if (s.protected || /^(AVI\s+)?YASAK$/i.test(v)) return { sinif: 'yasak' };
+    const bas = (v.match(/^\d+(?:[.,]\d+)?\s*(?:cm|gr|g|kg)\b/i) || [null])[0];
+    if (bas && /\(Etik\)/i.test(v)) return { sinif: 'onerilen', kisa: bas };
+    if (bas) return { sinif: 'sayi', kisa: bas, tam: v };
+    return { sinif: 'yok' };
+}
+const YASAL_YOK = 'Kayıtlarımızda bu tür için yasal alt boy bilgisi yok, güncel tebliği kontrol edin.';
+const YASAK_METIN = (ad) => `${ad} avı tamamen yasaktır (6/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği, Çizelge 1). Yakalanırsa zarar vermeden suya bırakılmalıdır.`;
+
+/** Yavru evre türleri (çinekop, lidaki): boy uyarısı sayfanın en üstünde. */
+function ustUyari(s) {
+    const y = yasal(s);
+    if (y.sinif !== 'sayi' || !/\(juv\.\)/.test(s.scientificName || '')) return null;
+    return `${s.name} için yasal alt boy ${y.kisa}. Bu boyun altındaki balığı tutmak yasaktır; tutulursa canlı olarak suya bırakılır.`;
 }
 
 /** Derinliğe göre erişim cümlesi — kıyıdan mı, tekneyle mi? */
@@ -62,6 +205,11 @@ function erisim(s) {
     if (opt <= 25) return 'Kıyıdan uzun atışla ya da küçük tekneyle ulaşılabilir derinlikte bulunur.';
     if (opt <= 60) return 'Genellikle tekne gerektirir; kıyıdan tesadüfen yakalanır.';
     return 'Derin su balığıdır, kıyıdan avlanması pratikte mümkün değildir.';
+}
+function derinlikCumle(s) {
+    const d = s.depth || {};
+    if (!isFinite(Number(d.opt))) return null;
+    return `Genellikle ${d.min}–${d.max} metre arasında, en çok ${d.opt} metre civarında bulunur.`;
 }
 
 /** Ay fazı tercihi — gece avında gerçekten işe yarayan bilgi. */
@@ -75,12 +223,10 @@ function ayFazi(s) {
 function yumurtlama(s) {
     const sb = s.spawningBonus;
     if (!sb || typeof sb !== 'object') return null;
-    const aylar = new Set();
-    for (const v of Object.values(sb)) if (v && Array.isArray(v.months)) v.months.forEach(m => aylar.add(m));
-    if (!aylar.size) return null;
-    const AD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-        'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-    const liste = [...aylar].sort((a, b) => a - b).map(m => AD[m] || '').filter(Boolean);
+    const a = new Set();
+    for (const v of Object.values(sb)) if (v && Array.isArray(v.months)) v.months.forEach(m => a.add(m));
+    if (!a.size) return null;
+    const liste = [...a].sort((x, y) => x - y).map(m => AY[m] || '').filter(Boolean);
     return liste.length ? liste.join(', ') : null;
 }
 
@@ -91,9 +237,8 @@ function sicaklik(s) {
 }
 
 // ── özet paragraf ───────────────────────────────────────────────────────────
-// Her tür için farklı cümle kurulumu. Aynı şablonun 241 kez tekrarı, arama
-// motoruna "bu sayfalar tek bir kalıptan üretilmiş" der ve hepsini birden
-// değersizleştirir.
+// Her tür için farklı cümle kurulumu. Aynı şablonun tekrarı, arama motoruna
+// "bu sayfalar tek bir kalıptan üretilmiş" der ve hepsini birden değersizleştirir.
 function ozet(s) {
     const c = [];
     const tur = KATEGORI[s.category] || 'deniz';
@@ -109,12 +254,15 @@ function ozet(s) {
         c.push(`${s.name}, ${tur} bir deniz canlısıdır.`);
     }
 
-    // Mevsim farkı belirginse söyle; değilse "yıl boyu" de. Zayıf farkı
-    // güçlüymüş gibi anlatmak, kullanıcıyı boş bir sezona göndermek olur.
-    if (en.p - dip.p >= 0.25) {
-        c.push(`En verimli dönemi ${en.ad.toLowerCase()}, en durgun dönemi ise ${dip.ad.toLowerCase()}dır.`);
-    } else if (en.p > 0) {
-        c.push('Yıl boyunca avlanabilir; mevsimler arasında belirgin bir fark göstermez.');
+    // Avı yasak türde "en verimli dönem" cümlesi kurulmaz.
+    if (yasal(s).sinif !== 'yasak') {
+        // Mevsim farkı belirginse söyle; değilse "yıl boyu" de. Zayıf farkı
+        // güçlüymüş gibi anlatmak, kullanıcıyı boş bir sezona göndermek olur.
+        if (en.p - dip.p >= 0.25) {
+            c.push(`En verimli dönemi ${en.ad.toLocaleLowerCase('tr')}, en durgun dönemi ise ${MEVSIM_DIR[dip.k]}.`);
+        } else if (en.p > 0) {
+            c.push('Yıl boyunca avlanabilir; mevsimler arasında belirgin bir fark göstermez.');
+        }
     }
 
     const e = erisim(s);
@@ -126,28 +274,49 @@ function ozet(s) {
     return c.join(' ');
 }
 
+/** H1'in hemen altındaki 2-3 cümlelik cevap: ne zaman, hangi yem, kaç metre. */
+function kisaCevap(s) {
+    if (yasal(s).sinif === 'yasak') return YASAK_METIN(s.name);
+    const c = [];
+    const a = aylar(s);
+    if (a) c.push(a.yer === 'yıl boyu' ? `${s.name} yıl boyu tutulabilir.` : `${s.name} en çok ${a.yer} tutulur.`);
+    const y = yemler(s);
+    if (y) c.push(`En çok kullanılan yemler: ${y}.`);
+    const d = derinlikCumle(s);
+    if (d) c.push(d);
+    return c.join(' ');
+}
+
 // ── SSS ─────────────────────────────────────────────────────────────────────
-// Arama motorunda zengin sonuç (rich snippet) olarak çıkar. Sorular gerçek
-// balıkçının Google'a yazdığı biçimde: "levrek ne zaman avlanır".
+// Sorular gerçek balıkçının Google'a yazdığı biçimde. Görünen metin ve FAQPage
+// yapısal verisi AYNI diziden üretilir; ikisi birebir aynı kalır.
 function sss(s) {
     const q = [];
     const ms = mevsimSirali(s);
     const a = s.advice || {};
+    const yl = yasal(s);
 
-    q.push({
-        s: `${s.name} ne zaman avlanır?`,
-        c: `${s.name} için en verimli mevsim ${ms[0].ad.toLowerCase()}dır.` +
-            (s.peakHoursDesc ? ` Gün içinde en aktif olduğu zaman: ${s.peakHoursDesc}.` : '') +
-            (ayFazi(s) ? ' ' + ayFazi(s) : ''),
-    });
-
-    if (a.bait || a.lure) {
+    if (yl.sinif === 'yasak') {
+        q.push({ s: `${s.name} avlamak yasak mı?`, c: YASAK_METIN(s.name) });
+    } else {
         q.push({
-            s: `${s.name} hangi yemle tutulur?`,
-            c: [a.bait && `Doğal yem olarak ${a.bait} kullanılır.`,
-                a.lure && `Yapay yem tercih edilecekse ${a.lure} işe yarar.`]
-                .filter(Boolean).join(' '),
+            s: `${s.name} ne zaman avlanır?`,
+            c: `${s.name} için en verimli mevsim ${MEVSIM_DIR[ms[0].k]}.` +
+                (s.peakHoursDesc ? ` Gün içinde en aktif olduğu zaman: ${s.peakHoursDesc}.` : '') +
+                (ayFazi(s) ? ' ' + ayFazi(s) : ''),
         });
+
+        const ay = aylar(s);
+        if (ay) q.push({ s: `${s.name} hangi aylarda tutulur?`, c: `${ay.metin} ${ay.not}` });
+
+        if (a.bait || a.lure) {
+            q.push({
+                s: `${s.name} hangi yemle tutulur?`,
+                c: [a.bait && `Doğal yem olarak ${a.bait} kullanılır.`,
+                    a.lure && `Yapay yem tercih edilecekse ${a.lure} işe yarar.`]
+                    .filter(Boolean).join(' '),
+            });
+        }
     }
 
     const d = s.depth || {};
@@ -159,11 +328,18 @@ function sss(s) {
         });
     }
 
-    if (s.legalSize) {
+    if (yl.sinif === 'sayi') {
         q.push({
             s: `${s.name} yasal avlanma boyu kaç cm?`,
-            c: `${s.name} için yasal alt boy sınırı ${s.legalSize}. Bu boyun altındaki balıklar suya geri bırakılmalıdır.`,
+            c: `${s.name} için yasal alt boy sınırı ${yl.tam}. Bu boyun altındaki balıklar suya geri bırakılmalıdır.`,
         });
+    } else if (yl.sinif === 'onerilen') {
+        q.push({
+            s: `${s.name} yasal avlanma boyu kaç cm?`,
+            c: `${YASAL_YOK} Önerilen alt boy: ${yl.kisa}.`,
+        });
+    } else if (yl.sinif === 'yok') {
+        q.push({ s: `${s.name} yasal avlanma boyu kaç cm?`, c: YASAL_YOK });
     }
 
     const y = yumurtlama(s);
@@ -177,49 +353,78 @@ function sss(s) {
     return q;
 }
 
+// ── title / description ─────────────────────────────────────────────────────
+// Google title'ı ~60 karakterde keser; " | Meraloji" ekiyle birlikte 60'ı
+// aşmayan en zengin biçim seçilir. Tür adı (ikinci ad dahil) hiç kısaltılmaz.
+const EK = ' | Meraloji';
+function baslikKur(s) {
+    const ad = s.name;
+    const adaylar = yasal(s).sinif === 'yasak'
+        ? [`${ad} Avı Yasak mı?`, `${ad}`]
+        : [`${ad} Ne Zaman, Hangi Yemle Tutulur?`, `${ad} Ne Zaman Tutulur?`, `${ad} Avı`];
+    return adaylar.find(b => (b + EK).length <= 60) || adaylar[adaylar.length - 1];
+}
+
+// Cümle sınırında kesmek, kelimenin ortasında kesmekten iyidir.
+const kes = (t, n) => {
+    if (t.length <= n) return t;
+    const kisa = t.slice(0, n);
+    const nokta = kisa.lastIndexOf('. ');
+    return nokta > n * 0.55 ? kisa.slice(0, nokta + 1) : kisa.replace(/\s\S*$/, '…');
+};
+
+/** Soru sormaz, cevap verir; ~150 karakter. Sığmazsa önce kapanış, sonra yem kısalır. */
+function aciklamaKur(s) {
+    const ad = s.name;
+    const yl = yasal(s);
+    if (yl.sinif === 'yasak') {
+        return kes(`${ad} avı Türkiye'de tamamen yasaktır. Yakalanırsa zarar vermeden suya bırakılmalıdır. Tür hakkında bilgi ve koruma notu burada.`, 160);
+    }
+    const a = aylar(s);
+    const zaman = a ? (a.yer === 'yıl boyu' ? `${ad} yıl boyu tutulabilir.` : `${ad} en çok ${a.yer} tutulur.`) : null;
+    const boy = yl.sinif === 'sayi'
+        ? (ustUyari(s) ? `Yasal boy ${yl.kisa}; altı tutulursa suya bırakılır.` : `Yasal boy ${yl.kisa}.`)
+        : null;
+    const kapanis = 'Derinlik, takım ve saat bilgisi burada.';
+    for (const [yemN, kap] of [[2, true], [2, false], [1, true], [1, false], [0, false]]) {
+        const y = yemN ? yemler(s, yemN) : null;
+        const t = [zaman, y && `Yem: ${y}.`, boy, kap && kapanis].filter(Boolean).join(' ');
+        if (t.length <= 160) return t;
+    }
+    return kes([zaman, boy].filter(Boolean).join(' '), 160);
+}
+
 // ── sayfa ───────────────────────────────────────────────────────────────────
 function sayfa(k, s, komsular) {
-    const u = `${SITE}/balik/${slug(k)}`;
+    const sl = adres(k);
+    const u = `${SITE}/balik/${sl}`;
     const ms = mevsimSirali(s);
     const a = s.advice || {};
+    const yl = yasal(s);
+    const yasak = yl.sinif === 'yasak';
     const bolgeler = (s.regions || []).map(r => BOLGE[r] || r).filter(Boolean);
     const soru = sss(s);
     const ozetMetin = ozet(s);
-    // photoId olması dosyanın VAR OLDUĞU anlamına gelmiyor: 241 türün 170'inde
-    // numara var ama jpg yok (çoğu Güney Afrika türü). Kırık görsel hem
-    // kullanıcıyı hem tarama bütçesini boşa harcar — diskte doğrula.
+    const ay = yasak ? null : aylar(s);
+    const uyariUst = ustUyari(s);
+    // photoId olması dosyanın VAR OLDUĞU anlamına gelmiyor — diskte doğrula.
     const foto = (s.photoId && fs.existsSync(path.join(PUB, 'fish', `${s.photoId}.jpg`)))
         ? `/fish/${s.photoId}.jpg` : null;
 
-    // Google title'ı ~60 karakterde keser. Uzun tür adlarında tam şablon
-    // taşıyor, o yüzden isim uzadıkça şablon kısalıyor — kesilen yarım cümle
-    // göstermektense baştan sığan bir başlık kurmak daha iyi.
-    // Sınır isim uzunluğuna değil, " | Meraloji" ekiyle birlikte ÇIKAN başlığa
-    // konuyor — asıl kesilen o. Sığan en zengin biçim seçilir.
-    const ad = s.name;
-    const EK = ' | Meraloji'.length;
-    const baslik = [
-        `${ad} Avı — Ne Zaman, Nerede, Hangi Yemle?`,
-        `${ad} — Ne Zaman ve Nasıl Avlanır?`,
-        `${ad} Avı — Ne Zaman Avlanır?`,
-        `${ad} Avı`,
-    ].find(b => b.length + EK <= 65) || `${ad} Avı`;
-
-    // Aynı gerekçe description için: 165'i aşan kısım kesiliyor. Cümle
-    // sınırında kesmek, kelimenin ortasında kesmekten iyidir.
-    const kes = (t, n) => {
-        if (t.length <= n) return t;
-        const kisa = t.slice(0, n);
-        const nokta = kisa.lastIndexOf('. ');
-        return nokta > n * 0.55 ? kisa.slice(0, nokta + 1) : kisa.replace(/\s\S*$/, '…');
-    };
-    const aciklama = kes(
-        `${ad} (${s.scientificName}) ne zaman avlanır, hangi yemle tutulur, kaç metrede bulunur? ` +
-        `En verimli dönemi ${ms[0].ad.toLowerCase()}.` + (s.legalSize ? ` Yasal boy: ${s.legalSize}.` : ''),
-        163);
+    const baslik = baslikKur(s);
+    const aciklama = aciklamaKur(s);
+    const h1 = yasak ? `${s.name} — Avı Yasak Bir Tür` : `${s.name} Avı — Ne Zaman, Nerede, Hangi Yemle?`;
+    const ctaMetin = `Bugün senin noktanda koşullar ${s.name} için uygun mu?`;
 
     const satir = (ad, deger) => deger
         ? `<div class="satir"><dt>${kacir(ad)}</dt><dd>${kacir(deger)}</dd></div>` : '';
+
+    const yasalHtml = (() => {
+        if (yl.sinif === 'sayi') return `<p><strong>Yasal alt boy:</strong> ${kacir(yl.tam)}. Bu boyun altındaki balıklar suya geri bırakılmalıdır.</p>`;
+        if (yl.sinif === 'onerilen') return `<p><strong>Önerilen alt boy:</strong> ${kacir(yl.kisa)}. ${kacir(YASAL_YOK)}</p>`;
+        if (yl.sinif === 'yasak') return `<p><strong>Avı yasaktır.</strong> ${kacir(YASAK_METIN(s.name))}</p>`;
+        return `<p>${kacir(YASAL_YOK)}</p>`;
+    })();
 
     const ld = {
         '@context': 'https://schema.org',
@@ -257,7 +462,7 @@ function sayfa(k, s, komsular) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${kacir(baslik)} | Meraloji</title>
+<title>${kacir(baslik)}${EK}</title>
 <meta name="description" content="${kacir(aciklama)}">
 <link rel="canonical" href="${u}">
 <meta property="og:type" content="article">
@@ -282,20 +487,27 @@ ${foto ? `<meta property="og:image" content="${SITE}${foto}">` : ''}
 
 <main>
   <article>
-    <h1>${kacir(s.name)} Avı — Ne Zaman, Nerede, Hangi Yemle?</h1>
+    <h1>${kacir(h1)}</h1>
     <p class="bilimsel"><em>${kacir(s.scientificName)}</em>${s.nameEn ? ` · ${kacir(s.nameEn)}` : ''}</p>
+    ${uyariUst ? `<div class="uyari ust-uyari"><p><strong>⚠ Boy sınırı:</strong> ${kacir(uyariUst)}</p></div>` : ''}
+    <p class="kisa">${kacir(kisaCevap(s))}</p>
+    ${yasak ? '' : `<p class="kisa-cta"><a class="dugme" href="${PLAY(sl)}">${kacir(ctaMetin)} →</a></p>`}
 
     ${foto ? `<img class="foto" src="${foto}" alt="${kacir(s.name)} (${kacir(s.scientificName)})" loading="lazy" width="800" height="500">` : ''}
 
     <p class="ozet">${kacir(ozetMetin)}</p>
 
-    <h2>${kacir(s.name)} ne zaman avlanır?</h2>
-    <p>Mevsimlere göre aktiflik sırası:</p>
+    ${ay ? `<h2>${kacir(s.name)} hangi aylarda tutulur?</h2>
+    <p>${kacir(ay.metin)}</p>
+    <p class="kucuk">${kacir(ay.not)}</p>` : ''}
+
+    ${yasak ? '' : `<h2>${kacir(s.name)} ne zaman avlanır?</h2>
+    <p>Mevsimlere göre aktiflik:</p>
     <ol class="mevsim">
-      ${ms.map(m => `<li><span>${m.ad}</span><i style="--p:${Math.round(m.p * 100)}%"></i><b>${Math.round(m.p * 100)}</b></li>`).join('\n      ')}
+      ${ms.map(m => { const kd = kademe(m.p); return `<li class="${kd.c}"><span>${m.ad}</span><i></i><b>${kd.ad}</b></li>`; }).join('\n      ')}
     </ol>
     ${s.peakHoursDesc ? `<p><strong>Gün içinde en aktif zaman:</strong> ${kacir(s.peakHoursDesc)}</p>` : ''}
-    ${ayFazi(s) ? `<p>${kacir(ayFazi(s))}</p>` : ''}
+    ${ayFazi(s) ? `<p>${kacir(ayFazi(s))}</p>` : ''}`}
 
     <h2>Nerede bulunur?</h2>
     <dl class="kunye">
@@ -305,36 +517,36 @@ ${foto ? `<meta property="og:image" content="${SITE}${foto}">` : ''}
       ${satir('Yaşam alanı', KATEGORI[s.category] ? KATEGORI[s.category].replace(/^./, c => c.toUpperCase()) : '')}
     </dl>
 
-    <h2>Hangi yem ve takımla tutulur?</h2>
+    ${yasak ? '' : `<h2>Hangi yem ve takımla tutulur?</h2>
     <dl class="kunye">
       ${satir('Doğal yem', a.bait)}
       ${satir('Yapay yem', a.lure)}
       ${satir('Takım', a.rig)}
-    </dl>
+    </dl>`}
 
-    ${(s.legalSize || yumurtlama(s)) ? `<h2>Yasal ve etik sınırlar</h2>
+    <h2>Yasal ve etik sınırlar</h2>
     <div class="uyari">
-      ${s.legalSize ? `<p><strong>Yasal alt boy:</strong> ${kacir(s.legalSize)}. Bu boyun altındaki balıklar suya geri bırakılmalıdır.</p>` : ''}
+      ${yasalHtml}
       ${yumurtlama(s) ? `<p><strong>Yumurtlama dönemi:</strong> ${kacir(yumurtlama(s))}. Bu aylarda avı sınırlamak türün sürekliliği açısından önemlidir.</p>` : ''}
       <p class="kucuk">Yasal boy sınırları değişebilir. Güncel tebliğ için Tarım ve Orman Bakanlığı duyurularını takip edin.</p>
-    </div>` : ''}
+    </div>
 
     ${s.note ? `<h2>Avlanma notu</h2><p>${kacir(s.note)}</p>` : ''}
 
     <h2>Sık sorulanlar</h2>
     ${soru.map(x => `<details><summary>${kacir(x.s)}</summary><p>${kacir(x.c)}</p></details>`).join('\n    ')}
 
-    <aside class="cta">
-      <h2>Bugün ${kacir(s.name)} tutulur mu?</h2>
+    ${yasak ? '' : `<aside class="cta">
+      <h2>${kacir(ctaMetin)}</h2>
       <p>Bu sayfadaki bilgiler türün genel davranışını anlatır. Meraloji, bulunduğun noktadaki
-         <strong>anlık su sıcaklığı, dalga, basınç, akıntı ve ay fazını</strong> okuyup ${kacir(s.name)}
-         için o an geçerli bir aktiflik skoru hesaplar.</p>
-      <a class="dugme" href="/">Haritada kendi noktana bak →</a>
-    </aside>
+         <strong>anlık su sıcaklığı, dalga, basınç, akıntı ve ay fazını</strong> okuyup koşulların
+         ${kacir(s.name)} için ne kadar uygun olduğunu gösteren bir uyum skoru hesaplar.</p>
+      <a class="dugme" href="${PLAY(sl)}">Google Play'den indir →</a>
+    </aside>`}
 
     ${komsular.length ? `<h2>Benzer türler</h2>
     <ul class="komsu">
-      ${komsular.map(n => `<li><a href="/balik/${slug(n.k)}">${kacir(n.ad)}</a></li>`).join('\n      ')}
+      ${komsular.map(n => `<li><a href="/balik/${adres(n.k)}">${kacir(n.ad)}</a></li>`).join('\n      ')}
     </ul>` : ''}
   </article>
 </main>
@@ -350,7 +562,7 @@ ${foto ? `<meta property="og:image" content="${SITE}${foto}">` : ''}
 
 // ── stil ────────────────────────────────────────────────────────────────────
 // Tek dosya, tüm sayfalar paylaşıyor. Uygulamanın koyu temasıyla aynı dil.
-const STIL = `:root{--zemin:#081420;--kart:#0b1a2b;--kenar:#1b3category;--cam:#00d4ff;--metin:#dce8f5;--soluk:#8ba4c7;--sari:#ffd500}
+const STIL = `:root{--zemin:#081420;--kart:#0b1a2b;--kenar:#16304a;--cam:#00d4ff;--metin:#dce8f5;--soluk:#8ba4c7;--sari:#ffd500}
 *{box-sizing:border-box}
 body{margin:0;background:var(--zemin);color:var(--metin);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--cam);text-decoration:none}a:hover{text-decoration:underline}
@@ -363,13 +575,17 @@ main{max-width:820px;margin:0 auto;padding:0 20px 48px}
 h1{font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin:.2em 0 .1em}
 h2{font-size:clamp(19px,3vw,23px);margin:1.9em 0 .5em;color:var(--cam)}
 .bilimsel{color:var(--soluk);margin:.2em 0 1.2em;font-size:15px}
+.kisa{font-size:17.5px;margin:0 0 12px}
+.kisa-cta{margin:0 0 24px}
+.ust-uyari{margin:0 0 14px}
 .foto{width:100%;height:auto;border-radius:12px;border:1px solid #16304a;display:block;margin:0 0 20px}
-.ozet{font-size:17.5px;border-left:3px solid var(--cam);padding-left:16px;margin:0 0 8px}
+.ozet{font-size:17px;border-left:3px solid var(--cam);padding-left:16px;margin:0 0 8px}
 .mevsim{list-style:none;padding:0;margin:.6em 0}
-.mevsim li{display:grid;grid-template-columns:88px 1fr 34px;align-items:center;gap:10px;margin:7px 0}
+.mevsim li{display:grid;grid-template-columns:88px 1fr 64px;align-items:center;gap:10px;margin:7px 0}
 .mevsim i{height:9px;border-radius:5px;background:#16304a;display:block;position:relative;overflow:hidden}
-.mevsim i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:linear-gradient(90deg,#0d7ea8,var(--cam));border-radius:5px}
-.mevsim b{text-align:right;font-variant-numeric:tabular-nums;color:var(--soluk);font-weight:600}
+.mevsim i::after{content:"";position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#0d7ea8,var(--cam));border-radius:5px}
+.mevsim .k1 i::after{width:25%}.mevsim .k2 i::after{width:60%}.mevsim .k3 i::after{width:100%}
+.mevsim b{text-align:right;color:var(--soluk);font-weight:600;font-size:14px}
 .kunye{margin:.4em 0;padding:0}
 .satir{display:grid;grid-template-columns:180px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid #16304a}
 .satir dt{color:var(--soluk);margin:0}
@@ -392,13 +608,11 @@ details p{margin:.7em 0 .2em;color:var(--soluk)}
 .dizin a{display:block;background:var(--kart);border:1px solid #16304a;border-radius:10px;padding:11px 14px}
 .dizin small{display:block;color:var(--soluk);font-size:12px;font-style:italic}
 .grup{margin:2em 0 .6em;color:var(--cam);font-size:19px}
-`.replace('#1b3category', '#16304a');
+`;
 
 // ── koşu ────────────────────────────────────────────────────────────────────
-// species.js Güney Afrika (SOUTH_AFRICA) ve ABD kuzeydoğu (usne-*) türlerini de
-// içeriyor — motor için anlamlı, Türkçe site için değil. Bunları yayınlamak
-// Türk balıkçıya işine yaramayan 166 sayfa göstermek ve arama motoruna sitenin
-// konusunu bulandırmak olurdu. Coğrafya, veri doluluğu kadar sert bir eşik.
+// species.js Güney Afrika ve ABD kuzeydoğu türlerini de içeriyor — motor için
+// anlamlı, Türkçe site için değil. Coğrafya, veri doluluğu kadar sert bir eşik.
 const TR_DENIZ = new Set(['MARMARA', 'EGE', 'AKDENİZ', 'KARADENİZ']);
 const ESIK = (s) => {
     const a = s.advice || {};
@@ -406,17 +620,22 @@ const ESIK = (s) => {
         && s.scientificName && Array.isArray(s.regions)
         && s.regions.some(r => TR_DENIZ.has(r));
 };
+// YENİ sayfa için ek şart (sahip, 28 Ara): yem, derinlik ve mevsim verisi tam
+// olmayan tür yayına GİRMEZ. Yayındaki sayfaya uygulanmaz (sayfa silinmez).
+const YENI_ESIK = (s) => !!yemler(s) && isFinite(Number((s.depth || {}).opt))
+    && Object.values(s.seasons || {}).some(v => Number(v) > 0);
 
-const secili = Object.entries(S).filter(([, s]) => ESIK(s));
+const yayinda = (k) => fs.existsSync(path.join(CIK, slug(k) + '.html'));
+const adaylar = Object.entries(S).filter(([, s]) => ESIK(s));
+const disarida = adaylar.filter(([k, s]) => !yayinda(k) && !YENI_ESIK(s)).map(([k]) => k);
+const secili = adaylar.filter(([k, s]) => yayinda(k) || YENI_ESIK(s));
+const yeniler = secili.filter(([k]) => !yayinda(k)).map(([k]) => `${k} → /balik/${adres(k)}`);
 if (!secili.length) throw new Error('hiç tür seçilmedi — eşik yanlış olabilir');
-
-fs.mkdirSync(CIK, { recursive: true });
-fs.writeFileSync(path.join(CIK, 'stil.css'), STIL, 'utf8');
 
 // Slug çakışması sessiz veri kaybıdır: iki tür aynı dosyaya yazılır, biri yok olur.
 const gorulen = new Map();
 for (const [k] of secili) {
-    const sl = slug(k);
+    const sl = adres(k);
     if (gorulen.has(sl)) throw new Error(`SLUG ÇAKIŞMASI: ${k} ve ${gorulen.get(sl)} -> ${sl}`);
     gorulen.set(sl, k);
 }
@@ -428,10 +647,18 @@ for (const [k, s] of secili) {
     kategoriye.get(s.category).push({ k, ad: s.name });
 }
 
+// Yazılacak her şey önce burada toplanır: lastmod, eski içerikle KARŞILAŞTIRILARAK
+// konur (değişmeyen sayfaya bugünün tarihini basmak Google'a yalan söylemektir).
+const cikti = new Map();   // mutlak yol → içerik
+const loc2yol = new Map(); // sitemap loc → mutlak yol
+
+cikti.set(path.join(CIK, 'stil.css'), STIL);
 let n = 0;
 for (const [k, s] of secili) {
     const komsu = (kategoriye.get(s.category) || []).filter(x => x.k !== k).slice(0, 6);
-    fs.writeFileSync(path.join(CIK, slug(k) + '.html'), sayfa(k, s, komsu), 'utf8');
+    const yol = path.join(CIK, adres(k) + '.html');
+    cikti.set(yol, sayfa(k, s, komsu));
+    loc2yol.set(`${SITE}/balik/${adres(k)}`, yol);
     n++;
 }
 
@@ -476,14 +703,15 @@ const dizin = `<!DOCTYPE html>
      aynı veriden üretilir.</p>
   ${[...gruplar.entries()].map(([g, liste]) => `<h2 class="grup">${kacir(g)} türler <small>(${liste.length})</small></h2>
   <ul class="dizin">
-    ${liste.map(([k, s]) => `<li><a href="/balik/${slug(k)}">${kacir(s.name)}<small>${kacir(s.scientificName)}</small></a></li>`).join('\n    ')}
+    ${liste.map(([k, s]) => `<li><a href="/balik/${adres(k)}">${kacir(s.name)}<small>${kacir(s.scientificName)}</small></a></li>`).join('\n    ')}
   </ul>`).join('\n  ')}
 </main>
 <footer class="alt"><p>Meraloji — Türkiye kıyıları için balık aktiflik tahmini.</p></footer>
 </body>
 </html>
 `;
-fs.writeFileSync(path.join(CIK, 'index.html'), dizin, 'utf8');
+cikti.set(path.join(CIK, 'index.html'), dizin);
+loc2yol.set(`${SITE}/balik/`, path.join(CIK, 'index.html'));
 
 // ── tanıtım sayfaları ───────────────────────────────────────────────────────
 // Bunlar veriden üretilmiyor, elle yazıldı: uygulamanın ne yaptığını anlatan
@@ -532,8 +760,8 @@ ${sorular ? `<h2>Sık sorulanlar</h2>
 ${sorular.map(x => `<details><summary>${kacir(x.s)}</summary><p>${kacir(x.c)}</p></details>`).join('\n')}` : ''}
   <aside class="cta">
     <h2>Denemek en hızlı yolu</h2>
-    <p>Haritada kendi kıyına tıkla, o noktadaki koşulların hangi türe yaradığını gör.</p>
-    <a class="dugme" href="/">Haritayı aç →</a>
+    <p>Uygulamada haritada kendi kıyına dokun, o noktadaki koşulların hangi türe yaradığını gör.</p>
+    <a class="dugme" href="${PLAY(dosya.replace('.html', ''))}">Google Play'den indir →</a>
   </aside>
 </article></main>
 <footer class="alt">
@@ -545,7 +773,7 @@ ${sorular.map(x => `<details><summary>${kacir(x.s)}</summary><p>${kacir(x.c)}</p
 `;
 }
 
-fs.writeFileSync(path.join(PUB, 'nedir.html'), tanitim({
+cikti.set(path.join(PUB, 'nedir.html'), tanitim({
     dosya: 'nedir.html',
     baslik: 'Meraloji Nedir? Balık Tahmin Uygulaması',
     aciklama: 'Meraloji, Türkiye kıyılarında hangi balığın ne zaman aktif olduğunu tahmin eden uygulamadır. ' +
@@ -590,13 +818,14 @@ fs.writeFileSync(path.join(PUB, 'nedir.html'), tanitim({
     sss: [
         { s: 'Meraloji ücretsiz mi?', c: 'Uygulama ücretsiz kurulur ve temel özellikleriyle kullanılabilir. Saatlik tahmin, uzun tür listesi ve tarama gibi ileri özellikler PRO aboneliğe dahildir. Yeni kullanıcılar için deneme süresi vardır.' },
         { s: 'Hangi denizleri kapsıyor?', c: 'Marmara, Ege, Akdeniz ve Karadeniz. Türkiye kıyılarının tamamı harita üzerinden analiz edilebilir.' },
-        { s: 'Kaç balık türü var?', c: `Tahmin motoru 874 tür içerir. Bunların ${n} tanesi için ayrıntılı avlanma bilgisi (mevsim, derinlik, yem, takım, yasal boy) sitede yayınlanmıştır.` },
+        { s: 'Kaç balık türü var?', c: `Tahmin motoru ${Object.keys(S).length} tür içerir. Bunların ${n} tanesi için ayrıntılı avlanma bilgisi (mevsim, derinlik, yem, takım, yasal boy) sitede yayınlanmıştır.` },
         { s: 'Balık tutacağımı garanti ediyor mu?', c: 'Hayır. Meraloji koşulların türün bilinen davranışına ne kadar uyduğunu hesaplar. Yüksek skor, şartların size çalıştığı anlamına gelir; balığın olacağı anlamına gelmez.' },
         { s: 'İnternet olmadan çalışır mı?', c: 'Analiz için canlı deniz ve hava verisi çekildiğinden internet bağlantısı gerekir. Daha önce bakılan noktalar bir süre önbellekte tutulur.' },
     ],
-}), 'utf8');
+}));
+loc2yol.set(`${SITE}/nedir.html`, path.join(PUB, 'nedir.html'));
 
-fs.writeFileSync(path.join(PUB, 'nasil-calisir.html'), tanitim({
+cikti.set(path.join(PUB, 'nasil-calisir.html'), tanitim({
     dosya: 'nasil-calisir.html',
     baslik: 'Balık Tahmini Nasıl Hesaplanır?',
     aciklama: 'Su sıcaklığı, basınç, dalga, akıntı ve ay fazı balık davranışını nasıl etkiler? ' +
@@ -649,21 +878,41 @@ fs.writeFileSync(path.join(PUB, 'nasil-calisir.html'), tanitim({
         { s: 'Bulanık suda balık tutulur mu?', c: 'Türe bağlıdır. Görerek avlanan türlerde bulanıklık dezavantajdır. Koku ve yanal çizgiyle avlanan dip türleri ise bulanık ve dalgalı suda daha rahat beslenir.' },
         { s: 'Su sıcaklığı kaç derece olmalı?', c: 'Tek bir doğru sıcaklık yoktur; her türün kendi ideal aralığı vardır. Tür sayfalarında bu aralık ayrı ayrı yazılıdır.' },
     ],
-}), 'utf8');
+}));
+loc2yol.set(`${SITE}/nasil-calisir.html`, path.join(PUB, 'nasil-calisir.html'));
 
 // ── sitemap + robots ────────────────────────────────────────────────────────
+// lastmod: içerik değiştiyse bugün, değişmediyse sitemap'teki eski tarih.
 const bugun = new Date().toISOString().slice(0, 10);
-const url = (loc, pri, freq) =>
-    `  <url><loc>${loc}</loc><lastmod>${bugun}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
+const eskiSm = fs.existsSync(path.join(PUB, 'sitemap.xml')) ? fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8') : '';
+const eskiTarih = new Map([...eskiSm.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
+const degisti = (yol) => !fs.existsSync(yol) || fs.readFileSync(yol, 'utf8') !== cikti.get(yol);
+// Ana sayfa bu betikle üretilmiyor (elle yazılır): son commit'e göre değişmiş mi?
+const anaDegisti = (() => {
+    try {
+        const head = execSync('git show HEAD:public/index.html', { cwd: KOK, encoding: 'utf8', maxBuffer: 1 << 24 });
+        return head !== fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
+    } catch (e) { return true; }
+})();
+const tarih = (loc, yol) => {
+    const d = yol ? degisti(yol) : anaDegisti;
+    return d ? bugun : (eskiTarih.get(loc) || bugun);
+};
+const url = (loc, pri, freq, yol) =>
+    `  <url><loc>${loc}</loc><lastmod>${tarih(loc, yol)}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${url(SITE + '/', '1.0', 'daily')}
-${url(SITE + '/balik/', '0.9', 'weekly')}
-${url(SITE + '/nedir.html', '0.8', 'monthly')}
-${url(SITE + '/nasil-calisir.html', '0.8', 'monthly')}
-${sirali.map(([k]) => url(`${SITE}/balik/${slug(k)}`, '0.7', 'monthly')).join('\n')}
+${url(SITE + '/', '1.0', 'daily', null)}
+${url(SITE + '/balik/', '0.9', 'weekly', loc2yol.get(SITE + '/balik/'))}
+${url(SITE + '/nedir.html', '0.8', 'monthly', loc2yol.get(SITE + '/nedir.html'))}
+${url(SITE + '/nasil-calisir.html', '0.8', 'monthly', loc2yol.get(SITE + '/nasil-calisir.html'))}
+${sirali.map(([k]) => { const l = `${SITE}/balik/${adres(k)}`; return url(l, '0.7', 'monthly', loc2yol.get(l)); }).join('\n')}
 </urlset>
 `;
+
+// Değişenleri say, sonra yaz (sitemap karşılaştırmadan SONRA yazılır).
+const degisen = [...cikti.keys()].filter(degisti);
+for (const [yol, icerik] of cikti) fs.writeFileSync(yol, icerik, 'utf8');
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), sitemap, 'utf8');
 
 // Ne engellendiği bilinçli: /api/ tarama kotasını boşa harcar ve zaten
@@ -678,4 +927,6 @@ Sitemap: ${SITE}/sitemap.xml
 
 console.log(`✅ ${n} tür sayfası + dizin + sitemap + robots.txt`);
 console.log(`   ${CIK}`);
-console.log(`   toplam URL: ${n + 4}`);
+console.log(`   toplam URL: ${n + 4} · içeriği değişen dosya: ${degisen.length}`);
+if (yeniler.length) console.log(`   YENİ sayfa: ${yeniler.join(', ')}`);
+if (disarida.length) console.log(`   veri eksik, yayına girmedi: ${disarida.join(', ')}`);
