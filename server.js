@@ -8238,10 +8238,40 @@ function veriKaynagiKapisi(data, istemciSurumu) {
     return kalan;
 }
 
-function applySanitization(data, isProUser) {
+/**
+ * Yanıtın son süzgeci. PRO / deneme / hediye / anonFree → gövde OLDUĞU GİBİ gider.
+ * @param secenek  isteğe bağlı; secenek.widget: istek ana ekran widget'ından mı (source=widget)
+ */
+function applySanitization(data, isProUser, secenek) {
     if (isProUser) {
         return { ...data, isPro: true };
     }
+
+    // [2026-12-28] SAATLİK DİZİ + ANLIK PRO ALANLARI KAPANDI.
+    // Üst düzeydeki basınç/oksijen sıfırlanıyordu ama 24 saatlik dizinin her saatinde
+    // skor, basınç, oksijen, akıntı… açık gidiyordu; uygulamada hepsi PRO kilidinin
+    // arkasında, yanıtı doğrudan okuyan biri bedava alıyordu.
+    //
+    // ACİL GERİ DÖNÜŞ: Render'da UCRETSIZ_SIKI_SUZGEC=false → bu kurallar hiç çalışmaz,
+    // davranış birebir eskisi olur. Kod göndermek gerekmez. Ayar yoksa süzgeç AÇIK.
+    //
+    // NEDEN 0 DEĞİL null: 0 geçerli bir ölçümdür ("0 km/h"). 4.5.0, 4.5.1, 4.5.3 ve
+    // 5.2.0 kaynağında bu alanların okumaları null korumalı. Alan SİLİNMEZ, dizi
+    // uzunluğu DEĞİŞMEZ.
+    //
+    // Sabitler fonksiyonun İÇİNDE: tools/kontrol-veri-sizintisi.js fonksiyonu tek
+    // başına söküp çalıştırıyor.
+    const siki = process.env.UCRETSIZ_SIKI_SUZGEC !== 'false';
+    // Saatlik dizi BEYAZ LİSTE: motora yeni alan eklenirse kendiliğinden KAPALI başlar.
+    const SAATLIK_ACIK = new Set([
+        'hourOffset', 'time',              // Fırtına Arkası kartı 0. saatin zamanını okuyor
+        'cape', 'capeAlert',               // fırtına güvenlik uyarısı
+        'hasActiveFish',                   // var/yok bayrağı, sayı taşımaz
+        'cloud', 'visibility', 'windGust'  // bulut/görüş/hamle bu turda dokunulmadı
+    ]);
+    const GUN_VE_ANLIK_KAPALI = ['chlorophyll', 'thermoclineDepth', 'currentDirection',
+        'swellDirection', 'swellPeriod'];
+    const kapat = (o, alanlar) => { for (const a of alanlar) if (a in o) o[a] = null; };
 
     const sanitizedForecast = data.forecast ? data.forecast.map(day => {
         const base = { ...day };
@@ -8251,6 +8281,8 @@ function applySanitization(data, isProUser) {
         base.current = 0; base.swellHeight = 0; base.precipProb = 0;
         base.hourlyScores = [];
         base.activityWindows = null;
+        // Anlıkta kapatılan klorofil/termoklin/yönler bugünün gününde de aynen duruyor.
+        if (siki) kapat(base, GUN_VE_ANLIK_KAPALI);
 
         base.fishList = day.fishList.slice(0, 3).map(f => ({
             key: f.key, name: f.name, icon: f.icon, score: f.score, // Balık skorunu göster
@@ -8275,6 +8307,24 @@ function applySanitization(data, isProUser) {
         // Teknik metrikleri sıfırla (Temel metrikler açık kalır: temp, airTemp, wave, wind)
         base.oxygen = 0; base.upwelling = 0; base.clarity = 0;
         base.salinity = 0; base.pressure = 0; base.current = 0;
+
+        if (siki) {
+            kapat(base, [...GUN_VE_ANLIK_KAPALI, 'precipProb', 'pressureChange', 'activityWindows']);
+            // ⚠ WIDGET İSTİSNASI: ana ekran widget'ında PRO kilidi yok ve null'ı "0.0 m"
+            // diye YAZIYOR (WidgetUpdateWorker: optDouble(.., 0)). Seçtiği kutuda sahte
+            // "ölü dalga yok" görmesin diye bu İKİ anlık değer widget isteğinde kalır.
+            // Yeni APK'da widget kilidi gelince istisna kaldırılmalı.
+            if (!(secenek && secenek.widget)) kapat(base, ['tide', 'swellHeight']);
+            if ('hourlyScores' in base) base.hourlyScores = [];
+            if (Array.isArray(base.pressureSeries)) base.pressureSeries = base.pressureSeries.map(() => null);
+            if (Array.isArray(base.hourlyTimeline)) {
+                base.hourlyTimeline = base.hourlyTimeline.map(saat => {
+                    const o = {};
+                    for (const a of Object.keys(saat)) o[a] = SAATLIK_ACIK.has(a) ? saat[a] : null;
+                    return o;
+                });
+            }
+        }
 
         // ┌─ ÖZEL UYARILAR — PRO KAPISI [2026-09-01] ──────────────────────────┐
         // │ SIZINTIYDI. `{ ...data.instant }` bir YÜZEYSEL KOPYA; teknik       │
@@ -8567,7 +8617,7 @@ app.get('/api/forecast', async (req, res) => {
             if (!isRetry) retryHakkiAc(_kimlik, _hucre, data);
             const cikti = applySanitization(
                 guvenKapisi(veriKaynagiKapisi(saatNedenKapisi(ruzgarKalkaniKapisi(ozelUyariKapisi(listeyiSurumeGoreKes(data, _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum),
-                isProUser);
+                isProUser, { widget: req.query.source === 'widget' });
             // [2026-08-24] DENEME DURUMU ARTIK İSTEMCİYE BİLDİRİLİYOR.
             //
             // SORUN: deneme kullanıcısı `isPro:true` alıyordu (6064: isProUser =

@@ -81,8 +81,22 @@ const balik = (k) => ({
 const teknikAlanlar = {
     oxygen: 8.1, upwelling: 1.4, clarity: 91, salinity: 38.6,
     pressure: 1013, tide: 0.4, current: 0.22,
-    swellHeight: 1.1, precipProb: 40
+    swellHeight: 1.1, precipProb: 40,
+    // Aynı değer hem anlıkta hem bugünün gününde gidiyor — ikisinde de kapanmalı.
+    thermoclineDepth: 18, currentDirection: 210, swellDirection: 190, swellPeriod: 6.2,
+    chlorophyll: { value: 0.42, date: '2026-12-27', daysAgo: 1, stale: false }
 };
+
+// Saatlik dizinin hourlyTimeline.push alanlarının TAMAMI.
+const saatUret = (h) => ({
+    hourOffset: h, time: `2026-12-28T${String(h).padStart(2, '0')}:00`, score: 60 + h,
+    wind: 10, windDirection: 90, windGust: 18, wave: 0.5, waveDirection: 100,
+    waveDirectionAdjusted: 110, temp: 17.2, airTemp: 12, pressure: 1016, rain: 0.2,
+    cloud: '40%', visibility: 24000, wavePeriod: 3.1, swellHeight: 0.4, swellPeriod: 5,
+    swellDirection: 190, current: 0.2, currentDirection: 210, tide: 0.11, clarity: 80,
+    oxygen: 8, upwelling: 0.3, salinity: 38, plankton: 0.42, weatherCode: 2,
+    weatherSummary: 'Açık', cape: 900, capeAlert: 'MODERATE', hasActiveFish: true
+});
 
 function girdiUret() {
     return {
@@ -90,11 +104,10 @@ function girdiUret() {
         instant: {
             ...teknikAlanlar,
             temp: 24.4, airTemp: 29, wave: 0.4, wind: 12,
-            thermoclineDepth: 18,
-            hourlyTimeline: Array.from({ length: 24 }, (_, h) => ({
-                hourOffset: h, time: `${h}:00`, score: 60 + h,
-                wind: 10, wave: 0.5, capeAlert: 0, hasActiveFish: true
-            })),
+            pressureChange: -2.4,
+            pressureSeries: [1018, 1017, 1016, 1015, 1014, 1013, 1012], pressureNowIdx: 3,
+            cape: 900, capeAlert: 'MODERATE', ripCurrentRisk: { level: 'HIGH' },
+            hourlyTimeline: Array.from({ length: 24 }, (_, h) => saatUret(h)),
             activityWindows: [{ start: '06:00', end: '09:00' }],
             hourlyScores: [10, 20, 30],
             ozelUyarilar: [
@@ -191,17 +204,65 @@ kontrol('instant ile forecast aynı alanları gizliyor',
 
 // ── 8) KARA LİSTE TUZAĞI — beyaz listede olmayan yeni alanlar ─────────────
 // `{ ...data.instant }` yüzeysel kopya olduğu için, motora eklenen HER yeni
-// alan buradan sızar. Bilinen ve bilinçli olarak açık bırakılanlar dışındaki
-// her alan rapor edilir.
+// alan buradan sızar. Aşağıda adı olmayan ve DEĞER TAŞIYAN her alan kırmızıdır.
 const BILINCLI_ACIK = new Set([
     'temp', 'airTemp', 'wave', 'wind',            // temel metrikler — kasıtlı
-    'oxygen', 'upwelling', 'clarity', 'salinity', 'pressure', 'current', // sıfırlanmış
-    'fishList', 'ozelUyarilar'                    // ayrıca süzülüyor
+    'cape', 'capeAlert', 'ripCurrentRisk',        // güvenlik uyarıları — herkese açık
+    'pressureNowIdx',                             // serinin sıra numarası, değer değil
+    'fishList', 'ozelUyarilar', 'hourlyTimeline'  // ayrıca süzülüyor / ayrıca ölçülüyor
 ]);
-const suzulmemis = Object.keys(ins).filter(k => !BILINCLI_ACIK.has(k));
+const bos = (v) => v === 0 || v === null || v === undefined
+    || (Array.isArray(v) && v.every(x => x === null));
+const suzulmemis = Object.keys(ins).filter(k => !BILINCLI_ACIK.has(k) && !bos(ins[k]));
 kontrol('instant\'ta süzgeçten geçmemiş alan yok',
         suzulmemis.length === 0,
         suzulmemis.join(', '));
+
+// ── 8b) SAATLİK DİZİ [2026-12-28] ─────────────────────────────────────────
+// Asıl sızıntı buydu: üst düzey sıfırken aynı veri 24 saatlik dizide açıktı.
+const SAATLIK_BILINCLI_ACIK = ['hourOffset', 'time', 'cape', 'capeAlert', 'hasActiveFish',
+                               'cloud', 'visibility', 'windGust'];
+const ham = girdiUret();
+const saatlikSizan = (c) => [...new Set(c.instant.hourlyTimeline.flatMap(s =>
+    Object.keys(s).filter(k => !SAATLIK_BILINCLI_ACIK.includes(k) && s[k] !== null)))];
+kontrol('hourlyTimeline: açık listesi dışında değer yok', saatlikSizan(cikti).length === 0,
+        saatlikSizan(cikti).join(', '));
+kontrol('hourlyTimeline: 24 saat, alan silinmemiş',
+        ins.hourlyTimeline.length === 24 && ins.hourlyTimeline.every((s, i) =>
+            Object.keys(s).join() === Object.keys(ham.instant.hourlyTimeline[i]).join()));
+kontrol('hourlyTimeline: açık kalması gerekenler duruyor',
+        ins.hourlyTimeline.every((s, i) => SAATLIK_BILINCLI_ACIK.every(k =>
+            s[k] === ham.instant.hourlyTimeline[i][k])));
+kontrol('instant: hiçbir alan silinmemiş', Object.keys(ham.instant).every(k => k in ins));
+kontrol('pressureSeries uzunluğu korunuyor', ins.pressureSeries.length === 7);
+kontrol('güvenlik uyarıları açık',
+        ins.capeAlert === 'MODERATE' && ins.ripCurrentRisk.level === 'HIGH');
+for (const alan of ['chlorophyll', 'thermoclineDepth', 'currentDirection', 'swellDirection', 'swellPeriod']) {
+    kontrol(`forecast.${alan} kapalı (anlıkla aynı değer)`, gun[alan] === null,
+            `değer=${JSON.stringify(gun[alan])}`);
+}
+
+// ── 8c) WIDGET İSTİSNASI — yalnız iki anlık alan ──────────────────────────
+const wid = applySanitization(girdiUret(), false, { widget: true });
+const widFark = Object.keys(ins).filter(k => JSON.stringify(wid.instant[k]) !== JSON.stringify(ins[k])).sort();
+kontrol('widget yalnız tide + swellHeight fazla alıyor',
+        widFark.join() === 'swellHeight,tide', widFark.join());
+
+// ── 8d) PRO GÖVDESİ DEĞİŞMEZ + önbellekteki ham veri bozulmaz ─────────────
+kontrol('PRO/deneme/anonFree gövdesi birebir aynı',
+        JSON.stringify(applySanitization(girdiUret(), true)) === JSON.stringify({ ...girdiUret(), isPro: true }));
+const girdi = girdiUret(); applySanitization(girdi, false);
+kontrol('önbellekteki ham veri değişmiyor', JSON.stringify(girdi) === JSON.stringify(girdiUret()));
+
+// ── 8e) ACİL KAPATMA AYARI ────────────────────────────────────────────────
+const eskiAyar = process.env.UCRETSIZ_SIKI_SUZGEC;
+process.env.UCRETSIZ_SIKI_SUZGEC = 'false';
+const gevsek = applySanitization(girdiUret(), false);
+if (eskiAyar === undefined) delete process.env.UCRETSIZ_SIKI_SUZGEC;
+else process.env.UCRETSIZ_SIKI_SUZGEC = eskiAyar;
+kontrol('UCRETSIZ_SIKI_SUZGEC=false eski davranışa döndürüyor',
+        gevsek.instant.hourlyTimeline[5].score === 65 && gevsek.instant.tide === 0.4
+            && gevsek.instant.oxygen === 0);
 
 // ── 9) POZİTİF KONTROL ───────────────────────────────────────────────────
 // Süzgeç bozulursa test KIRMIZIYA düşebiliyor mu? Düşemiyorsa test yalan söyler.
@@ -214,6 +275,11 @@ const bozukCikti = bozuk(girdiUret(), false);
 kontrol('POZİTİF KONTROL — süzgeç bozulunca test kırmızıya düşüyor',
         bozukCikti.instant.oxygen === 8.1,
         'süzgeç sökülmesine rağmen test yeşil kaldı — TEST GÜVENİLMEZ');
+const acikKod = KOD.replace("'hasActiveFish',", "'hasActiveFish', 'pressure',");
+const acik = new Function(`${acikKod}; return applySanitization;`)();
+kontrol('POZİTİF KONTROL — saatlik bir alan yeniden açılınca yakalanıyor',
+        acikKod !== KOD && saatlikSizan(acik(girdiUret(), false)).join() === 'pressure',
+        'saatlik denetim kör — TEST GÜVENİLMEZ');
 
 // ── Rapor ────────────────────────────────────────────────────────────────
 for (const [im, ad, detay] of sonuc) {
