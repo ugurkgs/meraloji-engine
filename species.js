@@ -85,7 +85,7 @@ const SPECIES_DB = {
         depth: { min: 1, opt: 8, max: 40 },
         advice: { bait: "Yaprak Zargana, İstavrit Fleto", lure: "Kaşık, Ağır Rapala, Poşhter", rig: "Uzun Olta, Mantarlı Çinekop, Hırsızlı Zoka", hook: "1 - 4/0 Uzun Pala + Çelik Tel", baitEn: "Garfish fillet, horse mackerel fillet", baitEl: "Garfish fillet, horse mackerel fillet", baitEs: "Garfish fillet, horse mackerel fillet", lureEn: "Metal spoon, heavy Rapala, feathered jig", lureEl: "Metal spoon, heavy Rapala, feathered jig", lureEs: "Cuchara metálica, Pesado Rapala, feathered Jig", rigEn: "Long trace, float rig, sabiki", rigEl: "Long trace, float rig, sabiki", rigEs: "Bajo de línea largo, Aparejo de flotador, Sabiki", hookEn: "1 - 4/0 long shank + wire trace", hookEl: "1 - 4/0 long shank + wire trace", hookEs: "1 - 4/0 Pata larga + wire trace" },
         legalSize: "18 cm", legalSizeEn: "20 cm", legalSizeEs: "20 cm", legalSizeEl: "20 εκ.",
-        note: "20cm altı (Defne Yaprağı) bırakın. Çelik tel zorunlu — keskin dişler misina keser.", noteEn: "Release fish under 20cm. Wire trace essential.", noteEl: "Release fish under 20cm. Wire trace essential.", noteEs: "Release fish under 20cm. Wire trace essential."
+        note: "20 cm altındakilerin (defne yaprağı) bırakılması önerilir; yasal alt boy 18 cm. Çelik tel zorunlu — keskin dişler misina keser.", noteEn: "Releasing fish under 20cm is recommended (legal minimum 18cm). Wire trace essential.", noteEl: "Συνιστάται η απελευθέρωση ψαριών κάτω των 20 εκ. (νόμιμο ελάχιστο 18 εκ.). Απαραίτητο συρμάτινο παράμαλλο.", noteEs: "Se recomienda soltar los ejemplares de menos de 20 cm (talla mínima legal 18 cm). Imprescindible el bajo de acero."
     },
     "eskina": {
         name: "Eşkina",
@@ -1600,6 +1600,8 @@ const SPECIES_DB = {
         depth: { min: 2, opt: 15, max: 40 },
         advice: { bait: "Çaça, Hamsi", lure: "Küçük Kaşık", rig: "Spin, Çapari", hook: "4 - 8", baitEn: "Sprat, anchovy", baitEl: "Sprat, anchovy", baitEs: "Sprat, Boquerón", lureEn: "Small spoon", lureEl: "Small spoon", lureEs: "Small spoon", rigEn: "Spin, sabiki", rigEl: "Spin, sabiki", rigEs: "Spinning, Sabiki", hookEn: "4 - 8", hookEl: "4 - 8", hookEs: "4 - 8" },
         // [DÜZELTME] "Çinekop" hukuken/biyolojik olarak lüferin 20cm ALTI (15-18cm "çinekop",
+        // [2026-12-28] Tebliğ 6/2 Çizelge 7: yasal sınır lüferinki, 18 cm. 20 cm artık "önerilen".
+        // Aşağıdaki eski not tarihî kayıt olarak kalıyor:
         // 18-20cm "sarıkanat") genç evresidir; tutulması ve satışı YASAKTIR. legalSize "20 cm"
         // tek başına yanıltıcıydı — not eklenerek 20cm altının serbest bırakılması gerektiği
         // (yasal olarak lüfer sayılmadığı) açıkça belirtildi.
