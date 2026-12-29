@@ -83,6 +83,36 @@ console.log('\n── Fas kıyısı ──────────────�
     ol('listesi olmayan yanıt çökmez', !!yerelAdEkle({ isLand: true, forecast: null, instant: null }, '33.63', '-7.65', bul));
 }
 
+console.log('\n── Yunanistan kıyısı ─────────────────────────────────────');
+{
+    const B = 'Batı/Orta Akdeniz', O = 'AÇIK DENİZ', D = 'Ege & Doğu Akdeniz';
+    const korfu = liste(39.63, 19.95, B), selanik = liste(40.50, 22.88, O), patras = liste(38.27, 21.72, O);
+    const kavala = liste(40.90, 24.42, 'EGE'), girit = liste(35.35, 25.13, D);
+    const yunan = { korfu, selanik, patras, kavala, girit };
+    ol(`Korfu en az 95 tür (${korfu.length})`, korfu.length >= 95);
+    ol('Korfu\'da kefal, kupes, izmarit, melanur, istavrit, zargana var',
+        ['kefal', 'kupes', 'izmarit', 'melanur', 'istavrit', 'zargana'].every(k => korfu.includes(k)));
+    ol('çıplak akya 20-25 D arasında da var', [selanik, patras, kavala].every(l => l.includes('med_leerfish')));
+    ol('istrongiloz, thrapsalo ve vlahos Yunan sularında var',
+        Object.values(yunan).every(l => ['gr_marida', 'gr_thrapsalo', 'gr_vlahos'].every(k => l.includes(k))));
+    ol('Yunan sularında aynı tür iki kez yok', Object.values(yunan).every(l => {
+        const b = l.filter(k => !S[k].protected).map(k => S[k].scientificName); return new Set(b).size === b.length;
+    }));
+    const disari = { izmir, canakkale, mersin, saros, marmaris, limasol, varna,
+        gokceada: liste(40.20, 25.70, 'EGE'), cesme: liste(38.32, 26.25, 'EGE'), datca: liste(36.68, 27.35, 'EGE'),
+        otranto: liste(40.15, 18.52, B), malaga: liste(36.65, -4.40, B), avlonya: liste(40.44, 19.45, B) };
+    ol('Yunan kayıtları Türkiye\'de ve komşularda çıkmıyor', Object.values(disari).every(l => !l.some(k => k.startsWith('gr_'))));
+    ol('orfoz Türkiye\'de korunan tür olarak duruyor', S.orfoz.protected === true && !S.gr_orfoz.protected);
+    ol('ek kutulu türler Batı Akdeniz\'e yayılmıyor', Object.keys(S).filter(k => S[k].ekKutular)
+        .every(k => !disari.otranto.includes(k) && !disari.malaga.includes(k) && !disari.avlonya.includes(k)));
+    ol('ek kutulu Türkiye türleri Türkiye\'de duruyor', ['kefal', 'kupes', 'izmarit'].every(k => izmir.includes(k) && mersin.includes(k)));
+    ol('lokum Yunan anakarasında yok, Rodos ve Türkiye\'de var', ![korfu, selanik, patras, kavala, girit].some(l => l.includes('lokum'))
+        && [liste(36.46, 28.20, 'EGE'), izmir, mersin, disari.gokceada].every(l => l.includes('lokum')));
+    const gr = Object.keys(S).filter(k => k.startsWith('gr_'));
+    ol(`${gr.length} Yunan kaydının dört dili tam`, gr.length === 5 && gr.every(k => ['name', 'nameEn', 'nameEl', 'nameEs', 'note',
+        'noteEn', 'noteEl', 'noteEs', 'peakHoursDesc', 'peakHoursDescEn', 'peakHoursDescEl', 'peakHoursDescEs'].every(a => S[k][a])));
+}
+
 console.log('\n── kayıt bütünlüğü (Türkiye türleri) ─────────────────────');
 const DENIZ = ['KARADENİZ', 'MARMARA', 'EGE', 'AKDENİZ'];
 const tr = Object.keys(S).filter(k => (S[k].regions || []).some(r => DENIZ.includes(r)));

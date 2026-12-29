@@ -1111,6 +1111,9 @@ const SPECIES_DB = {
         currentPref: 0.3,
         salinityPref: "MEDIUM",
         regions: ["EGE", "AKDENİZ"],
+        // Yunan sularındaki ilk kayıt Rodos (Kasım 2018, Medit. Mar. Sci. 20/1); Yunan anakarası,
+        // Kiklad ve Batı Girit kaydı yok. 25,5 D Türkiye'nin en batı noktasının (Gökçeada) batısında.
+        dagilimSiniri: { boylamEnAz: 25.5 },
         depth: { min: 0, opt: 10, max: 70 },
         advice: { bait: "Karides, Solucan, Deniz kurdu", lure: "Küçük jig", rig: "Hafif dip", hook: "8 - 12", baitEn: "Shrimp, ragworm, lugworm", baitEl: "Shrimp, ragworm, lugworm", baitEs: "Camarón, ragGusano, Gusano de tubo", lureEn: "Small jig", lureEl: "Small jig", lureEs: "Small Jig", rigEn: "Light bottom", rigEl: "Light bottom", rigEs: "Ligero bottom", hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12" },
         legalSize: "15 cm (önerilen)", legalSizeEn: "15 cm (recommended)", legalSizeEs: "15 cm (recomendado)", legalSizeEl: "15 εκ. (συνιστώμενο)",
@@ -1915,7 +1918,7 @@ const SPECIES_DB = {
     },
 
     "tirsi": {
-        name: "Tirsi", nameEn: "Twaite Shad", nameEl: "Φρίσσα", nameEs: "Saboga", icon: "🐟", scientificName: "Alosa fallax",
+        name: "Tirsi", nameEn: "Twaite Shad", nameEl: "Σαρδελομάνα", nameEs: "Saboga", icon: "🐟", scientificName: "Alosa fallax",
         photoId: 62,
         category: "PELAJIK",
         huntingMode: "visual",
@@ -2932,7 +2935,7 @@ const SPECIES_DB = {
     },
     // Kaynak: Ege ve Akdeniz’de kayıtlı (Bilecenoğlu 2014), İzmir av takviminde var; FishBase: 20-500 m, çakıl ve kırık kaya.
     "fas_mercani": {
-        name: "Fas Mercanı", nameEn: "Morocco Dentex", nameEl: "Κεφαλάς", nameEs: "Sama marroquí", icon: "🐟", scientificName: "Dentex maroccanus",
+        name: "Fas Mercanı", nameEn: "Morocco Dentex", nameEl: "Συναγρίδα Μαρόκου", nameEs: "Sama marroquí", icon: "🐟", scientificName: "Dentex maroccanus",
         category: "DIP_DERIN",
         huntingMode: "visual",
         peakHours: "DAY", peakHoursDesc: "Gündüz, derin çakıl ve kırık kaya", peakHoursDescEn: "Daytime, deep gravel and rubble", peakHoursDescEl: "Ημέρα, βαθύ χαλίκι και σπασμένα βράχια", peakHoursDescEs: "De día, grava y cascajo profundos",
@@ -2954,7 +2957,7 @@ const SPECIES_DB = {
     },
     // Kaynak: Ege ve Akdeniz’de kayıtlı (Bilecenoğlu 2014); FishBase: 0-589 m, çoğu 100-350 m, çamurlu dip, küçük balık yer.
     "kilkuyruk": {
-        name: "Kılkuyruk", nameEn: "Largehead Hairtail", nameEl: "Σπαθόψαρο", nameEs: "Pez sable", icon: "🐟", scientificName: "Trichiurus lepturus",
+        name: "Kılkuyruk", nameEn: "Largehead Hairtail", nameEl: "Λεπτουροσπαθόψαρο", nameEs: "Pez sable", icon: "🐟", scientificName: "Trichiurus lepturus",
         category: "DIP_DERIN",
         huntingMode: "visual",
         peakHours: "NIGHT", peakHoursDesc: "Gece, çamurlu dip üstünde", peakHoursDescEn: "At night, above muddy bottoms", peakHoursDescEl: "Νύχτα, πάνω από λασπώδεις βυθούς", peakHoursDescEs: "De noche, sobre fondos de fango",
@@ -2976,7 +2979,7 @@ const SPECIES_DB = {
     },
     // Kaynak: Türkiye denizlerinde kayıtlı (Bilecenoğlu 2014); FishBase: 100-250 m, gece orta suya yükselir.
     "catalkuyruk": {
-        name: "Çatalkuyruk (Palaska)", nameEn: "Silver Scabbardfish", nameEl: "Ασημόψαρο", nameEs: "Pez cinto", icon: "🐟", scientificName: "Lepidopus caudatus",
+        name: "Çatalkuyruk (Palaska)", nameEn: "Silver Scabbardfish", nameEl: "Σπαθόψαρο", nameEs: "Pez cinto", icon: "🐟", scientificName: "Lepidopus caudatus",
         category: "DIP_DERIN",
         huntingMode: "visual",
         peakHours: "NIGHT", peakHoursDesc: "Gece orta suya yükselir", peakHoursDescEn: "Rises to midwater at night", peakHoursDescEl: "Τη νύχτα ανεβαίνει στα μεσόνερα", peakHoursDescEs: "De noche sube a media agua",
@@ -7169,7 +7172,7 @@ const SPECIES_DB = {
         noteEn: "Recognized by vertical black stripes. Highly cautious; favors foamy, white waters.", noteEl: "Recognized by vertical black stripes. Highly cautious; favors foamy, white waters.", noteEs: "Recognized by vertical black stripes. Highly cautious; favors foamy, white waters."
     },
     "med_two_banded": {
-        name: "Karagöz", nameEn: "Two-banded Bream", nameEl: "Σπάρος", nameEs: "Mojarra", icon: "🐟", scientificName: "Diplodus vulgaris",
+        name: "Karagöz", nameEn: "Two-banded Bream", nameEl: "Κακαρέλος", nameEs: "Mojarra", icon: "🐟", scientificName: "Diplodus vulgaris",
         photoId: 707, category: "KAYALIK",
         
         huntingMode: "visual",peakHours: "NIGHT", peakHoursDesc: "Gece kayalık ve erişte alanları",
@@ -7407,7 +7410,7 @@ const SPECIES_DB = {
         noteEn: "Identified by its pink color and subtle blue spots on its head. One of the most majestic breams.", noteEl: "Identified by its pink color and subtle blue spots on its head. One of the most majestic breams.", noteEs: "Identified by its pink color and subtle blue spots on its head. One of the most majestic breams."
     },
     "med_blackspot_bream": {
-        name: "Mandagöz Mercan", nameEn: "Blackspot Sea Bream", nameEl: "Μουσμούλι", nameEs: "Besugo", icon: "🐟", scientificName: "Pagellus bogaraveo",
+        name: "Mandagöz Mercan", nameEn: "Blackspot Sea Bream", nameEl: "Κεφαλάς", nameEs: "Besugo", icon: "🐟", scientificName: "Pagellus bogaraveo",
         photoId: 722, category: "DERİN",
         huntingMode: "chemosensory",
         peakHours: "DAY", peakHoursDesc: "Gündüz çok derin kayalık yamaçlar",
@@ -7435,7 +7438,7 @@ const SPECIES_DB = {
         noteEn: "Identified by vertical red-pink bands. Shares the same habitat as Dentex.", noteEl: "Identified by vertical red-pink bands. Shares the same habitat as Dentex.", noteEs: "Identified by vertical red-pink bands. Shares the same habitat as Dentex."
     },
     "med_zebra_bream": {
-        name: "Zebra Karagöz", nameEn: "Zebra Bream", nameEl: "Σαργός ζέβρα", nameEs: "Sargo real", icon: "🐟", scientificName: "Diplodus cervinus",
+        name: "Zebra Karagöz", nameEn: "Zebra Bream", nameEl: "Ζεβρόσπαρος", nameEs: "Sargo real", icon: "🐟", scientificName: "Diplodus cervinus",
         photoId: 724, category: "KAYALIK",
         
         huntingMode: "visual",peakHours: "DAY", peakHoursDesc: "Gündüz kıyı kayalıklar",
@@ -7449,7 +7452,7 @@ const SPECIES_DB = {
         noteEn: "Identified by thick black bands and prominent lips. One of the largest members of the bream family.", noteEl: "Identified by thick black bands and prominent lips. One of the largest members of the bream family.", noteEs: "Identified by thick black bands and prominent lips. One of the largest members of the bream family."
     },
     "med_annular_bream": {
-        name: "Isparoz", nameEn: "Annular Bream", nameEl: "Σπαρίδα", nameEs: "Raspallón", icon: "🐟", scientificName: "Diplodus annularis",
+        name: "Isparoz", nameEn: "Annular Bream", nameEl: "Σπάρος", nameEs: "Raspallón", icon: "🐟", scientificName: "Diplodus annularis",
         photoId: 725, category: "OTLUK",
         
         huntingMode: "visual",peakHours: "DAY", peakHoursDesc: "Gündüz sığ otluk ve kumluk alanlar",
@@ -7576,7 +7579,7 @@ const SPECIES_DB = {
         noteEn: "The wolf of the Mediterranean. Highly active at night, often hunting in schools.", noteEl: "The wolf of the Mediterranean. Highly active at night, often hunting in schools.", noteEs: "The wolf of the Mediterranean. Highly active at night, often hunting in schools."
     },
     "med_spearfish": {
-        name: "Akdeniz Mızrak Balığı", nameEn: "Mediterranean Spearfish", nameEl: "Ζιφιός Μεσογείου", nameEs: "Marlín del Mediterráneo", icon: "🐟", scientificName: "Tetrapturus belone",
+        name: "Akdeniz Mızrak Balığı", nameEn: "Mediterranean Spearfish", nameEl: "Μαρλίνος Μεσογείου", nameEs: "Marlín del Mediterráneo", icon: "🐟", scientificName: "Tetrapturus belone",
         photoId: 734, category: "PELAJIK_AVCI",
         
         huntingMode: "visual",peakHours: "DAY", peakHoursDesc: "Gündüz açık deniz",
@@ -7648,7 +7651,7 @@ const SPECIES_DB = {
         noteEn: "A Lessepsian migrant from the Red Sea. Resembles a remora but is extremely powerful.", noteEl: "A Lessepsian migrant from the Red Sea. Resembles a remora but is extremely powerful.", noteEs: "A Lessepsian migrant from the Red Sea. Resembles a remora but is extremely powerful."
     },
     "med_pompano": {
-        name: "Yaladerma / Çatal Kuyruk", nameEn: "Pompano", nameEl: "Λιχνός", nameEs: "Palometa", icon: "🐟", scientificName: "Trachinotus ovatus",
+        name: "Yaladerma / Çatal Kuyruk", nameEn: "Pompano", nameEl: "Λίτσα", nameEs: "Palometa", icon: "🐟", scientificName: "Trachinotus ovatus",
         photoId: 739, category: "KIYI_AVCI",
         huntingMode: "visual",
         peakHours: "DAY", peakHoursDesc: "Gündüz sığ köpüklü kıyılar",
@@ -7677,7 +7680,7 @@ const SPECIES_DB = {
     },
 
     "med_meagre": {
-        name: "Sarıağız / Granyöz", nameEn: "Meagre / Bocca d'oro", nameEl: "Μυλοκόπι", nameEs: "Corvina", icon: "🐟", scientificName: "Argyrosomus regius",
+        name: "Sarıağız / Granyöz", nameEn: "Meagre / Bocca d'oro", nameEl: "Κρανιός", nameEs: "Corvina", icon: "🐟", scientificName: "Argyrosomus regius",
         photoId: 741, category: "KIYI_AVCI",
         huntingMode: "chemosensory",
         peakHours: "NIGHT", peakHoursDesc: "Gece nehir ağızları ve sığ kumluklar",
@@ -7705,7 +7708,7 @@ const SPECIES_DB = {
         noteEn: "Feeds outside rocky caves at night. Famous for its large ear stones (otoliths).", noteEl: "Feeds outside rocky caves at night. Famous for its large ear stones (otoliths).", noteEs: "Feeds outside rocky caves at night. Famous for its large ear stones (otoliths)."
     },
     "med_shi_drum": {
-        name: "Minekop", nameEn: "Shi Drum", nameEl: "Μυλοκόπι στικτό", nameEs: "Verrugato", icon: "🐟", scientificName: "Umbrina cirrosa",
+        name: "Minekop", nameEn: "Shi Drum", nameEl: "Μυλοκόπι", nameEs: "Verrugato", icon: "🐟", scientificName: "Umbrina cirrosa",
         photoId: 743, category: "KUM_TABAN",
         huntingMode: "chemosensory",
         peakHours: "NIGHT", peakHoursDesc: "Gece sığ kumluk ve çakıllık kıyılar",
@@ -14616,6 +14619,54 @@ const SPECIES_DB = {
         noteEn: "A small relative of the common sole. Buries in sand and feeds at night.",
         noteEl: "Μικρός συγγενής της γλώσσας. Θάβεται στην άμμο και τρέφεται τη νύχτα.",
         noteEs: "Pariente pequeño del lenguado. Se entierra en la arena y come de noche."
+    },
+    // ── YUNANİSTAN (2026-12-29) ── Yunan amatör av kayıtlarında olup listede olmayan türler
+    // (Karachle 2020, Moutopoulos 2013). Derinlik FishBase/SeaLifeBase. Mevsim ağırlıkları
+    // değerlendirmedir, saha ölçümü değil. Kutular dosyanın sonunda atanır.
+    "gr_marida": {
+        name: "İstrongiloz (Marida)", nameEn: "Picarel", nameEl: "Μαρίδα", nameEs: "Caramel", icon: "🐟", scientificName: "Spicara smaris",
+        category: "SÜRÜ", huntingMode: "visual",
+        peakHours: "DAY", peakHoursDesc: "Gündüz, çayırlık ve kumluk üstünde", peakHoursDescEn: "Daytime, over seagrass and sand", peakHoursDescEl: "Ημέρα, πάνω από λιβάδια και άμμο", peakHoursDescEs: "De día, sobre praderas y arena",
+        tempRange: { min: 10, opt: 17, max: 28 },
+        seasons: { winter: 0.4, spring: 0.7, summer: 0.65, autumn: 0.6 },
+        activity: "DAY", pressureSensitivity: 0.3, wavePref: 0.3, currentPref: 0.4, salinityPref: "HIGH", clarityPref: "CLEAR",
+        regions: [], habitatBboxes: [],
+        depth: { min: 5, opt: 40, max: 170 }, shoreMonths: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        advice: { bait: "Küçük Karides, Hamur, Solucan", baitEn: "Small shrimp, dough, worm", baitEl: "Μικρή γαρίδα, ζυμάρι, σκουλήκι", baitEs: "Camarón pequeño, masa, gusano", lure: "Çapari", lureEn: "Sabiki", lureEl: "Τσαπαρί", lureEs: "Sabiki", rig: "Çoklu İğneli İnce Takım", rigEn: "Light multi-hook rig", rigEl: "Λεπτή αρματωσιά με πολλά αγκίστρια", rigEs: "Aparejo fino de varios anzuelos", hook: "10 - 14", hookEn: "10 - 14", hookEl: "10 - 14", hookEs: "10 - 14" },
+        note: "Sürü hâlinde gezen küçük bir izmarit akrabası. Şubat-haziran arasında yumurtlar. Yunanistan'da kızartması sevilir.",
+        noteEn: "A small schooling relative of the blotched picarel. Spawns from February to June. Popular fried in Greece.",
+        noteEl: "Μικρό ψάρι που κινείται σε κοπάδια, συγγενής της μένουλας. Αναπαράγεται από Φεβρουάριο έως Ιούνιο. Αγαπημένο τηγανητό μεζέ.",
+        noteEs: "Pequeño pariente de la chucla que vive en cardúmenes. Desova de febrero a junio. Muy apreciado frito en Grecia."
+    },
+    "gr_tserula": {
+        name: "Çerula (Yunan İzmariti)", nameEn: "Tseroula Picarel", nameEl: "Τσέρουλα", nameEs: "Chucla tseroula", icon: "🐟", scientificName: "Spicara flexuosum",
+        category: "SÜRÜ", huntingMode: "visual",
+        peakHours: "DAY", peakHoursDesc: "Gündüz, kumlu ve çamurlu dip üstünde", peakHoursDescEn: "Daytime, over sand and mud", peakHoursDescEl: "Ημέρα, πάνω από άμμο και λάσπη", peakHoursDescEs: "De día, sobre arena y fango",
+        tempRange: { min: 10, opt: 17, max: 28 },
+        seasons: { winter: 0.35, spring: 0.65, summer: 0.6, autumn: 0.55 },
+        activity: "DAY", pressureSensitivity: 0.3, wavePref: 0.3, currentPref: 0.4, salinityPref: "HIGH", clarityPref: "CLEAR",
+        regions: [], habitatBboxes: [],
+        depth: { min: 10, opt: 50, max: 130 },
+        advice: { bait: "Küçük Karides, Hamur, Solucan", baitEn: "Small shrimp, dough, worm", baitEl: "Μικρή γαρίδα, ζυμάρι, σκουλήκι", baitEs: "Camarón pequeño, masa, gusano", lure: "Çapari", lureEn: "Sabiki", lureEl: "Τσαπαρί", lureEs: "Sabiki", rig: "Çoklu İğneli İnce Takım", rigEn: "Light multi-hook rig", rigEl: "Λεπτή αρματωσιά με πολλά αγκίστρια", rigEs: "Aparejo fino de varios anzuelos", hook: "8 - 12", hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12" },
+        note: "İzmarite çok benzeyen, sürü hâlinde gezen küçük bir balık. İzmaritten biraz daha derinde durur.",
+        noteEn: "A small schooling fish that looks very much like the blotched picarel, usually a little deeper.",
+        noteEl: "Μικρό ψάρι που μοιάζει πολύ με τη μένουλα και κινείται σε κοπάδια, συνήθως λίγο βαθύτερα.",
+        noteEs: "Pez pequeño de cardumen muy parecido a la chucla, normalmente algo más profundo."
+    },
+    "gr_thrapsalo": {
+        name: "Kırmızı Kalamar (Thrapsalo)", nameEn: "Broadtail Shortfin Squid", nameEl: "Θράψαλο", nameEs: "Pota voladora", icon: "🦑", scientificName: "Illex coindetii",
+        category: "KAFADANBACAKLI", huntingMode: "visual",
+        peakHours: "NIGHT", peakHoursDesc: "Gece, derin su üstünde", peakHoursDescEn: "Night, over deep water", peakHoursDescEl: "Νύχτα, πάνω από βαθιά νερά", peakHoursDescEs: "De noche, sobre aguas profundas",
+        tempRange: { min: 10, opt: 15, max: 24 },
+        seasons: { winter: 0.55, spring: 0.55, summer: 0.5, autumn: 0.75 },
+        activity: "NIGHT", pressureSensitivity: 0.45, wavePref: 0.2, currentPref: 0.4, salinityPref: "HIGH", clarityPref: "CLEAR",
+        regions: [], habitatBboxes: [],
+        depth: { min: 40, opt: 250, max: 600 },
+        advice: { bait: "Yok", baitEn: "None", baitEl: "Κανένα", baitEs: "Ninguno", lure: "Işıklı Kalamar Zokası", lureEn: "Lighted squid jig", lureEl: "Φωτεινή καλαμαριέρα", lureEs: "Potera con luz", rig: "Tekneden Dikey Zoka", rigEn: "Vertical jigging from a boat", rigEl: "Κάθετο ψάρεμα από σκάφος", rigEs: "Potera vertical desde barco", hook: "Özel Zoka İğnesi", hookEn: "Dedicated squid jig", hookEl: "Ειδική καλαμαριέρα", hookEs: "Potera específica" },
+        note: "Derin suda yaşar, gece yüzeye doğru çıkar. Kıyıdan tutulmaz, tekneden ışıkla aranır.",
+        noteEn: "Lives in deep water and rises at night. Not a shore catch; fished from boats with lights.",
+        noteEl: "Ζει σε βαθιά νερά και ανεβαίνει τη νύχτα. Δεν πιάνεται από την ακτή, αλλά από σκάφος με φως.",
+        noteEs: "Vive en aguas profundas y sube de noche. No se pesca desde la costa, sino desde barco con luz."
     }
 };
 
@@ -14646,5 +14697,57 @@ for (const [yeni, asil, guney] of [
 }
 SPECIES_DB.ma_fas_mercani.nameEl = 'Συναγρίδα Μαρόκου';
 SPECIES_DB.ma_kilkuyruk.nameEl = 'Λεπτουροσπαθόψαρο';
+
+// ── YUNANİSTAN KIYISI ───────────────────────────────────────────────────────
+// Kutu adları o noktanın bugünkü bölge adıyla aynı seçildi; getRegion hiçbir yerde değişmez.
+// Doğu Ege adaları (Limni'nin doğusu, Midilli, Sakız, Sisam, İstanköy, Rodos) bilerek dışarıda:
+// Türkiye kıyısıyla iç içeler, orfoz orada Türkiye'nin av yasağına takılır.
+const KORFU = { lat1: 38.0, lon1: 19.0, lat2: 40.0, lon2: 20.0, name: "Batı/Orta Akdeniz" };
+const YUNAN_ANA = { lat1: 34.5, lon1: 20.0, lat2: 41.0, lon2: 25.0, name: "AÇIK DENİZ" };
+const YUNAN_DOGU = [
+    { lat1: 34.5, lon1: 25.0, lat2: 41.0, lon2: 25.5, name: "Ege & Doğu Akdeniz" },
+    { lat1: 36.0, lon1: 25.5, lat2: 37.9, lon2: 26.6, name: "Ege & Doğu Akdeniz" },
+    { lat1: 34.5, lon1: 25.5, lat2: 36.0, lon2: 27.5, name: "Ege & Doğu Akdeniz" }
+];
+const yunanKutulari = (korfu) => (korfu ? [KORFU] : []).concat(YUNAN_ANA, YUNAN_DOGU).map(b => ({ ...b }));
+
+for (const k of ['gr_marida', 'gr_tserula', 'gr_thrapsalo']) SPECIES_DB[k].habitatBboxes = yunanKutulari(true);
+
+// Çıplak akyanın kutuları 20-25 D arasını (Yunan anakarası) atlıyordu.
+SPECIES_DB.med_leerfish.habitatBboxes.push({ ...YUNAN_ANA });
+
+// Orfoz Türkiye'de yasak, Yunanistan'da amatöre günde bir Epinephelus serbest (Yunan Sahil
+// Güvenlik). Korfu'nun batısında med_dusky_grouper zaten çıkıyor, o yüzden kutusu 20 D'den başlar.
+SPECIES_DB.gr_orfoz = {
+    ...SPECIES_DB.med_dusky_grouper, regions: [], habitatBboxes: yunanKutulari(false),
+    legalSize: "45 cm", legalSizeEn: "45 cm", legalSizeEs: "45 cm", legalSizeEl: "45 εκ.",
+    peakHoursDescEn: "Daytime, deep rocky caves", peakHoursDescEl: "Ημέρα, βαθιές βραχώδεις σπηλιές", peakHoursDescEs: "De día, cuevas rocosas profundas",
+    note: "Yunanistan'da amatör balıkçı günde yalnız bir orfoz türü balık alabilir. Türkiye'de avlanması tamamen yasaktır.",
+    noteEn: "In Greece a recreational fisher may keep only one grouper per day. Fishing for it is fully banned in Turkey.",
+    noteEl: "Στην Ελλάδα επιτρέπεται μόνο ένα άτομο ροφοειδών ανά ερασιτέχνη την ημέρα. Στην Τουρκία η αλιεία του απαγορεύεται.",
+    noteEs: "En Grecia cada pescador recreativo solo puede quedarse un mero al día. En Turquía su pesca está prohibida."
+};
+SPECIES_DB.gr_vlahos = {
+    ...SPECIES_DB.esp_cherne, name: "İskorpit Hanisi (Vlahos)", regions: [], habitatBboxes: yunanKutulari(true),
+    // FishBase: en çok 100-200 m. Yunan sularında mevsim verisi yok, ağırlık bilerek düşük.
+    depth: { min: 90, opt: 200, max: 600 }, seasons: { winter: 0.7, spring: 0.7, summer: 0.7, autumn: 0.7 },
+    legalSize: "45 cm", legalSizeEn: "45 cm", legalSizeEs: "45 cm", legalSizeEl: "45 εκ.",
+    peakHoursDescEn: "Night, deep wrecks and rock walls", peakHoursDescEl: "Νύχτα, βαθιά ναυάγια και βραχώδεις τοίχοι", peakHoursDescEs: "De noche, pecios y paredes profundas",
+    note: "Derin batıklarda ve kaya duvarlarında yaşar. Gençleri yüzen kütüklerin altında gezer. Tekneden, derin dip takımıyla aranır.",
+    noteEn: "Lives on deep wrecks and rock walls. Juveniles drift under floating logs. Fished from boats with deep bottom rigs.",
+    noteEl: "Ζει σε βαθιά ναυάγια και βραχώδεις τοίχους. Τα νεαρά κινούνται κάτω από επιπλέοντα αντικείμενα. Ψαρεύεται από σκάφος με βαθιά αρματωσιά βυθού.",
+    noteEs: "Vive en pecios y paredes rocosas profundas. Los juveniles derivan bajo objetos flotantes. Se pesca desde barco con aparejo de fondo profundo."
+};
+
+// Korfu 20 D'nin batısında kaldığı için "Batı/Orta Akdeniz" listesini alıyor; o listede kefal,
+// kupes, izmarit gibi kıyının en çok tutulan türleri yok. ekKutular türü yalnız bu kutuda
+// EK olarak gösterir: habitatBboxes'tan farklı olarak başka yerde gizlemez, bölge adına karışmaz.
+// Batı listesinde aynı balığı zaten taşıyanlar (levrek, çipura, lüfer…) burada yok.
+for (const k of ['ustura_baligi', 'izmarit', 'kikla', 'istavrit', 'iskorpit', 'kefal', 'zargana', 'melanur', 'kupes',
+    'hani', 'sarikulak', 'ceran', 'mavraki', 'tranca', 'lambuga', 'uskumru', 'zurna', 'gelincik', 'vatoz', 'cutre',
+    'aslan_baligi', 'balon_baligi', 'trakonya', 'aterin', 'tirsi', 'deniz_ignesi', 'lapin', 'horozbina',
+    'kizil_kirlangic', 'yabani_mercan', 'papaz', 'yazili_hani', 'gelin_baligi', 'gun_baligi', 'circir', 'komurcu_kaya',
+    'zurna_baligi', 'tombik', 'buyuk_sardalya', 'catal_sakal', 'patlakgoz_mercan', 'fas_mercani', 'kilkuyruk'
+]) SPECIES_DB[k].ekKutular = [{ ...KORFU }];
 
 module.exports = { SPECIES_DB };

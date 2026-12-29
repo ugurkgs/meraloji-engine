@@ -79,7 +79,7 @@ console.log('\n── anahtarlar species.js\'te var mı ────────
     // Bunun yerine TURKIYE ALTKUMESI sabitleniyor: asil urun orasi ve orada
     // bir degisiklik gercekten gozden gecirilmeli. Yabanci sayisi yalniz
     // RAPORLANIYOR, iddia edilmiyor.
-    const trMi = (k) => !/^(uk_|nz_|usne_|sa_|uae_|pg_|med_)/.test(k);
+    const trMi = (k) => !/^(uk_|nz_|usne_|sa_|uae_|pg_|med_|gr_)/.test(k);
     const hTR = g.h.filter(trMi), hYab = g.h.filter(k => !trMi(k));
     const yTR = g.y.filter(trMi), yYab = g.y.filter(k => !trMi(k));
     // [2026-12-29] 10 → 16 ve 15 → 17: 37 yeni türün altısı hırsız, ikisi yem balığı.
