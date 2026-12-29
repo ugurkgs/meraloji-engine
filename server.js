@@ -9116,10 +9116,14 @@ app.get('/api/forecast', async (req, res) => {
         let isLand = false;
         let landReason = '';
         let elevationM = null;   // kara ise rakım (m). Derinlik DEĞİLDİR — ayrı alanda gider.
+        // [2026-12-29] Dolu ise "kara" sonucu bağlantı hatasından çıkmış olabilir → saklanmaz.
+        // Eskiden 3 saat saklanıyordu: kıyıdaki bir favori o hücrede herkese "kara" görünüyordu.
+        let karaGeciciNeden = null;
 
         if (!marine.hourly || !marine.hourly.wave_height) {
             isLand = true;
             landReason = 'Deniz verisi alınamadı';
+            karaGeciciNeden = 'deniz verisi alınamadı';
         } else {
             const waveData = marine.hourly.wave_height.slice(0, 48);
             const validWaves = waveData.filter(v => v !== null && v !== undefined);
@@ -9186,7 +9190,8 @@ app.get('/api/forecast', async (req, res) => {
                 // paylaşımı eskisiyle aynı: önceden de hücrenin ilk yanıtı herkese gidiyordu.
                 const _snapKey = `snap_v1_${gLat}_${gLon}`;
                 const _snapHit = cache.get(_snapKey);
-                const snap = _snapHit ? _snapHit.snap : await findNearestSeaPoint(lat, lon);
+                const _snapDurum = {};
+                const snap = _snapHit ? _snapHit.snap : await findNearestSeaPoint(lat, lon, _snapDurum);
                 if (snap) {
                     // Snap noktasının marine verisini çek — past_days=7 (tempShock için)
                     const snapMarineUrl = omKey(`https://${OM_MARINE_HOST}/v1/marine?latitude=${snap.lat}&longitude=${snap.lon}&daily=wave_height_max&hourly=sea_level_height_msl,wave_height,wave_period,wave_direction,wind_wave_height,swell_wave_height,swell_wave_period,swell_wave_direction,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&past_days=7&timezone=auto`);
@@ -9213,13 +9218,16 @@ app.get('/api/forecast', async (req, res) => {
                         console.log(`[SNAP] [${logUser}] ✅ Kıyı→Deniz: ${snap.distanceM}m açık (${snap.lat},${snap.lon}), derinlik: ${Math.abs(snap.depthRaw).toFixed(1)}m`);
                     } else {
                         console.log(`[SNAP] [${logUser}] ⚠️ Snap noktası (${snap.lat},${snap.lon}) için marine verisi alınamadı`);
+                        if (!snapMarine || snapMarine.error) karaGeciciNeden = 'kaydırılan noktanın deniz verisi alınamadı';
                     }
                 } else {
                     console.log(`[SNAP] [${logUser}] Yakın çevrede deniz bulunamadı (${lat},${lon}) — kara yanıtı dönecek`);
+                    if (_snapDurum.hata) karaGeciciNeden = `derinlik kaynağı: ${_snapDurum.hata}`;
                 }
             } catch (snapErr) {
                 // Snap başarısız olursa mevcut isLand davranışı korunur
                 console.log(`[SNAP] [${logUser}] Hata (non-critical): ${snapErr.message}`);
+                karaGeciciNeden = 'kaydırma hatası';
             }
         }
         // ─────────────────────────────────────────────────────────────────────
@@ -10527,7 +10535,11 @@ app.get('/api/forecast', async (req, res) => {
             isPro: true              // Ham veri her zaman "Tam/Açık" veridir.
         };
 
-        cache.set(cacheKey, rawResponseData);
+        if (isLand && karaGeciciNeden) {
+            console.log(`[KARA] (${(+lat).toFixed(2)},${(+lon).toFixed(2)}) sonuç saklanmadı — ${karaGeciciNeden}`);
+        } else {
+            cache.set(cacheKey, rawResponseData);
+        }
         // Ham API verisini de sakla — bir sonraki kullanıcı OM'a gitmesin
         if (weather) cache.set(`raw_weather_${gLat}_${gLon}`, weather, 10800);
         if (marine && marine.hourly?.sea_surface_temperature) {
@@ -11863,10 +11875,40 @@ app.post('/api/verify-subscription', async (req, res) => {
 // demektir. Taramanın işi en iyi noktayı bulmak; şüpheli noktayı elemek
 // kaydırmaktan iyidir.
 //
-// TAVİZ: fail-closed olduğu için bathymetry'si gelmeyen nokta artık pin
-// üretmez. delayedPoints retry'ı top5 üyeliğine bağlı olduğundan elenen nokta
-// geri gelmez. Tarama bir survey; belirsiz noktayı göstermemek göstermekten iyi.
+// TAVİZ: fail-closed olduğu için bathymetry'si gelmeyen nokta pin üretmez.
+// [2026-12-29] Gelmeyen derinlik tarama sonunda bir kez daha soruluyor (eksikDerinlikleriSor);
+// yine gelmezse nokta elenir. Belirsiz noktayı göstermemek göstermekten iyi.
 const MIN_SCAN_DEPTH_M = 1.5;
+
+/**
+ * Taramada derinliği gelmeyen noktaları bir kez daha sorar. İlk turdan daha seyrek (4'er) ve
+ * toplamda TARAMA_TEKRAR_SURE_MS ile sınırlı: kaynak tümden kapalıysa kullanıcı uzun beklemesin.
+ * @returns {{derinlikler: (number|null)[], nedenler: Object<string, number>}} derinlikler `noktalar` sırasıyla
+ */
+const TARAMA_TEKRAR_SURE_MS = 12000;
+async function eksikDerinlikleriSor(noktalar, durduMu) {
+    const derinlikler = new Array(noktalar.length).fill(null);
+    const nedenler = {};
+    const bitis = Date.now() + TARAMA_TEKRAR_SURE_MS;
+    await new Promise(r => setTimeout(r, 1000));
+    for (let i = 0; i < noktalar.length; i += 4) {
+        const kalanMs = bitis - Date.now();
+        if (durduMu() || kalanMs < 500) {
+            nedenler['süre yetmedi'] = noktalar.length - i;
+            break;
+        }
+        await Promise.all(noktalar.slice(i, i + 4).map(async (pt, k) => {
+            const durum = {};
+            const v = await fetchBathymetry(pt.lat, pt.lon, Math.min(5000, kalanMs), durum).catch(() => null);
+            derinlikler[i + k] = v;
+            if (v === null) {
+                const n = durum.hata || 'kaynakta değer yok';
+                nedenler[n] = (nedenler[n] || 0) + 1;
+            }
+        }));
+    }
+    return { derinlikler, nedenler };
+}
 
 function generateGridPoints(centerLat, centerLon, radiusKm) {
     const points = [];
@@ -12055,7 +12097,9 @@ function parseGebcoDepth(text) {
 }
 
 // ── DÜZELTİLMİŞ FETCH FONKSİYONU ──
-async function _fetchBathymetryBase(lat, lon, timeoutMs = 5000) {
+// `durum` verilirse null'ın BAĞLANTI HATASI yüzünden döndüğü durum.hata alanına yazılır;
+// alan boşsa kaynak yanıt vermiş ama o noktada değer yoktur.
+async function _fetchBathymetryBase(lat, lon, timeoutMs = 5000, durum = {}) {
     const latNum = parseFloat(lat);
     const lonNum = parseFloat(lon);
     const latF = latNum.toFixed(4);
@@ -12098,14 +12142,17 @@ async function _fetchBathymetryBase(lat, lon, timeoutMs = 5000) {
 
         if (!res.ok) {
             console.log(`[BATHYMETRY] HTTP ${res.status} from ${isG ? 'GEBCO' : 'EMODnet'}`);
+            durum.hata = `HTTP ${res.status}`;
             return null;
         }
+        if (res.status === 204) return null;   // yanıt var, bu noktada değer yok
 
         if (isG) {
             const text = await res.text();
             console.log(`[GEBCO] Raw Response for ${latF},${lonF}:`, text.substring(0, 150));
             const depth = parseGebcoDepth(text);
             console.log(`[GEBCO] Parsed Depth: ${depth}`);
+            if (depth === null) durum.hata = 'okunamayan yanıt';   // GEBCO bütün dünyayı kapsar
             return depth;
         } else {
             const b = await res.json();
@@ -12117,11 +12164,12 @@ async function _fetchBathymetryBase(lat, lon, timeoutMs = 5000) {
     } catch (e) {
         clearTimeout(timeoutId);
         console.log(`[BATHYMETRY] Fetch failed: ${e.message}`);
+        durum.hata = e.name === 'AbortError' ? 'zaman aşımı' : (e.cause?.code || e.name || 'bağlantı hatası');
         return null;
     }
 }
 
-async function fetchBathymetry(lat, lon, timeoutMs = 5000) {
+async function fetchBathymetry(lat, lon, timeoutMs = 5000, durum = {}) {
     const latNum = parseFloat(lat);
     const lonNum = parseFloat(lon);
 
@@ -12131,7 +12179,7 @@ async function fetchBathymetry(lat, lon, timeoutMs = 5000) {
     const hit = bathyCache.get(ck);
     if (hit !== undefined) return hit;
 
-    const val = await _fetchBathymetryBase(lat, lon, timeoutMs);
+    const val = await _fetchBathymetryBase(lat, lon, timeoutMs, durum);
     // Sadece başarılı veya gerçek null (kara) yanıtlarını cache'le.
     // Timeout durumunda null döner ama onu cache'lemeyelim ki tekrar denenebilsin.
     if (val !== null) {
@@ -12141,7 +12189,7 @@ async function fetchBathymetry(lat, lon, timeoutMs = 5000) {
 }
 
 // Snap için hassas (non-fuzzy) bathymetry fetch
-async function fetchBathymetrySnap(lat, lon) {
+async function fetchBathymetrySnap(lat, lon, durum = {}) {
     // Anahtar tam nokta (4 ondalık ~11 m) — snap ızgarası bundan daha ince
     // adım atmıyor, dolayısıyla çakışma olmaz.
     const ck = 's_' + parseFloat(lat).toFixed(4) + '_' + parseFloat(lon).toFixed(4);
@@ -12149,7 +12197,10 @@ async function fetchBathymetrySnap(lat, lon) {
     if (hit !== undefined) return hit;
 
     // Snap işlemi için 4 saniye timeout yeterli (hızlı sonuç için)
-    const val = await _fetchBathymetryBase(lat, lon, 4000);
+    const val = await _fetchBathymetryBase(lat, lon, 4000, durum);
+    // [2026-12-29] Bağlantı hatası hiç saklanmaz: saklansaydı kullanıcının hemen ardından
+    // yaptığı deneme 10 dakika boyunca yine "kara" çıkardı.
+    if (val === null && durum.hata) return null;
     // null'ı KISA tut: kaynak o an düşmüş olabilir, bir haftalık "burada veri
     // yok" yanlış bir kalıcılık olurdu.
     snapBathyCache.set(ck, val, val === null ? 600 : 604800);
@@ -12166,9 +12217,9 @@ async function fetchBathymetrySnap(lat, lon) {
 // İlk bulunan ≥1m derin noktayı döner.
 // ─────────────────────────────────────────────────────────────────────────────
 
-
-
-async function findNearestSeaPoint(lat, lon) {
+// `durum` verilirse aramadaki bağlantı hatası durum.hata'ya yazılır: null sonuç o zaman
+// "yakında deniz yok" değil "bakılamadı" demektir.
+async function findNearestSeaPoint(lat, lon, durum = {}) {
     const latF = parseFloat(lat);
     const lonF = parseFloat(lon);
 
@@ -12240,7 +12291,9 @@ async function findNearestSeaPoint(lat, lon) {
         // Halkanın 8 noktasını paralel sorgula
         const results = await Promise.all(
             candidates.map(async (c) => {
-                const raw = await fetchBathymetrySnap(c.lat, c.lon);
+                const d = {};
+                const raw = await fetchBathymetrySnap(c.lat, c.lon, d);
+                if (d.hata) durum.hata = d.hata;
                 return { ...c, bathyRaw: raw };
             })
         );
@@ -12604,6 +12657,19 @@ app.get('/api/scan', async (req, res) => {
             }
         }
 
+        // [2026-12-29] Tarama veri gelmediği için boş kalırsa düşülen hak geri verilir.
+        let hakDusuldu = false;
+        const hakkiGeriVer = async (neden) => {
+            if (!hakDusuldu) return;
+            hakDusuldu = false;   // en çok bir kez
+            try {
+                await usageRef.set({ count: admin.firestore.FieldValue.increment(-scanCost) }, { merge: true });
+                console.log(`[SCAN] [${logUser}] ${scanCost} tarama hakkı geri verildi — ${neden}`);
+            } catch (e) {
+                console.log(`[SCAN] [${logUser}] tarama hakkı geri verilemedi: ${e.message}`);
+            }
+        };
+
         // ── Kullanım sayacını artır (Herkes için) ──
         if (usageRef) {
             await usageRef.set({
@@ -12611,6 +12677,7 @@ app.get('/api/scan', async (req, res) => {
                 uid,
                 date: today
             }, { merge: true });
+            hakDusuldu = true;
         }
 
         // ── SSE ile streaming yanıt ──
@@ -12671,7 +12738,7 @@ app.get('/api/scan', async (req, res) => {
         }
         const total = gridPoints.length;
         const results = [];
-        const delayedPoints = []; // Derinliği ilk aşamada alınamayan noktalar
+        const derinliksiz = []; // ızgara sıraları: derinliği ilk turda gelmeyen noktalar
 
         let dropNoDepth = 0, dropShallow = 0;   // [KATMAN 2] eleme sayaçları
         const BATCH_SIZE = 8;
@@ -12697,6 +12764,7 @@ app.get('/api/scan', async (req, res) => {
             centerMarine = wd.marine;
             centerChlorophyll = (centerChlData && typeof centerChlData.chlorophyll === 'number') ? centerChlData.chlorophyll : null;
         } catch (e) {
+            await hakkiGeriVer('hava verisi alınamadı');
             sendEvent({ type: 'error', message: 'Hava verisi alınamadı: ' + e.message });
             res.end();
             return;
@@ -12716,28 +12784,12 @@ app.get('/api/scan', async (req, res) => {
             console.log(`[SCAN] [${logUser}] pin-başına hava verisi alınamadı, tamamı merkez verisine düşüyor:`, e.message);
         }
 
-        for (let i = 0; i < gridPoints.length; i += BATCH_SIZE) {
-            if (clientDisconnected) break;
-
-            const batch = gridPoints.slice(i, i + BATCH_SIZE);
-
-            const batchResults = await Promise.all(batch.map(async (pt, bi) => {
-                const wx = gridWx[i + bi];
+        // Derinliği bilinen tek noktayı eler ya da puanlar. İlk tur ve tekrar turu ortak kullanır.
+        const noktayiPuanla = async (idx, bathyRaw) => {
+                const pt = gridPoints[idx];
+                const wx = gridWx[idx];
                 const ptWeather = wx ? wx.weather : centerWeather;
                 const ptMarine = wx ? wx.marine : centerMarine;
-                let bathyRaw = null;
-                try {
-                    // 1. AŞAMA: Hızlı Tarama (3 saniye limit)
-                    bathyRaw = await fetchBathymetry(pt.lat, pt.lon, 3000);
-                } catch (e) { }
-
-                // [KATMAN 2] KARA/SIĞLIK KAPISI — bkz. MIN_SCAN_DEPTH_M açıklaması.
-                // FAIL-CLOSED: derinliği doğrulanamayan nokta pin ÜRETMEZ.
-                if (bathyRaw === null) {
-                    delayedPoints.push(pt);   // istatistik/geriye uyum için tutuluyor
-                    dropNoDepth++;
-                    return { pt, result: null };
-                }
                 // bathyRaw negatif = su altı. >= -MIN_SCAN_DEPTH_M olan her şey
                 // (pozitif = kara, 0 = kıyı çizgisi, -0.2 = sığlık) elenir.
                 if (bathyRaw >= -MIN_SCAN_DEPTH_M) {
@@ -12763,9 +12815,10 @@ app.get('/api/scan', async (req, res) => {
                     console.log('[SCAN] Point error:', pt.lat, pt.lon, e.message);
                 }
                 return { pt, result };
-            }));
+        };
 
-            // Sonuçları işle
+        // Bir grubun sonuçlarını listeye ekler ve istemciye ilerleme olayı gönderir.
+        const grubuIsle = (batchResults, done) => {
             let lastValid = null;
             for (const { pt, result } of batchResults) {
                 const score = result ? result.score : null;
@@ -12797,7 +12850,6 @@ app.get('/api/scan', async (req, res) => {
                 }
             }
 
-            const done = Math.min(i + BATCH_SIZE, total);
             const pct = Math.round((done / total) * 100);
             const lastPt = batchResults[batchResults.length - 1];
             sendEvent({
@@ -12811,11 +12863,50 @@ app.get('/api/scan', async (req, res) => {
                 }
             });
             if (res.flush) res.flush();
+        };
+
+        for (let i = 0; i < gridPoints.length; i += BATCH_SIZE) {
+            if (clientDisconnected) break;
+
+            const batchResults = await Promise.all(gridPoints.slice(i, i + BATCH_SIZE).map(async (pt, bi) => {
+                let bathyRaw = null;
+                try {
+                    bathyRaw = await fetchBathymetry(pt.lat, pt.lon, 3000);
+                } catch (e) { }
+
+                // [KATMAN 2] KARA/SIĞLIK KAPISI — bkz. MIN_SCAN_DEPTH_M açıklaması.
+                // FAIL-CLOSED: derinliği doğrulanamayan nokta pin ÜRETMEZ; aşağıda bir kez
+                // daha sorulur.
+                if (bathyRaw === null) {
+                    derinliksiz.push(i + bi);
+                    return { pt, result: null };
+                }
+                return noktayiPuanla(i + bi, bathyRaw);
+            }));
+            grubuIsle(batchResults, Math.min(i + BATCH_SIZE, total));
 
             // Batches arası bekleme (son batch hariç)
             if (i + BATCH_SIZE < gridPoints.length) {
                 await new Promise(r => setTimeout(r, BATCH_DELAY_MS));
             }
+        }
+
+        // ── TEKRAR TURU: derinliği gelmeyen noktalar bir kez daha ──
+        // [2026-12-29] Bir PRO taramasında 29 noktanın 17'si böyle elenmiş, hiç pin çıkmamıştı.
+        if (derinliksiz.length > 0 && !clientDisconnected) {
+            const { derinlikler, nedenler } = await eksikDerinlikleriSor(derinliksiz.map(k => gridPoints[k]), () => clientDisconnected);
+            const gelenler = derinliksiz.map((idx, k) => ({ idx, ham: derinlikler[k] })).filter(g => g.ham !== null);
+            dropNoDepth = derinliksiz.length - gelenler.length;
+            console.log(`[SCAN] [${logUser}] derinlik tekrarı: ${derinliksiz.length} noktanın ${gelenler.length} tanesi geldi`
+                + (dropNoDepth ? ` · gelmeyenler: ${Object.entries(nedenler).map(([n, a]) => `${n} ×${a}`).join(', ')}` : ''));
+            for (let i = 0; i < gelenler.length && !clientDisconnected; i += BATCH_SIZE) {
+                grubuIsle(await Promise.all(gelenler.slice(i, i + BATCH_SIZE).map(g => noktayiPuanla(g.idx, g.ham))), total);
+            }
+        }
+
+        // Kalan hak aşağıda sayaçtan okunuyor → iade ondan ÖNCE yapılmalı.
+        if (results.length === 0 && dropNoDepth > 0 && !clientDisconnected) {
+            await hakkiGeriVer(`${dropNoDepth} noktanın derinliği gelmedi, tarama boş`);
         }
 
         // En yüksek 5 nokta
@@ -12844,44 +12935,6 @@ app.get('/api/scan', async (req, res) => {
 
         sendEvent({ type: 'complete', ...scanResult });
         if (res.flush) res.flush();
-
-        // 2. AŞAMA: Arka Plan Derinlik Kovalamaca (Lazy Update)
-        // Sadece en önemli (Top 5) noktalarda derinlik eksikse onları kovala
-        const importantDelayed = delayedPoints.filter(dp =>
-            top5.some(t => t.lat === dp.lat && t.lon === dp.lon)
-        );
-
-        if (importantDelayed.length > 0 && !clientDisconnected) {
-            console.log(`[SCAN] Background depth fetch started for ${importantDelayed.length} points:`,
-                importantDelayed.map(p => `${p.lat},${p.lon}`).join(' | '));
-
-            for (const pt of importantDelayed) {
-                if (clientDisconnected) break;
-
-                // Uzun timeout (15 saniye) ile tekrar dene
-                const freshBathy = await fetchBathymetry(pt.lat, pt.lon, 15000);
-
-                if (freshBathy !== null) {
-                    // Ana döngüyle AYNI pin verisini kullan — yoksa aynı pin iki farklı
-                    // hava verisiyle iki farklı skor üretirdi.
-                    const dIdx = gridPoints.findIndex(g => g.lat === pt.lat && g.lon === pt.lon);
-                    const dWx = dIdx >= 0 ? gridWx[dIdx] : null;
-                    const updatedResult = calcPointScoreFromWeather(pt.lat, pt.lon, dWx ? dWx.weather : centerWeather, dWx ? dWx.marine : centerMarine, freshBathy, fishKey || null, lang, centerChlorophyll);
-                    if (updatedResult) {
-                        sendEvent({
-                            type: 'depth_update',
-                            message: i18n(lang).scan.depth,
-                            lat: pt.lat,
-                            lon: pt.lon,
-                            score: (req.isPremium || req.isGracePeriod) ? parseFloat(updatedResult.score.toFixed(1)) : -1,
-                            depth: updatedResult.depth,
-                            zone: updatedResult.zone
-                        });
-                        if (res.flush) res.flush();
-                    }
-                }
-            }
-        }
 
         res.end();
 
