@@ -1765,7 +1765,8 @@ const cache = new NodeCache({ stdTTL: 10800, checkperiod: 600 }); // 3 saat — 
 // [2026-11-01b] Dalga cezası kademeli; sığ su katsayısı Newton ile ve kırılma sınırı yalnız büyümeyi kesiyor.
 // [2026-11-01] Karadeniz poligonu Rumeli Feneri-Rezve şeridini kapsıyor (tr-sea-regions.json);
 // gün değişince ham hava önbelleği kullanılmıyor (7. gün uydurma veriyle puanlanıyordu).
-const ENGINE_VERSION = '2026-11-01b';
+// [2026-12-29] Rüzgâr, yağmur, dalga periyodu çarpanları kademeli; "Şimdi" o saatin rüzgâr yönüyle.
+const ENGINE_VERSION = '2026-12-29';
 
 // Bathymetry sonuçlarını 24 saat cache'le — aynı bölgede tekrar taramada API çağrısı yok
 const bathyCache = new NodeCache({ stdTTL: 86400, checkperiod: 3600 });
@@ -3031,6 +3032,62 @@ function dalgaCarpani(wave) {
         if (wave <= x1) return y0 + (y1 - y0) * (wave - x0) / (x1 - x0);
     }
     return 0.15;
+}
+
+// [2026-12-29] Rüzgâr, yağmur ve dalga periyodu çarpanları da kademeli. Eskiden basamaktı:
+// levrek rüzgâr 25→26 km/sa'te 63→44, yağmur 5→5,1 mm'de 53→38, periyot 3→3,1 sn'de 53→63.
+// Noktalar eski basamakların ORTASINDAN geçer (30 km/sa hâlâ ×0,70 · 40+ hâlâ ×0,20 · 3,5 mm
+// hâlâ ×0,85 · 7,5 mm hâlâ ×0,60). Uyarı metinlerinin eşikleri DEĞİŞMEDİ (calculateFishScore).
+/** [x, çarpan] noktaları arasında doğrusal geçiş; uçların dışında sabit. x artan sırada. */
+function kademeliCarpan(x, noktalar) {
+    if (!(x > noktalar[0][0])) return noktalar[0][1];
+    for (let i = 1; i < noktalar.length; i++) {
+        const [x0, y0] = noktalar[i - 1];
+        const [x1, y1] = noktalar[i];
+        if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+    }
+    return noktalar[noktalar.length - 1][1];
+}
+/** Rüzgâr (km/sa) → "olta atılabilir mi" çarpanı. Eski basamaklar: >25 ×0,7 · >35 ×0,35 · >40 ×0,2. */
+function ruzgarCarpani(kmh) {
+    return kademeliCarpan(kmh, [[20, 1], [30, 0.7], [35, 0.45], [40, 0.2]]);
+}
+/** Saatlik yağış (mm) çarpanı. Eski basamaklar: >2 ×0,85 · >5 ×0,6 · >10 ×0,4. */
+function yagisCarpani(mm) {
+    return kademeliCarpan(mm, [[1, 1], [3.5, 0.85], [7.5, 0.6], [12, 0.4]]);
+}
+/**
+ * Dalga periyodu (sn) çarpanı. Kısa periyot cezası yalnız dalga varken anlamlıdır: eski dalga
+ * eşiğinde (3 sn'de 0,3 m, 5 sn'de 0,5 m) başlar, 0,2 m sonra tam uygulanır. Eşiğin ALTINA
+ * inmez: sakin denizde kıyı türlerine yeni ceza gelir, dip türleri öne geçerdi (ölçüldü).
+ * Eski basamaklar: ≤3 ×0,85 · ≤5 ×0,92 · ≥8 ×1,04 · ≥10 ×1,08 (derin dip: ≤3 ×0,95 · ≥10 ×1,03).
+ */
+function periyotCarpani(sn, dalga, derinDip) {
+    const m = derinDip
+        ? kademeliCarpan(sn, [[2.5, 0.95], [3.5, 1], [9, 1], [11, 1.03]])
+        : kademeliCarpan(sn, [[2.5, 0.85], [4, 0.92], [6, 1], [7, 1], [9, 1.04], [11, 1.08]]);
+    if (m >= 1) return m;
+    const esik = derinDip ? 0.5 : kademeliCarpan(sn, [[3, 0.3], [4, 0.5]]);
+    const pay = Math.max(0, Math.min(1, (dalga - esik) / 0.2));
+    return 1 - (1 - m) * pay;
+}
+
+/**
+ * Hücre önbelleğindeki yanıt (0,01° ≈ 1,1 km) tıklanan nokta için de geçerli mi?
+ * [2026-12-29] Eskiden kayıttaki derinlik tazeleniyor ama PUANLAR ilk tıklanan noktanınki
+ * kalıyordu (Alanya: 20 m yazan nokta 2,5 m'nin listesini gösterdi). Uyuşmuyorsa analiz
+ * yeniden hesaplanır; ham hava/deniz verisi aynı hücrede önbellekte olduğu için ucuzdur.
+ * @param {object} kayit  önbellekteki ham yanıt
+ * @param {number|null} ham  tıklanan noktanın batimetrisi (negatif = deniz, null = bilinmiyor)
+ */
+function hucreKaydiGecerli(kayit, ham) {
+    if (typeof ham !== 'number' || !isFinite(ham)) return true;   // ölçüm yok → kayıt kullanılır
+    if (ham >= 0) return true;                                    // kara: kaydırma sonucu hücrece paylaşılır
+    if (kayit.isLand) return kayit.landReason !== 'CERTAIN_LAND'; // kara kaydı, deniz noktası
+    if (kayit.snapInfo) return false;                             // kayıt karadan denize kaydırılmış nokta
+    const onceki = kayit.depth ? kayit.depth.avg : null;
+    if (typeof onceki !== 'number') return false;                 // derinliksiz hesaplanmış
+    return Math.abs(Math.abs(ham) - onceki) <= Math.max(0.5, onceki * 0.15);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -7592,18 +7649,9 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
 
     // 3. Dalga Periyodu (Swell) Çarpanı
     if (wavePeriod > 0) {
-        let wavePeriodMult = 1.0;
-        if (isDeepBottom) {
-            if (wavePeriod <= 3 && wave > 0.5) wavePeriodMult = 0.95;
-            else if (wavePeriod >= 10) wavePeriodMult = 1.03;
-        } else {
-            if (wavePeriod <= 3 && wave > 0.3) wavePeriodMult = 0.85;
-            else if (wavePeriod <= 5 && wave > 0.5) wavePeriodMult = 0.92;
-            else if (wavePeriod >= 10) wavePeriodMult = 1.08;
-            else if (wavePeriod >= 8) wavePeriodMult = 1.04;
-        }
+        const wavePeriodMult = periyotCarpani(wavePeriod, wave, isDeepBottom);
         rawScore *= wavePeriodMult;
-        scoreDetails.wavePeriodMult = wavePeriodMult;
+        scoreDetails.wavePeriodMult = parseFloat(wavePeriodMult.toFixed(3));
     }
 
     // === KATMAN 3: ÇEVRESEL ENGELLEYİCİLER (INHIBITORS) ===
@@ -7961,13 +8009,16 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
     else if (wave > 2.0) { rawScore *= dalgaCarpani(wave); penalties.push(i18n(lang).reasons.highWave); activeTriggers.push(i18n(lang).triggers.highWave); }
     else if (wave > 1.5) { rawScore *= dalgaCarpani(wave); penalties.push(i18n(lang).penalties.wavyWater); }
 
-    if (windSpeed > 40) { rawScore *= 0.2; penalties.push(i18n(lang).penalties.storm); activeTriggers = ["⚠️ " + i18n(lang).penalties.storm.toUpperCase() + "!"]; }
-    else if (windSpeed > 35) { rawScore *= 0.35; penalties.push(i18n(lang).penalties.veryWindy); }
-    else if (windSpeed > 25) { rawScore *= 0.7; penalties.push(i18n(lang).penalties.windy); }
+    // Rüzgâr ve yağmur: çarpan kademeli (bkz. ruzgarCarpani/yagisCarpani), metin eşikleri aynı.
+    rawScore *= ruzgarCarpani(windSpeed);
+    if (windSpeed > 40) { penalties.push(i18n(lang).penalties.storm); activeTriggers = ["⚠️ " + i18n(lang).penalties.storm.toUpperCase() + "!"]; }
+    else if (windSpeed > 35) penalties.push(i18n(lang).penalties.veryWindy);
+    else if (windSpeed > 25) penalties.push(i18n(lang).penalties.windy);
 
-    if (rain > 10) { rawScore *= 0.4; penalties.push(i18n(lang).penalties.heavyRain); }
-    else if (rain > 5) { rawScore *= 0.6; penalties.push(i18n(lang).penalties.rainy); }
-    else if (rain > 2) { rawScore *= 0.85; penalties.push(i18n(lang).penalties.lightRain); }
+    rawScore *= yagisCarpani(rain);
+    if (rain > 10) penalties.push(i18n(lang).penalties.heavyRain);
+    else if (rain > 5) penalties.push(i18n(lang).penalties.rainy);
+    else if (rain > 2) penalties.push(i18n(lang).penalties.lightRain);
 
     // DİP BALIKLARI KIYI CEZASI — Artık derinlik tabanlı (DIP_DERIN sabit ceza kaldırıldı)
     if (fish.category === "DIP_DERIN") {
@@ -8726,35 +8777,18 @@ app.get('/api/forecast', async (req, res) => {
             return cikti;
         };
 
-        // Cache varsa hava/deniz verisini oradan al, ama derinliği taze çek
+        // Hücre kaydı varsa: nokta aynı derinlikteyse kayıt gider, değilse analiz bu nokta için
+        // yeniden hesaplanır (bkz. hucreKaydiGecerli). Derinlik, analizin kendi fonksiyonundan
+        // okunur (nokta başına önbellekli; Hazar ve Avrupa dışı da doğru kaynaktan gelir).
         if (cachedData) {
-            // EMODnet'i taze çek (koordinatlar cache key'e dahil değil)
-            const bathymetryUrl2 = `https://rest.emodnet-bathymetry.eu/depth_sample?geom=POINT(${lon} ${lat})`;
-            // Hazar EMODnet kapsamında değil; derinlik zaten yerel ızgaradan geldi.
-            const freshBathy = hazarDerinlik(lat, lon) !== undefined ? null
-                : await fetchWithTimeout(bathymetryUrl2).catch(() => null);
-            if (freshBathy && freshBathy.ok) {
-                try {
-                    const b = await freshBathy.json();
-                    if (b && b.avg !== undefined && b.avg < 0) {
-                        const freshDepth = (b.smoothed !== undefined && b.smoothed < 0)
-                            ? Math.abs(b.smoothed)
-                            : Math.abs(b.avg);
-                        // Cache'deki veriyi taze derinlikle birleştir
-                        const merged = JSON.parse(JSON.stringify(cachedData));
-                        if (merged.depth) merged.depth.avg = freshDepth;
-                        // fishList'teki depthAvg'yi de güncelle
-                        if (merged.instant && merged.instant.fishList) {
-                            merged.instant.fishList = merged.instant.fishList.map(f => ({ ...f }));
-                        }
-                        if (merged.forecast && merged.forecast.length > 0 && merged.forecast[0].fishList) {
-                            merged.forecast[0].fishList = merged.forecast[0].fishList.map(f => ({ ...f }));
-                        }
-                        return res.json(_gonder(merged));
-                    }
-                } catch (e) { }
+            const tazeHam = await fetchBathymetry(lat, lon, 4500).catch(() => null);
+            if (hucreKaydiGecerli(cachedData, tazeHam)) {
+                if (!cachedData.isLand && cachedData.depth && typeof tazeHam === 'number' && tazeHam < 0) {
+                    return res.json(_gonder({ ...cachedData, depth: { ...cachedData.depth, avg: Math.abs(tazeHam) } }));
+                }
+                return res.json(_gonder(cachedData));
             }
-            return res.json(_gonder(cachedData));
+            console.log(`[HÜCRE] [${logUser}] derinlik farklı (kayıt ${cachedData.depth?.avg ?? 'yok'} m, nokta ${Math.abs(tazeHam).toFixed(1)} m) → yeniden hesaplanıyor`);
         }
 
         // ── OFFLİNE KONUM ANALİZİ ─────────────────────────────────────────
@@ -9741,7 +9775,10 @@ app.get('/api/forecast', async (req, res) => {
             const i_wave = applyShoaling(i_waveRaw, i_wavePeriod, depthData.avg);
             const i_clarity = calculateClarity(i_wave, i_wind, i_rain, chlorophyll);
             const i_current = estimateCurrent(i_wave, i_wind, regionName);
-            const i_windDir = safeNum(weather.daily?.wind_direction_10m_dominant?.[1]);
+            // [2026-12-29] O SAATİN yönü. Eskiden günün baskın yönüydü: saatlik çizelge ve puanlar
+            // 84° kullanırken "Şimdi" kartı 360° gösteriyordu (Mersin). Saatlik yoksa baskın yön.
+            const i_windDir = safeNum(weather.hourly?.wind_direction_10m?.[instantIdx],
+                safeNum(weather.daily?.wind_direction_10m_dominant?.[1]));
             const i_oxygenData = calculateOxygen(i_tempWater, salinity, chlorophyll, i_timeMode);
             const i_oxygen = i_oxygenData.mgL;
             const i_upwelling = calculateUpwelling(i_wind, i_windDir, regionName);
@@ -10153,7 +10190,14 @@ app.get('/api/forecast', async (req, res) => {
                 }
                 hScore = Math.min(100, Math.max(0, hScore));
 
-                const hSst = safeNum(marine.hourly?.sea_surface_temperature?.[mIdx]);
+                // [2026-12-29] Model bu saat için su sıcaklığı vermiyorsa (Hazar'ın tamamı) 0 °C
+                // yazılıyordu; "Şimdi" 10,5 derken çizelge 0 diyordu. Artık anlık değer. Model
+                // varsa anlıktaki uydu düzeltmesi aynen taşınır → ilk saat "Şimdi" ile aynı.
+                const _hHam = marine.hourly?.sea_surface_temperature?.[mIdx];
+                const _simdiHam = marine.hourly?.sea_surface_temperature?.[marineHourlyOffset + correctedClickHour];
+                const _anlikSu = safeNum(instantData.temp, 0);
+                const hSst = (typeof _hHam === 'number' && typeof _simdiHam === 'number')
+                    ? _hHam + (_anlikSu - _simdiHam) : _anlikSu;
                 const hWind = safeNum(weather.hourly?.wind_speed_10m?.[wIdx]);
                 const hWave = safeNum(marine.hourly?.wave_height?.[mIdx]);
 
@@ -10181,12 +10225,13 @@ app.get('/api/forecast', async (req, res) => {
                 // Upwelling simülasyonu
                 // [2026-10-06] `instantData.upwelling || 0.1` anlık 0 iken 0,1 UYDURUYORDU (rüzgâr 7 km/s'de
                 // "0,10 ZAYIF"); 12 km/s eşiği ve yön uygulanmıyordu. Artık anlıkla AYNI fonksiyon, o saatin
-                // rüzgârıyla; yön anlıktaki gibi günün baskın yönü. h=0 doğrudan anlık değer.
+                // rüzgârıyla; yön de anlıktaki gibi o saatin yönü (29 Ara). h=0 doğrudan anlık değer.
                 // (43a105f burada kardeş bloktaki i_windDir'i kullanıp canlıyı düşürmüştü — o değişken
                 // bu blokta YOK; regionName 7565'te aynı düzeyde tanımlı, weather blokta kullanılıyor.)
                 const hUpwelling = (h === 0 && typeof instantData.upwelling === 'number')
                     ? instantData.upwelling
-                    : parseFloat(calculateUpwelling(hWind, safeNum(weather.daily?.wind_direction_10m_dominant?.[1]), regionName).toFixed(2));
+                    : parseFloat(calculateUpwelling(hWind, safeNum(weather.hourly?.wind_direction_10m?.[wIdx],
+                        safeNum(weather.daily?.wind_direction_10m_dominant?.[1])), regionName).toFixed(2));
 
                 const hCode = safeNum(weather.hourly?.weather_code?.[wIdx], 0);
                 const hRain = safeNum(weather.hourly?.precipitation?.[wIdx]);
