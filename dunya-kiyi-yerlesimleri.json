@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır. 2026-12-28: Fas güneyi ve Dahla eklendi (12 yerleşim, GeoNames koordinatları; Fas güneyi tür kapsamıyla birlikte). 2026-12-28: Hazar kıyısı eklendi (17 yerleşim, GeoNames koordinatları; Hazar tür kapsamıyla birlikte).",
+ "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır. 2026-12-28: Fas güneyi ve Dahla eklendi (12 yerleşim, GeoNames koordinatları; Fas güneyi tür kapsamıyla birlikte). 2026-12-28: Hazar kıyısı eklendi (17 yerleşim, GeoNames koordinatları; Hazar tür kapsamıyla birlikte). 2026-12-29: Kıbrıs ve komşu kıyılar eklendi (30 yerleşim, OSM/Overture).",
  "features": [
   {
    "type": "Feature",
@@ -1111,6 +1111,529 @@
     "coordinates": [
      49.45785,
      37.47318
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Girne",
+    "en": "Kyrenia",
+    "es": "Kyrenia",
+    "el": "Κερύνεια",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.32053,
+     35.33963
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Lapta",
+    "en": "Lapithos",
+    "el": "Λάπηθος",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.17228,
+     35.33873
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Alsancak",
+    "en": "Karavas",
+    "el": "Καραβάς",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.19607,
+     35.33941
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Karşıyaka",
+    "en": "Vasilia",
+    "el": "Βασίλεια",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.11852,
+     35.35331
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Koruçam",
+    "en": "Kormatzitis",
+    "el": "Κορματζίτης",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.00971,
+     35.34284
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Çatalköy",
+    "en": "Agios Epiktitos",
+    "el": "Άγιος Επίκτητος",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.39066,
+     35.32134
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Esentepe",
+    "en": "Agios Amvrosios",
+    "el": "Άγιος Αμβρόσιος",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.58317,
+     35.3394
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Tatlısu",
+    "en": "Akanthou",
+    "el": "Ακανθού",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.75337,
+     35.37261
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Kaplıca",
+    "en": "Davlos",
+    "el": "Δαυλός",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.90483,
+     35.42141
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Dipkarpaz",
+    "en": "Rizokarpaso",
+    "el": "Ριζοκάρπασο",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.38067,
+     35.59774
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "İskele",
+    "en": "Trikomo",
+    "es": "Trikomo",
+    "el": "Τρίκωμο",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.89306,
+     35.28568
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Gazimağusa",
+    "en": "Famagusta",
+    "es": "Famagusta",
+    "el": "Αμμόχωστος",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.93879,
+     35.12053
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Gemikonağı",
+    "en": "Karavostasi",
+    "el": "Καραβοστάσι",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.83389,
+     35.14071
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Yeşilırmak",
+    "en": "Limnitis",
+    "el": "Λιμνίτης",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.73949,
+     35.16752
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Erenköy",
+    "en": "Erenköy/Kokkina",
+    "el": "Κόκκινα",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.60971,
+     35.179
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Baf",
+    "en": "Paphos",
+    "es": "Pafos",
+    "el": "Πάφος",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.42316,
+     34.7744
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Limasol",
+    "en": "Limassol",
+    "es": "Limasol",
+    "el": "Λεμεσός",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.03327,
+     34.68529
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Larnaka",
+    "en": "Larnaca",
+    "es": "Lárnaca",
+    "el": "Λάρνακα",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.62362,
+     34.92361
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Aya Napa",
+    "en": "Ayia Napa",
+    "es": "Ayia Napa",
+    "el": "Αγία Νάπα",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.9962,
+     34.98932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Poli",
+    "en": "Polis",
+    "el": "Πόλις",
+    "ulke": "CY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.42647,
+     35.03448
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Dedeağaç",
+    "en": "Alexandroupolis",
+    "es": "Alejandrópolis",
+    "el": "Αλεξανδρούπολη",
+    "ulke": "GR",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.87788,
+     40.84567
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Burgaz",
+    "en": "Burgas",
+    "es": "Burgas",
+    "el": "Πύργος",
+    "ulke": "BG",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.47213,
+     42.49366
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Süzebolu",
+    "en": "Sozopol",
+    "el": "Σωζόπολη",
+    "ulke": "BG",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.69431,
+     42.41816
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Misivri",
+    "en": "Nesebar",
+    "el": "Μεσήμβρια",
+    "ulke": "BG",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.71675,
+     42.66079
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Varna",
+    "en": "Varna",
+    "es": "Varna",
+    "el": "Βάρνα",
+    "ulke": "BG",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.91667,
+     43.20739
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Batum",
+    "en": "Batumi",
+    "es": "Batumi",
+    "el": "Μπατούμι",
+    "ulke": "GE",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     41.63601,
+     41.65095
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Kobuleti",
+    "en": "Kobuleti",
+    "ulke": "GE",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     41.77932,
+     41.81136
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Lazkiye",
+    "en": "Latakia",
+    "es": "Latakia",
+    "el": "Λαοδικεία",
+    "ulke": "SY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.7781,
+     35.52002
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Baniyas",
+    "en": "Baniyas",
+    "es": "Baniás",
+    "el": "Μπανιγιάς",
+    "ulke": "SY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.94778,
+     35.18514
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Tartus",
+    "en": "Tartus",
+    "es": "Tartús",
+    "el": "Ταρτούς",
+    "ulke": "SY",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.88517,
+     34.89362
     ]
    }
   }

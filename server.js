@@ -105,6 +105,16 @@ try {
     acilisLog('hata', 'Kıyı yapıları', 'kiyiyapi.js yüklenemedi, KAPALI: ' + e.message);
 }
 
+// ── KIYI ÇİZGİSİ (kıyı adı ve kıyının baktığı yön) ──────────────────────────
+// Acil kapatma: Render ortam değişkeni KIYI_CIZGISI=kapali → eski ilçe listesi ve il sınırı kullanılır.
+let kiyiCizgisi = { hazir: false };
+try {
+    kiyiCizgisi = require('./kiyicizgisi');
+    acilisLog(kiyiCizgisi.hazir ? 'ok' : 'uyari', 'Kıyı çizgisi', kiyiCizgisi.hazir ? `${kiyiCizgisi.noktaSayisi} nokta` : 'kapalı, eski yöntem kullanılıyor');
+} catch (e) {
+    acilisLog('uyari', 'Kıyı çizgisi', 'kiyicizgisi.js yüklenemedi: ' + e.message);
+}
+
 // ── DİP YAPISI (kum/çamur/kaya) — kural ve gerekçe dipyapisi.js başında ─────
 // Acil kapatma: Render ortam değişkeni DIP_YAPISI=kapali → dip puana hiç karışmaz.
 let dipBul = () => null, dipKutuda = () => false;
@@ -4792,11 +4802,23 @@ function getCoastalLocality(lat, lon, lang = 'tr') {
     const latF = parseFloat(lat), lonF = parseFloat(lon);
     if (isNaN(latF) || isNaN(lonF)) return null;
 
-    let nearest = null, nearestDist = Infinity;
+    // [2026-12-29] Önce gerçek kıyı çizgisi: en yakın kıyının ilçesi, kıyıya yakınsa köy/belde
+    // adı da ("Kaş Kalkan Kıyıları"). Mesafe ilçe merkezine değil KIYIYA ölçülür; eskiden kıyı
+    // dibindeki noktaların %53'ü "Açıkları" yazıyordu. 185 noktalık Türkiye listesi yalnız
+    // kiyi-cizgisi.json yoksa kullanılır; yurt dışı noktalar yarışmaya devam eder.
+    const cizgi = kiyiCizgisi.hazir ? kiyiCizgisi.kiyiAdi(latF, lonF, COASTAL_LABEL_FAR_KM) : null;
+    let nearest = null, nearestDist = cizgi ? cizgi.km : Infinity;
     for (const f of _coastalLocalityFeatures) {
+        if (kiyiCizgisi.hazir && !f.properties.ulke) continue;
         const [flon, flat] = f.geometry.coordinates;
+        if (Math.abs(flat - latF) > 0.45) continue;   // 45 km'den uzak, haversine'e gerek yok
         const d = haversineKm(latF, lonF, flat, flon);
         if (d < nearestDist) { nearestDist = d; nearest = f; }
+    }
+    if (!nearest && cizgi) {
+        const ad = (lang === 'en' && cizgi.en) || (lang === 'es' && cizgi.en) || (lang === 'el' && cizgi.el)
+            || (cizgi.kiyi && cizgi.yer ? `${cizgi.ilce} ${cizgi.yer}` : cizgi.ilce);
+        return kiyiEtiketi(ad, cizgi.kiyi, lang);
     }
     if (!nearest || nearestDist > COASTAL_LABEL_FAR_KM) return null;
 
@@ -4804,11 +4826,14 @@ function getCoastalLocality(lat, lon, lang = 'tr') {
     // en/es/el alanı yok → eskisi gibi `ilce`.
     const pr = nearest.properties;
     const ilce = (lang === 'en' && pr.en) || (lang === 'es' && pr.es) || (lang === 'el' && pr.el) || pr.ilce;
-    const near = nearestDist <= COASTAL_LABEL_NEAR_KM;
-    if (lang === 'en') return `${ilce} ${near ? 'Coast' : 'Offshore'}`;
-    if (lang === 'es') return `${near ? 'Costa de' : 'Frente a'} ${ilce}`;
-    if (lang === 'el') return `${ilce} ${near ? 'Ακτές' : 'Ανοιχτά'}`;
-    return `${ilce} ${near ? 'Kıyıları' : 'Açıkları'}`;
+    return kiyiEtiketi(ilce, nearestDist <= COASTAL_LABEL_NEAR_KM, lang);
+}
+
+function kiyiEtiketi(ad, near, lang) {
+    if (lang === 'en') return `${ad} ${near ? 'Coast' : 'Offshore'}`;
+    if (lang === 'es') return `${near ? 'Costa de' : 'Frente a'} ${ad}`;
+    if (lang === 'el') return `${ad} ${near ? 'Ακτές' : 'Ανοιχτά'}`;
+    return `${ad} ${near ? 'Kıyıları' : 'Açıkları'}`;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -5175,9 +5200,12 @@ function kiyiNormaliYaydan(yay) {
 // SESSİZCE devre dışı bırakır (null) — yanlış açı göstermekten iyidir.
 const SHORE_BEARING_MAX_KM = 2;
 function getShoreNormalBearing(lat, lon) {
-    if (_coastlineVertices.length === 0) return null;
     const latF = parseFloat(lat), lonF = parseFloat(lon);
     if (isNaN(latF) || isNaN(lonF)) return null;
+    // [2026-12-29] Kaba il sınırı yerine gerçek kıyı çizgisi. Kıyıya 2 km'den yakın deniz
+    // noktalarında eski yöntem %44'ünde yön bulamıyor, bulduklarının yarısında 45°'den çok yanılıyordu.
+    if (kiyiCizgisi.hazir) return kiyiCizgisi.kiyiYonu(latF, lonF, SHORE_BEARING_MAX_KM);
+    if (_coastlineVertices.length === 0) return null;
 
     let nearestDist = Infinity, nearestLat = null, nearestLon = null;
     for (const [vLat, vLon] of _coastlineVertices) {
