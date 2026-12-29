@@ -10,13 +10,19 @@ for (const [la, lo, ilce, yer] of [
     [38.0603, 27.0002, 'Menderes', 'Gümüldür'], [38.937, 26.9200, 'Dikili', 'Çandarlı'],
     [36.957, 27.30, 'Bodrum', 'Akyarlar'], [40.147, 26.395, 'Çanakkale', null],
     [41.99, 33.76, 'İnebolu', null], [42.10, 34.95, 'Sinop', null],
-    [39.10, 26.60, 'Midilli', ''], [36.45, 28.24, 'Rodos', '']]) {
+    [36.45, 28.24, 'Rodos', ''], [36.197, 29.64, 'Kaş', null], [37.35, 27.27, 'Didim', null],
+    [36.15, 29.59, 'Meis', ''], [40.62, 22.94, 'Selanik', ''], [37.93, 23.62, 'Pire', ''], [35.35, 25.13, 'Kandiye', ''],
+    [39.87, 25.05, 'Limni Myrina', ''], [40.78, 24.71, 'Taşoz', ''], [40.15, 24.35, 'Aynaroz', ''], [39.62, 19.93, 'Korfu', '']]) {
     const r = kc.kiyiAdi(la, lo, 45);
     bak(`ad ${la}, ${lo}`, r && r.ilce === ilce && (yer === null || r.yer === yer), r && `${r.ilce} ${r.yer} (${r.km.toFixed(1)} km)`);
 }
 bak('kıyıdan 45 km uzak: ad yok', kc.kiyiAdi(43.0, 33.0, 45) === null);
 bak('yurt dışı uzak nokta: ad yok', kc.kiyiAdi(35.8, -5.8, 45) === null);
 bak('geçersiz koordinat', kc.kiyiAdi(NaN, 27, 45) === null);
+
+const veri = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kiyi-cizgisi.json'), 'utf8')).adlar.filter(a => a[0] === 'GR');
+bak('Yunan adları üç dilde dolu, yer boş', veri.length > 1500 && veri.every(a => a[1] && !a[2] && a[3] && a[4]), veri.length + ' ad');
+bak('Yunan adlarında alfabe karışmıyor', veri.every(a => !/[α-ωΑ-Ω]/.test(a[1] + a[3]) && !/[a-z]/i.test(a[4])));
 
 // Düz kıyılarda beklenen yön (denizden kıyıya doğru)
 for (const [ad, la, lo, bek] of [['Akçakoca', 41.098, 31.12, 180], ['Konyaaltı', 36.855, 30.655, 0], ['Pamucak', 37.945, 27.258, 90]]) {

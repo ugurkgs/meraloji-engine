@@ -10,6 +10,8 @@ Gerekenler: Python, pyarrow, shapely, numpy. Boş bir veri klasöründe, betikle
 5. `uret.py` → `kiyi-cizgisi.json`
 6. `bolge.py` → `yeni-bolge.json` (`tr-sea-regions.json` olarak kopyalanır; çalışması için eski bölge dosyası `DEPO`'da olmalı)
 
+7. `yunanistan.py indir`, sonra `yunanistan.py uret` → `kiyi-cizgisi.json` içindeki Yunanistan kayıtlarını bütün ülkeyle değiştirir (`uret.py`'den sonra çalıştırılır; başka bir betiğin verisini istemez). Türkçe adlar betikteki elle seçilmiş listeden gelir.
+
 Bilinen sınır: 42. enlemde kara karosu kesildiği için Kastamonu ve Sinop'un kuzey kıyısı `uret.py`'de enlem koşuluyla eklenir.
 `bolge.py` içindeki son karşılaştırma `ornek.pkl` adlı deneme noktalarını ister; bu dosya depoda yok.
 Denetim: `node tools/kontrol-kiyi-cizgisi.js`
