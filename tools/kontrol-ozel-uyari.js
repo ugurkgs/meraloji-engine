@@ -216,6 +216,14 @@ console.log('\n── üç harami birden -> istila ─────────�
     ol('üçüncü harami 64 ise istila DEĞİL', h && h.seviye === 'orta');
     ol('eşiği geçmeyen tür listeye de girmiyor', h && h.turler.length === 2);
 }
+{
+    // [2026-12-29] Sonradan eklenen haramiler istila SAYIMINA girmez, listede görünür.
+    const g = kos(uret(liste(['lokum', 'Lokum', 81], ['papaz', 'Papaz Balığı', 76],
+        ['cutre', 'Çütre', 75], ['levrek', 'Levrek', 79])));
+    const h = g.u.find(x => x.tip === 'YEM_HIRSIZI');
+    ol('iki eski + bir yeni harami -> "orta"', h && h.seviye === 'orta');
+    ol('yeni harami listede görünüyor', h && h.turler.some(x => x.key === 'papaz'));
+}
 
 // ── 9) İstilacı ve tehlikeli türler "hedef" sayılmıyor ──────────────────────
 console.log('\n── istilacı/tehlikeli tür hedef yerine geçmemeli ──────────');
@@ -318,7 +326,7 @@ console.log('\n── fırtına sonrası yatışma ─────────�
 console.log('\n── pozitif kontroller (kırılmaları BEKLENİYOR) ────────────');
 const kontroller = [
     ['fark kuralı kaldırılırsa levrek 80/izmarit 70 alarm verir mi',
-        k => k.replace('aktifHirsizlar.length >= OZEL_UYARI_ISTILA_SAYI || !enHedef', 'true'),
+        k => k.replace('istilaSayisi >= OZEL_UYARI_ISTILA_SAYI || !enHedef', 'true'),
         uret(liste(['izmarit', 'İzmarit', 70], ['levrek', 'Levrek', 80])),
         g => g.u[0].seviye === 'yuksek'],
     ['eşik 0 olsaydı izmarit 55 de uyarı üretir miydi',

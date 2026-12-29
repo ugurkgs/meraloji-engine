@@ -5385,16 +5385,32 @@ function isInHabitat(fish, lat, lon, regionName) {
 
     // 3. ÖNCELİK: Bölgesel/Endemik Kontrolü
     if (fish.regions && fish.regions.length > 0) {
+        // [2026-12-29] Tür bölgenin yalnız bir parçasında yaşıyorsa (Kızıldeniz göçmenleri
+        // gibi) species.js'teki dagilimSiniri uygulanır: enlemEnCok = bu enlemin kuzeyinde yok,
+        // boylamEnAz = bu boylamın batısında yok. "EGE" etiketi tek başına Saros'u da kapsıyordu.
+        const sinir = fish.dagilimSiniri;
+        if (sinir) {
+            if (typeof sinir.enlemEnCok === 'number' && latF > sinir.enlemEnCok) return false;
+            if (typeof sinir.boylamEnAz === 'number' && lonF < sinir.boylamEnAz) return false;
+        }
+
         if (fish.regions.includes(regionName)) return true;
 
-        // AÇIK DENİZ istisnası: Sadece Türkiye/Akdeniz balıklarının açık denize sızmasına izin ver.
-        if (regionName === 'AÇIK DENİZ') {
-            const turkishRegions = ['MARMARA', 'EGE', 'AKDENİZ', 'KARADENİZ', 'TÜRKİYE'];
-            const isTurkishFish = fish.regions.some(r => turkishRegions.includes(r));
-
-            // Eğer Türkiye balığıysa ve kabaca Akdeniz/Karadeniz havzasındaysa (lat 30-45, lon 10-45)
-            if (isTurkishFish && latF > 30 && latF < 45 && lonF > 10 && lonF < 45) {
-                return true;
+        // Türkiye çokgenlerinin dışında kalan komşu sular (Yunan adaları, Kıbrıs, Levant,
+        // Bulgaristan, Kırım). Tür, noktanın bulunduğu denizin türüyse gösterilir.
+        // [2026-12-29] İki hata düzeltildi:
+        //  1) 'Ege & Doğu Akdeniz' kutusu burada sayılmıyordu; Limasol ve Kandiye'de liste
+        //     tek türe (Akya Çıplak) düşüyordu.
+        //  2) Türkiye'nin 80 türü ayrım yapılmadan her yerde çıkıyordu: Atina'da yalnız
+        //     Karadeniz'de yaşayan, Varna'da yalnız Ege'de yaşayan türler listeleniyordu.
+        if (regionName === 'AÇIK DENİZ' || regionName === 'Ege & Doğu Akdeniz') {
+            if (latF > 40.9 && latF < 47.5 && lonF > 27.3 && lonF < 42) {
+                return fish.regions.includes('KARADENİZ');
+            }
+            if (latF > 30 && latF < 45 && lonF > 10 && lonF < 45) {
+                if (fish.regions.includes('AKDENİZ')) return true;
+                // Levant ve Kıbrıs'ta yalnız Akdeniz türleri; Yunan sularında Ege türleri de.
+                return fish.regions.includes('EGE') && !(latF < 36.9 && lonF > 28.5);
             }
         }
     }
@@ -6066,7 +6082,8 @@ function resolveBio(fish) {
 // [DÜZELTME 2026-08-03] Karadeniz bloğundaki 4 kayıttan 3'ü ÖLÜ KODDU: cipura,
 // mercan ve ahtapot'un species.js'teki `regions` alanında KARADENİZ hiç yok, yani
 // isInHabitat onları o bölgede zaten elemiyor ve bu satırlara hiç ulaşılmıyordu.
-// Ölçülerek doğrulandı. Yanıltıcı olmasın diye kaldırıldılar. Aynı hataya düşmemek
+// Ölçülerek doğrulandı. Yanıltıcı olmasın diye kaldırıldılar. (Çipuranın bölgesine
+// 2026-12-29'da KARADENİZ eklendi, satırı yeni ve canlıdır.) Aynı hataya düşmemek
 // için aşağıdaki 40 hücrenin TAMAMI species.js `regions` alanına karşı doğrulandı;
 // yeni bir satır eklerken o türün o bölgede gerçekten kayıtlı olduğunu önce kontrol et.
 const ABUNDANCE = {
@@ -6080,6 +6097,19 @@ const ABUNDANCE = {
         izmarit: 0.92,        // İzmarit: 7.5 t/yıl, ülke payı 0.068
         kolyoz: 0.92,         // Kolyoz: 64.8 t/yıl, ülke payı 0.060
         minekop: 0.92,        // Minekop: 2.6 t/yıl, ülke payı 0.147
+        // [2026-12-29] Karadeniz bölgesi yeni eklenen türler. Kaynak TÜİK değil, Doğu
+        // Karadeniz amatör av kaydı (Frontiers 2024): çipura 3, isparoz 5, eşkina 45 adet.
+        cipura: 0.65,
+        isparoz: 0.65,
+        eskina: 0.80,
+        // Aynı kayıtta kum kayası 115 adet; aşağıdaki beşi denizde kayıtlı ama amatör
+        // avda hiç geçmiyor.
+        kum_kayasi: 0.92,
+        circir: 0.80,
+        dikenli_vatoz: 0.80,
+        komurcu_kaya: 0.80,
+        kurbaga: 0.80,
+        rus_kefali: 0.80,
     },
     'MARMARA': {
         akya: 0.45,           // önceki elle kalibrasyon korundu (TÜİK 0.65'ten sıkı)
@@ -6100,8 +6130,29 @@ const ABUNDANCE = {
         lipsoz: 0.92,         // Lipsöz: 1.2 t/yıl, ülke payı 0.082
         minekop: 0.92,        // Minekop: 1.6 t/yıl, ülke payı 0.092
         sarpa: 0.92,          // Sarpa: 13.7 t/yıl, ülke payı 0.115
+        fangri: 0.65,         // [2026-12-29] kayıtlı ama seyrek (Bilecenoğlu 2014)
+        // [2026-12-29] Denizde kayıtlı ama Çanakkale kıyı avı dökümünde (Ünal 2010) hiç geçmeyenler.
+        circir: 0.80,
+        gelin_baligi: 0.80,
+        komurcu_kaya: 0.80,
+        kum_kayasi: 0.80,
+        kurbaga: 0.80,
+        papaz: 0.80,
+        rus_kefali: 0.80,
+        yazili_hani: 0.80,
     },
     'EGE': {
+        tirsi: 0.65,          // [2026-12-29] kayıtlı ama seyrek (Bilecenoğlu 2014)
+        cizgili_karagoz: 0.65, // [2026-12-29] Türkiye kıyısında seyrek
+        // [2026-12-29] Kıyı avı dökümlerinde payı %1 ve altında kalan yeni türler (Gökova,
+        // Cerim 2022: kömürcü %1,0 · esmer sokar %0,8 · gelin ve gün %0,6 · yazılı hani %0,4;
+        // İzmir iç körfez, Ulaş 2019: hiçbiri). Çırçır iki dökümde de yok.
+        circir: 0.80,
+        esmer_sokar: 0.92,
+        gelin_baligi: 0.92,
+        gun_baligi: 0.92,
+        komurcu_kaya: 0.92,
+        yazili_hani: 0.92,
         cinekop: 0.80,        // Lüfer: 138.6 t/yıl, ülke payı 0.044 (çinekop = genç lüfer)
         lufer: 0.80,          // Lüfer: 138.6 t/yıl, ülke payı 0.044
     },
@@ -6117,6 +6168,16 @@ const ABUNDANCE = {
         kupes: 0.92,          // Kupez: 173.0 t/yıl, ülke payı 0.073
         melanur: 0.92,        // Melanurya: 8.1 t/yıl, ülke payı 0.124
         sinarit: 0.92,        // Sinagrit: 4.0 t/yıl, ülke payı 0.073
+        cizgili_karagoz: 0.65, // [2026-12-29] Türkiye kıyısında seyrek
+        // [2026-12-29] Kıyı avı dökümlerinde payı %1 ve altında kalan yeni türler (Gökova,
+        // Cerim 2022: kömürcü %1,0 · esmer sokar %0,8 · gelin ve gün %0,6 · yazılı hani %0,4;
+        // İzmir iç körfez, Ulaş 2019: hiçbiri). Çırçır iki dökümde de yok.
+        circir: 0.80,
+        esmer_sokar: 0.92,
+        gelin_baligi: 0.92,
+        gun_baligi: 0.92,
+        komurcu_kaya: 0.92,
+        yazili_hani: 0.92,
     },
 };
 
@@ -6214,6 +6275,35 @@ const AV_DEGERI = {
     sarpa: 0.45,          // otçul, et kalitesi düşük
     tirsi: 0.45,          // Alosa fallax
     ustura_baligi: 0.45,  // Xyrichtys novacula
+
+    // ══ 2026-12-29'DA EKLENEN TÜRLER ══════════════════════════════════════
+    // Altı yapay zekâ oylamasından GEÇMEDİ; aynı aileden, sahibin karara bağladığı
+    // türe bakılarak yazıldı (yazılı hani ← hani, çırçır ve gelin ← lapin, dikenli
+    // çütre ← çütre…). Tabloda olmayanlar 1.0 döner → hedef: yabani mercan, yaladerma,
+    // tombik, tulina, tombak, sarı iskarmoz, altın lekeli lahoz, çizgili karagöz,
+    // karagöz istavrit, rus kefali, paşa barbunu, berlam, kılkuyruk/patlakgöz/fas mercanı.
+    benekli_balon: 0.15,       // toksik, yenmez
+    buyuk_sardalya: 0.15,      // sardalya gibi ağ balığı, yem olur
+    circir: 0.15,
+    cizgili_kedi_baligi: 0.15, // İSTİLACI + zehirli dikenler
+    dikenli_cutre: 0.15,       // küçük, yemi soyar
+    gelin_baligi: 0.15,
+    gun_baligi: 0.15,
+    kedi_baligi: 0.15,         // küçük köpekbalığı, geri atılır
+    kulah: 0.15,
+    papaz: 0.15,
+    yazili_hani: 0.15,
+    catal_sakal: 0.45,
+    catalkuyruk: 0.45,
+    dikenli_vatoz: 0.45,
+    esmer_sokar: 0.45,
+    hindistan_baligi: 0.45,
+    iskaroz: 0.45,
+    kilkuyruk: 0.45,
+    komurcu_kaya: 0.45,
+    kum_kayasi: 0.45,
+    sokar: 0.45,
+    zurna_baligi: 0.45,
 
     // ══ UNITED_KINGDOM — KABA GEÇİŞ [2026-08-31] ══════════════════════════
     // Türkiye kadar ayrıntılı DEĞİL, bilerek. Sahibin talimatı: "bu türkiye
@@ -6316,6 +6406,12 @@ const TEHLIKELI_TURLER = new Set([
     'muren',          // Muraena helena — derin, enfeksiyon riski yüksek ısırık
     'trakonya',       // Trachinus draco — Türkiye kıyılarının en sık sokan türü
     'vatoz',          // Dasyatis pastinaca — kuyruk dikeni
+    // [2026-12-29] yeni türler (kaynak: FishBase, "venomous / poisonous to eat")
+    'benekli_balon',       // Torquigener — tetrodotoksin, yenmez
+    'cizgili_kedi_baligi', // Plotosus lineatus — sırt ve göğüs dikenleri çok zehirli
+    'esmer_sokar',         // Siganus luridus — yüzgeç dikenleri zehirli
+    'hindistan_baligi',    // Sargocentron rubrum — yanak dikeni zehirli
+    'sokar',               // Siganus rivulatus — yüzgeç dikenleri zehirli
 ]);
 /** Tür zehirli/sokan mı? Bilinmeyen anahtar FALSE döner (yeni tür güvenli sayılmaz,
  *  yalnızca "bilgi yok" sayılır — uyarı üretmez ama eleme de yapmaz). */
@@ -6358,6 +6454,15 @@ const YEM_HIRSIZI = new Set([
     // kümesinde de var: aterin, kupes, izmarit ve isparoz gibi ÇİFT ROL —
     // hem yemi soyar hem kendisi değerli canlı yemdir.
     'horozbina',
+
+    // [2026-12-29] Yeni eklenen türler. Oylamadan GEÇMEDİ; her biri yukarıda kabul
+    // edilmiş bir türün aynı aileden ve aynı davranışta akrabasıdır.
+    'papaz',          // Chromis chromis — Gökova kıyı avının %30'u, küçük ağız didikler
+    'yazili_hani',    // hani ile aynı cins (Serranus)
+    'gelin_baligi',   // Labridae, lapin gibi gagalar
+    'gun_baligi',     // Labridae, lapin gibi gagalar
+    'circir',         // Labridae, lapin gibi gagalar
+    'dikenli_cutre',  // çütre gibi küçük, sert ağız
 
     // ── UNITED_KINGDOM, kaba geçiş [2026-08-31] ──────────────────────────
     // Beş AI oylamasından geçmedi; UK olta balıkçılığının kendi terimi olan
@@ -6418,6 +6523,9 @@ const YEM_BALIGI = new Set([
     // eklendi. Kayalıkta elle/küçük iğneyle tutulup lahos, orfoz, sinağrit
     // ve akya için canlı takılır; Türkiye kıyısında yaygın pratik.
     'horozbina',
+    // [2026-12-29] Oylamadan geçmedi; istavrit ve sardalya ile aynı kullanım.
+    'karagoz_istavrit',
+    'buyuk_sardalya',
 
     // ── [2026-08-29] İKİNCİ TUR — ayrı bir soruşturmadan geldi ──────────
     // Beş AI'a + bir balıkçılık forumuna "canlı yem olarak hangi balık
@@ -6534,6 +6642,8 @@ const HIRSIZ_MEKANIZMA = {
     kupes:   'kucukAgiz', hani:   'kucukAgiz', lokum:   'kucukAgiz',
     cutre:   'sertGaga',
     sarpa:   'gagalar',   lapin:  'gagalar',
+    papaz:   'kucukAgiz', yazili_hani: 'kucukAgiz', dikenli_cutre: 'sertGaga',
+    gelin_baligi: 'gagalar', gun_baligi: 'gagalar', circir: 'gagalar',
     // UNITED_KINGDOM [2026-08-31]. uk_dogfish BİLEREK yok: yemi didiklemiyor,
     // bütün yutuyor — "yemi sağlam bağla" tavsiyesi ona yanlış olurdu. Eşlemede
     // olmayan tür sessizce genel tavsiyeye düşüyor (sertYem + bolYem).
@@ -6637,7 +6747,13 @@ function ozelUyarilariUret(fishList, lang, kosul) {
     if (enHirsiz && enHirsiz.score >= OZEL_UYARI_HIRSIZ_ESIK) {
         // İstila = çokluk. Hedef hiç yoksa da istila sayılır: ortada tutulacak
         // bir şey kalmamış, gelen her vuruş harami demektir.
-        const alarm = aktifHirsizlar.length >= OZEL_UYARI_ISTILA_SAYI || !enHedef;
+        //
+        // [2026-12-29] "3 harami" eşiği 10 türlük kümeyle ölçülmüştü. Küme 16'ya çıkınca
+        // istila uyarısı Ege'de iki, Akdeniz'de üç katına fırladı. Yeni altı tür listede
+        // ve uyarı metninde görünür, ama istila SAYIMINA girmez; eşik anlamını korur.
+        const sayimDisi = ['papaz', 'yazili_hani', 'gelin_baligi', 'gun_baligi', 'circir', 'dikenli_cutre'];
+        const istilaSayisi = aktifHirsizlar.filter(f => !sayimDisi.includes(f.key)).length;
+        const alarm = istilaSayisi >= OZEL_UYARI_ISTILA_SAYI || !enHedef;
         const mek = HIRSIZ_MEKANIZMA[enHirsiz.key];
         const tavsiyeler = [];
         if (mek && t.tavsiye[mek]) tavsiyeler.push(t.tavsiye[mek]);
