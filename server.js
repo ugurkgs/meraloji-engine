@@ -5340,6 +5340,11 @@ function isInHabitat(fish, lat, lon, regionName) {
     // "Pilot Balina" ilk üçte çıkıyordu. Analiz, arama ve tarama hep bu kapıdan geçer.
     if (fish.gozlemTuru === true) return false;
 
+    // [2026-12-29] Ek kutu: tür burada DA vardır. habitatBboxes'tan farkı, kutunun dışında
+    // türü gizlememesidir (aşağıdaki kurallar aynen sürer). Korfu için eklendi.
+    if (Array.isArray(fish.ekKutular) && fish.ekKutular.some(b =>
+        latF >= b.lat1 && latF <= b.lat2 && lonF >= b.lon1 && lonF <= b.lon2)) return true;
+
     // 1. ÖNCELİK: Koordinat Kutusu (Bbox) Kontrolü
     // Japonya, Florida veya belirli bir lokal bölge için en kesin yöntem.
     if (fish.habitatBboxes && fish.habitatBboxes.length > 0) {
@@ -6281,6 +6286,9 @@ const AV_DEGERI = {
     kum_kayasi: 0.45,
     sokar: 0.45,
     zurna_baligi: 0.45,
+    // Yunanistan kaydı; izmaritin aynı cinsten akrabaları.
+    gr_marida: 0.45,
+    gr_tserula: 0.45,
 
     // ══ UNITED_KINGDOM — KABA GEÇİŞ [2026-08-31] ══════════════════════════
     // Türkiye kadar ayrıntılı DEĞİL, bilerek. Sahibin talimatı: "bu türkiye
@@ -6440,6 +6448,8 @@ const YEM_HIRSIZI = new Set([
     'gun_baligi',     // Labridae, lapin gibi gagalar
     'circir',         // Labridae, lapin gibi gagalar
     'dikenli_cutre',  // çütre gibi küçük, sert ağız
+    'gr_marida',      // izmarit ile aynı cins (Spicara), yalnız Yunan suları
+    'gr_tserula',     // izmarit ile aynı cins (Spicara), yalnız Yunan suları
 
     // ── UNITED_KINGDOM, kaba geçiş [2026-08-31] ──────────────────────────
     // Beş AI oylamasından geçmedi; UK olta balıkçılığının kendi terimi olan
@@ -6621,6 +6631,7 @@ const HIRSIZ_MEKANIZMA = {
     sarpa:   'gagalar',   lapin:  'gagalar',
     papaz:   'kucukAgiz', yazili_hani: 'kucukAgiz', dikenli_cutre: 'sertGaga',
     gelin_baligi: 'gagalar', gun_baligi: 'gagalar', circir: 'gagalar',
+    gr_marida: 'kucukAgiz', gr_tserula: 'kucukAgiz',
     // UNITED_KINGDOM [2026-08-31]. uk_dogfish BİLEREK yok: yemi didiklemiyor,
     // bütün yutuyor — "yemi sağlam bağla" tavsiyesi ona yanlış olurdu. Eşlemede
     // olmayan tür sessizce genel tavsiyeye düşüyor (sertYem + bolYem).
@@ -6728,7 +6739,7 @@ function ozelUyarilariUret(fishList, lang, kosul) {
         // [2026-12-29] "3 harami" eşiği 10 türlük kümeyle ölçülmüştü. Küme 16'ya çıkınca
         // istila uyarısı Ege'de iki, Akdeniz'de üç katına fırladı. Yeni altı tür listede
         // ve uyarı metninde görünür, ama istila SAYIMINA girmez; eşik anlamını korur.
-        const sayimDisi = ['papaz', 'yazili_hani', 'gelin_baligi', 'gun_baligi', 'circir', 'dikenli_cutre'];
+        const sayimDisi = ['papaz', 'yazili_hani', 'gelin_baligi', 'gun_baligi', 'circir', 'dikenli_cutre', 'gr_marida', 'gr_tserula'];
         const istilaSayisi = aktifHirsizlar.filter(f => !sayimDisi.includes(f.key)).length;
         const alarm = istilaSayisi >= OZEL_UYARI_ISTILA_SAYI || !enHedef;
         const mek = HIRSIZ_MEKANIZMA[enHirsiz.key];
