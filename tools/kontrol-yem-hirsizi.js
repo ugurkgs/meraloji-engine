@@ -82,8 +82,9 @@ console.log('\n── anahtarlar species.js\'te var mı ────────
     const trMi = (k) => !/^(uk_|nz_|usne_|sa_|uae_|pg_|med_)/.test(k);
     const hTR = g.h.filter(trMi), hYab = g.h.filter(k => !trMi(k));
     const yTR = g.y.filter(trMi), yYab = g.y.filter(k => !trMi(k));
-    ol('YEM_HIRSIZI Türkiye altkümesi 10 tür', hTR.length === 10);
-    ol('YEM_BALIGI Türkiye altkümesi 15 tür', yTR.length === 15);
+    // [2026-12-29] 10 → 16 ve 15 → 17: 37 yeni türün altısı hırsız, ikisi yem balığı.
+    ol('YEM_HIRSIZI Türkiye altkümesi 16 tür', hTR.length === 16);
+    ol('YEM_BALIGI Türkiye altkümesi 17 tür', yTR.length === 17);
     console.log(`     → hırsız: ${g.h.length} toplam (${hTR.length} TR + ${hYab.length} yabancı)`);
     console.log(`     → yem   : ${g.y.length} toplam (${yTR.length} TR + ${yYab.length} yabancı)`);
 }
