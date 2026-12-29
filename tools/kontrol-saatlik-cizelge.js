@@ -43,10 +43,11 @@ const DIS = {
 
 const ekler = [];
 const eklendi = new Set();
-let sonuc = null;
+let sonuc = null, sonGovde = null;
 for (let tur = 0; tur < 60; tur++) {
   const govde = `${ekler.join('\n')}\nlet __timeline = null;\n${blok.replace(/instantData\.hourlyTimeline\s*=\s*hourlyTimeline;/, '$& __timeline = hourlyTimeline;')}\nreturn __timeline;`;
   try {
+    sonGovde = govde;
     sonuc = new Function(...Object.keys(DIS), 'SunCalc', govde)(...Object.values(DIS), require(path.join(ENG, 'node_modules', 'suncalc')));
     break;
   } catch (e) {
@@ -69,3 +70,13 @@ if (!Array.isArray(sonuc)) { console.log('🔴 çizelge üretilmedi (blok hourly
 console.log(`✅ blok çalıştı · ${sonuc.length} saat · sökülen üst düzey: ${[...eklendi].join(', ')}`);
 console.log('   h0 berraklık', sonuc[0].clarity, '(anlık 43,7 olmalı) · h0 upwelling', sonuc[0].upwelling, '(anlık 0 olmalı)');
 console.log('   h1 berraklık', sonuc[1].clarity, '(rüzgâr 7, dalga 0,4, klorofil 14,3 → ~44) · h1 upwelling', sonuc[1].upwelling, '(7 km/s < 12 → 0)');
+// [2026-12-29] Hazar: model su sıcaklığı vermez → çizelge 0 °C değil anlık değeri göstermeli.
+// Model varken anlıktaki uydu düzeltmesi (burada −0,8) her saate taşınmalı.
+const kos = (ek) => new Function(...Object.keys({ ...DIS, ...ek }), 'SunCalc', sonGovde)(...Object.values({ ...DIS, ...ek }), require(path.join(ENG, 'node_modules', 'suncalc')));
+const bosSst = { hourly: { ...DIS.marine.hourly, sea_surface_temperature: dizi(null) } };
+const hz = kos({ marine: { ...DIS.marine, ...bosSst }, instantData: { ...DIS.instantData, temp: 10.5 }, marineHourlyOffset: 24 });
+const fz = kos({ instantData: { ...DIS.instantData, temp: 21 }, marineHourlyOffset: 24 });
+const tamam = hz.every(h => h.temp === 10.5) && fz.every(h => h.temp === 21) && fz[5].oxygen === fz[0].oxygen;
+console.log(tamam ? '✅ su sıcaklığı: modelsiz noktada anlık değer, modelli noktada anlıkla aynı düzeltme'
+    : `🔴 su sıcaklığı: modelsiz ${hz[0].temp} (10,5 olmalı) · modelli ${fz[0].temp} (21 olmalı)`);
+if (!tamam) process.exit(2);
