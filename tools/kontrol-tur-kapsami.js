@@ -55,6 +55,34 @@ ol('Kedi Balığı ve Dikenli Vatoz hiçbir denizde listelenmiyor', ['kedi_balig
     .every(k => S[k] && ![canakkale, trabzon, izmir, mersin, limasol, atina].some(l => l.includes(k))));
 ol('kupes listede duruyor', [canakkale, izmir, mersin].every(l => l.includes('kupes')));
 
+console.log('\n── Fas kıyısı ────────────────────────────────────────────');
+{
+    const { yerelAdEkle, yerelSatir, fasMi, FAS_ADLARI } = require(path.join(__dirname, '..', 'yereladlar.js'));
+    const D = 'AÇIK DENİZ';
+    const tanca = liste(35.82, -5.80, D), kazablanka = liste(33.63, -7.65, D), agadir = liste(30.40, -9.65, D), dahla = liste(23.70, -16.0, D);
+    ol(`Tanca, Kazablanka, Agadir en az 70 tür (${tanca.length}, ${kazablanka.length}, ${agadir.length})`,
+        [tanca, kazablanka, agadir].every(l => l.length >= 70));
+    ol(`Dahla en az 60 tür (${dahla.length})`, dahla.length >= 60);
+    const ma = Object.keys(S).filter(k => k.startsWith('ma_'));
+    ol(`${ma.length} Fas kaydında Türkiye'nin yasal boyu yok`, ma.length === 18 && ma.every(k => !S[k].legalSize && !S[k].legalSizeEn));
+    const disari = { Izmir: izmir, Atina: atina, Malaga: liste(36.65, -4.40, D), Tarifa: liste(36.0, -5.65, D), Oran: liste(35.75, -0.70, D), LasPalmas: liste(28.10, -15.35, D) };
+    ol('Fas kayıtları Fas dışında çıkmıyor', Object.values(disari).every(l => !l.some(k => k.startsWith('ma_'))));
+    ol('hiçbir noktada aynı tür iki kez yok', [tanca, kazablanka, agadir, dahla].every(l => {
+        const b = l.filter(k => !S[k].gozlemTuru).map(k => S[k].scientificName); return new Set(b).size === b.length;
+    }));
+    ol('kefal ve kupes Türkiye\'de duruyor', izmir.includes('kefal') && izmir.includes('kupes'));
+    ol('yerel adlar bilinen türlere bağlı', Object.keys(FAS_ADLARI).every(b => Object.values(S).some(s => s.scientificName === b)));
+    ol('yerel satır en çok 31 karakter', Object.keys(FAS_ADLARI).every(b => yerelSatir(b).length <= 31));
+    ol('Tarifa, Kanarya, Oran yerel ad kutusunun dışında', !fasMi(36.0, -5.65) && !fasMi(28.3, -13.8) && !fasMi(35.75, -0.7));
+    const bul = k => S[k] && S[k].scientificName;
+    const ham = { forecast: [{ fishList: [{ key: 'ma_kupes', score: 1 }] }], instant: { fishList: [{ key: 'med_gilt_head', scientificName: 'Sparus aurata' }] } };
+    const once = JSON.stringify(ham), c = yerelAdEkle(ham, '33.6300', '-7.6500', bul);
+    ol('yerel ad eklenir, önbellek nesnesi değişmez', c.forecast[0].fishList[0].scientificName === 'Boops boops · Bogue, Bokka'
+        && c.instant.fishList[0].scientificName.includes('Dorade') && JSON.stringify(ham) === once);
+    ol('Türkiye yanıtına dokunulmaz', yerelAdEkle(ham, '38.4', '26.9', bul) === ham);
+    ol('listesi olmayan yanıt çökmez', !!yerelAdEkle({ isLand: true, forecast: null, instant: null }, '33.63', '-7.65', bul));
+}
+
 console.log('\n── kayıt bütünlüğü (Türkiye türleri) ─────────────────────');
 const DENIZ = ['KARADENİZ', 'MARMARA', 'EGE', 'AKDENİZ'];
 const tr = Object.keys(S).filter(k => (S[k].regions || []).some(r => DENIZ.includes(r)));

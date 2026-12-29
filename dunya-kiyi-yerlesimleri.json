@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır. 2026-12-28: Fas güneyi ve Dahla eklendi (12 yerleşim, GeoNames koordinatları; Fas güneyi tür kapsamıyla birlikte). 2026-12-28: Hazar kıyısı eklendi (17 yerleşim, GeoNames koordinatları; Hazar tür kapsamıyla birlikte). 2026-12-29: Kıbrıs ve komşu kıyılar eklendi (30 yerleşim, OSM/Overture).",
+ "_aciklama": "Türkiye dışı kıyı yerleşimleri — yalnız GÖRÜNTÜ etiketi (getCoastalLocality). Koordinatlar OSM Nominatim, 2026-10-22. ilce=Türkçe ad; en/es/el=dil karşılıkları. İlk kapsam: Cebelitarık Boğazı + Kuzey Fas + Fas Atlantik (Kazablanka–Spartel) (ilk yabancı abone, Tanca). 2026-12-01: Doğu Kalimantan kıyısı eklendi (Berau/Derawan yıllık abonesi); en/es/el yerel adla aynı, alan yok → ilce kullanılır. 2026-12-28: Fas güneyi ve Dahla eklendi (12 yerleşim, GeoNames koordinatları; Fas güneyi tür kapsamıyla birlikte). 2026-12-28: Hazar kıyısı eklendi (17 yerleşim, GeoNames koordinatları; Hazar tür kapsamıyla birlikte). 2026-12-29: Kıbrıs ve komşu kıyılar eklendi (30 yerleşim, OSM/Overture). 2026-12-29: Fas kıyısına 23 yerleşim daha (OSM / Overture); Asilah noktası 10 km içerideydi, kasabaya taşındı.",
  "features": [
   {
    "type": "Feature",
@@ -28,13 +28,13 @@
     "es": "Arcila",
     "el": "Ασίλα",
     "ulke": "MA",
-    "kaynak": "OSM Nominatim"
+    "kaynak": "OSM / Overture"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -5.92169,
-     35.45557
+     -6.03766,
+     35.46179
     ]
    }
   },
@@ -1634,6 +1634,420 @@
     "coordinates": [
      35.88517,
      34.89362
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Saidia",
+    "en": "Saidia",
+    "es": "Saidía",
+    "el": "Σαΐντια",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.22458,
+     35.08222
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Ras El Ma",
+    "en": "Ras El Ma",
+    "es": "Cabo de Agua",
+    "el": "Ρας Ελ Μα",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.42279,
+     35.13728
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Arekmane",
+    "en": "Arekmane",
+    "es": "Karia Arkemán",
+    "el": "Αρεκμάν",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.73898,
+     35.10324
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Stehat",
+    "en": "Stehat",
+    "es": "Stehat",
+    "el": "Στεχάτ",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.95699,
+     35.34599
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Sidi Bouknadel",
+    "en": "Sidi Bouknadel",
+    "es": "Sidi Bouknadel",
+    "el": "Σίντι Μπουκναντέλ",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -6.73303,
+     34.12395
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Harhoura",
+    "en": "Harhoura",
+    "es": "Harhoura",
+    "el": "Χαρχούρα",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -6.97026,
+     33.91443
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Bouznika",
+    "en": "Bouznika",
+    "es": "Bouznika",
+    "el": "Μπουζνίκα",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.16103,
+     33.78101
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Dar Bouazza",
+    "en": "Dar Bouazza",
+    "es": "Dar Bouazza",
+    "el": "Νταρ Μπουάζα",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.81644,
+     33.52158
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Sidi Rahal",
+    "en": "Sidi Rahal",
+    "es": "Sidi Rahal",
+    "el": "Σίντι Ραχάλ",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.95696,
+     33.4716
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Sidi Abed",
+    "en": "Sidi Abed",
+    "es": "Sidi Abed",
+    "el": "Σίντι Αμπέντ",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.68864,
+     33.04936
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "El Beddouza",
+    "en": "El Beddouza",
+    "es": "El Beddouza",
+    "el": "Ελ Μπεντούζα",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.27806,
+     32.54177
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Moulay Bouzarqtoune",
+    "en": "Moulay Bouzarqtoune",
+    "es": "Mulay Buzerktún",
+    "el": "Μουλάι Μπουζαρκτούν",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.67599,
+     31.64556
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Tafedna",
+    "en": "Tafedna",
+    "es": "Tafedna",
+    "el": "Ταφέντνα",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.82094,
+     31.09591
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Imsouane",
+    "en": "Imsouane",
+    "es": "Imsouane",
+    "el": "Ιμσουάν",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.81996,
+     30.8419
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Tamri",
+    "en": "Tamri",
+    "es": "Tamri",
+    "el": "Τάμρι",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.82504,
+     30.69663
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Sidi Ouassay",
+    "en": "Sidi Ouassay",
+    "es": "Sidi Ouassay",
+    "el": "Σίντι Ουασάι",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.68548,
+     30.05655
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Aglou",
+    "en": "Aglou",
+    "es": "Aglou",
+    "el": "Αγκλού",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.83336,
+     29.80249
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Mirleft",
+    "en": "Mirleft",
+    "es": "Mirleft",
+    "el": "Μίρλεφτ",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -10.03173,
+     29.57971
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "El Ouatia",
+    "en": "El Ouatia",
+    "es": "El Uatia",
+    "el": "Ελ Ουατία",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -11.33194,
+     28.49776
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Akhfennir",
+    "en": "Akhfennir",
+    "es": "Ajfennir",
+    "el": "Αχφενίρ",
+    "ulke": "MA",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -12.0512,
+     28.09426
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Boujdour",
+    "en": "Boujdour",
+    "es": "Cabo Bojador",
+    "el": "Μπουζντούρ",
+    "ulke": "EH",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -14.48365,
+     26.12634
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "El Argoub",
+    "en": "El Argoub",
+    "es": "El Aargub",
+    "el": "Ελ Αργκούμπ",
+    "ulke": "EH",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -15.89941,
+     23.55915
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ilce": "Lagouira",
+    "en": "Lagouira",
+    "es": "La Güera",
+    "el": "Λαγκουίρα",
+    "ulke": "EH",
+    "kaynak": "OSM / Overture"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.08912,
+     20.83332
     ]
    }
   }

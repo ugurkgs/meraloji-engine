@@ -7120,7 +7120,7 @@ const SPECIES_DB = {
         tempRange: { min: 15, opt: 20, max: 25 },
         seasons: { winter: 0.3, spring: 0.7, summer: 0.9, autumn: 0.8 },
         activity: "DAWN_DUSK", pressureSensitivity: 0.7, wavePref: 0.4, currentPref: 0.4, salinityPref: "HIGH", clarityPref: "CLEAR",
-        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }],
+        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }, { lat1: 33.4, lon1: -8.2, lat2: 35.85, lon2: -5.85, name: "Fas Atlantik Kıyısı" }, { lat1: 27.0, lon1: -13.5, lat2: 33.4, lon2: -8.2, name: "Fas Atlantik Kıyısı" }, { lat1: 20.8, lon1: -17.3, lat2: 27.0, lon2: -13.4, name: "Kuzeybatı Afrika Kıyısı" }],
         depth: { min: 10, opt: 30, max: 100 },
         advice: { bait: "Canlı Kalamar, Sübye", lure: "Inchiciku, Slow Jig", rig: "Trolling / Slow Jigging", hook: "4/0 - 7/0", baitEn: "Live squid, cuttlefish", baitEl: "Live squid, cuttlefish", baitEs: "Live Calamar, Sepia", lureEn: "Inchiciku, slow jig", lureEl: "Inchiciku, slow jig", lureEs: "Inchiciku, slow Jig", rigEn: "Trolling / slow jigging", rigEl: "Trolling / slow jigging", rigEs: "Curricán / slow Jigging", hookEn: "4/0 - 7/0", hookEl: "4/0 - 7/0", hookEs: "4/0 - 7/0" },
         note: "Denizlerin şahıdır. Çok güçlü bir avcıdır ve trofe avcılarının bir numaralı hedefidir.",
@@ -7262,7 +7262,7 @@ const SPECIES_DB = {
         tempRange: { min: 18, opt: 23, max: 27 },
         seasons: { winter: 0.4, spring: 0.7, summer: 0.9, autumn: 0.6 },
         activity: "DAY", pressureSensitivity: 0.4, wavePref: 0.3, currentPref: 0.4, salinityPref: "HIGH", clarityPref: "ANY",
-        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }],
+        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }, { lat1: 33.4, lon1: -8.2, lat2: 35.85, lon2: -5.85, name: "Fas Atlantik Kıyısı" }, { lat1: 27.0, lon1: -13.5, lat2: 33.4, lon2: -8.2, name: "Fas Atlantik Kıyısı" }, { lat1: 20.8, lon1: -17.3, lat2: 27.0, lon2: -13.4, name: "Kuzeybatı Afrika Kıyısı" }],
         depth: { min: 20, opt: 50, max: 200 },
         advice: { bait: "Sübye, Kalamar, Balık Parçası", lure: "Yok", rig: "Heavy Bottom Rig", hook: "6/0 - 8/0", baitEn: "Cuttlefish, squid, fish chunk", baitEl: "Cuttlefish, squid, fish chunk", baitEs: "Sepia, Calamar, fish chunk", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Heavy bottom rig", rigEl: "Heavy bottom rig", rigEs: "Pesado Aparejo de fondo", hookEn: "6/0 - 8/0", hookEl: "6/0 - 8/0", hookEs: "6/0 - 8/0" },
         note: "Gövdesindeki dikey soluk bantlar ve maviye çalan rengiyle tanınır. Oldukça büyük boyutlara ulaşır.",
@@ -7336,7 +7336,7 @@ const SPECIES_DB = {
         noteEn: "The true giant of the seas, reaching up to 600 kg. The Mediterranean is a key spawning ground.", noteEl: "The true giant of the seas, reaching up to 600 kg. The Mediterranean is a key spawning ground.", noteEs: "The true giant of the seas, reaching up to 600 kg. The Mediterranean is a key desove ground."
     },
     "med_albacore": {
-        name: "Akkız / Yazılı Orkinos", nameEn: "Albacore", nameEl: "Τόνος μακρύπτερος", nameEs: "Bonito del norte", icon: "🐟", scientificName: "Thunnus alalunga",
+        name: "Tulina (Albakor)", nameEn: "Albacore", nameEl: "Τόνος μακρύπτερος", nameEs: "Bonito del norte", icon: "🐟", scientificName: "Thunnus alalunga",
         photoId: 717, category: "PELAJIK_AVCI",
         
         huntingMode: "visual",peakHours: "DAY", peakHoursDesc: "Gündüz açık deniz",
@@ -7456,7 +7456,7 @@ const SPECIES_DB = {
         tempRange: { min: 14, opt: 20, max: 27 },
         seasons: { winter: 0.5, spring: 0.8, summer: 0.9, autumn: 0.6 },
         activity: "DAY", pressureSensitivity: 0.3, wavePref: 0.2, currentPref: 0.4, salinityPref: "HIGH", clarityPref: "ANY",
-        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }],
+        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }, { lat1: 33.4, lon1: -8.2, lat2: 35.85, lon2: -5.85, name: "Fas Atlantik Kıyısı" }, { lat1: 27.0, lon1: -13.5, lat2: 33.4, lon2: -8.2, name: "Fas Atlantik Kıyısı" }],
         depth: { min: 0.5, opt: 5, max: 30 },
         advice: { bait: "Solucan, Karides Parçası", lure: "Yok", rig: "Light Bottom / Float", hook: "8 - 6", baitEn: "Worm, shrimp chunk", baitEl: "Worm, shrimp chunk", baitEs: "Gusano, Camarón chunk", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Light bottom / float", rigEl: "Light bottom / float", rigEs: "Ligero bottom / float", hookEn: "8 - 6", hookEl: "8 - 6", hookEs: "8 - 6" },
         note: "Kuyruk sapındaki siyah leke ve sarımsı yüzgeçleriyle tanınır. Her yerde bulunabilen yaygın bir türdür.",
@@ -7505,7 +7505,7 @@ const SPECIES_DB = {
         noteEn: "Recognized by its circular body and hard tubercles. A highly prestigious species.", noteEl: "Recognized by its circular body and hard tubercles. A highly prestigious species.", noteEs: "Recognized by its circular body and hard tubercles. A highly prestigious species."
     },
     "med_red_mullet": {
-        name: "Tekir", nameEn: "Red Mullet", nameEl: "Μπαρμπούνι", nameEs: "Salmonete de roca", icon: "🐟", scientificName: "Mullus surmuletus",
+        name: "Tekir", nameEn: "Striped Red Mullet", nameEl: "Μπαρμπούνι", nameEs: "Salmonete de roca", icon: "🐟", scientificName: "Mullus surmuletus",
         photoId: 729, category: "KUM_TABAN",
         huntingMode: "chemosensory",
         peakHours: "DAY", peakHoursDesc: "Gündüz kumluk ve kayalık sınırları",
@@ -7519,7 +7519,7 @@ const SPECIES_DB = {
         noteEn: "Features a blunter snout and more prominent yellow stripes. Often confused with striped red mullet.", noteEl: "Features a blunter snout and more prominent yellow stripes. Often confused with striped red mullet.", noteEs: "Features a blunter snout and more prominent yellow stripes. Often confused with striped red mullet."
     },
     "med_striped_mullet": {
-        name: "Barbunya", nameEn: "Striped Red Mullet", nameEl: "Κουτσομούρα", nameEs: "Salmonete de fango", icon: "🐟", scientificName: "Mullus barbatus",
+        name: "Barbunya", nameEn: "Red Mullet", nameEl: "Κουτσομούρα", nameEs: "Salmonete de fango", icon: "🐟", scientificName: "Mullus barbatus",
         photoId: 730, category: "KUM_TABAN",
         huntingMode: "chemosensory",
         peakHours: "DAY", peakHoursDesc: "Gündüz kumluk ve çamurlu dipler",
@@ -7618,6 +7618,8 @@ const SPECIES_DB = {
         noteEn: "Identified by its dark color and glowing eyes. Similar properties to oilfish.", noteEl: "Identified by its dark color and glowing eyes. Similar properties to oilfish.", noteEs: "Identified by its dark color and glowing eyes. Similar properties to oilfish."
     },
     "med_greater_amberjack_xxl": {
+        // [2026-12-29] med_amberjack ile aynı tür (Seriola dumerili); listede Akya iki kez çıkıyordu. Kayıt duruyor, gösterilmiyor.
+        gozlemTuru: true,
         name: "Dev Akya", nameEn: "Greater Amberjack XXL", nameEl: "Μαγιάτικο γιγαντιαίο", nameEs: "Pez limón gigante", icon: "🐟", scientificName: "Seriola dumerili",
         photoId: 737, category: "PELAJIK_AVCI",
         
@@ -7696,7 +7698,7 @@ const SPECIES_DB = {
         tempRange: { min: 14, opt: 21, max: 27 },
         seasons: { winter: 0.3, spring: 0.7, summer: 0.9, autumn: 0.6 },
         activity: "NIGHT", pressureSensitivity: 0.4, wavePref: 0.2, currentPref: 0.3, salinityPref: "MEDIUM", clarityPref: "MODERATE",
-        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }],
+        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }, { lat1: 33.4, lon1: -8.2, lat2: 35.85, lon2: -5.85, name: "Fas Atlantik Kıyısı" }, { lat1: 27.0, lon1: -13.5, lat2: 33.4, lon2: -8.2, name: "Fas Atlantik Kıyısı" }],
         depth: { min: 2, opt: 10, max: 40 },
         advice: { bait: "Teke, Canlı Karides", lure: "Yok", rig: "Bottom Rig / Float", hook: "4 - 1", baitEn: "Palaemon, live shrimp", baitEl: "Palaemon, live shrimp", baitEs: "Palaemon, live Camarón", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom rig / float", rigEl: "Bottom rig / float", rigEs: "Aparejo de fondo / float", hookEn: "4 - 1", hookEl: "4 - 1", hookEs: "4 - 1" },
         note: "Geceleri kayaların altından çıkarak beslenir. Taş balığıdır ve kulak taşlarıyla ünlüdür.",
@@ -7710,7 +7712,7 @@ const SPECIES_DB = {
         tempRange: { min: 13, opt: 19, max: 25 },
         seasons: { winter: 0.4, spring: 0.8, summer: 0.9, autumn: 0.7 },
         activity: "NIGHT", pressureSensitivity: 0.5, wavePref: 0.5, currentPref: 0.3, salinityPref: "MEDIUM", clarityPref: "ANY",
-        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }],
+        regions: [], habitatBboxes: [{ lat1: 30.0, lon1: -6.0, lat2: 45.0, lon2: 20.0, name: "Batı/Orta Akdeniz" }, { lat1: 36.0, lon1: -10.0, lat2: 46.0, lon2: -1.0, name: "İber Atlantiği & Biskay" }, { lat1: 33.4, lon1: -8.2, lat2: 35.85, lon2: -5.85, name: "Fas Atlantik Kıyısı" }, { lat1: 27.0, lon1: -13.5, lat2: 33.4, lon2: -8.2, name: "Fas Atlantik Kıyısı" }],
         depth: { min: 0.5, opt: 5, max: 20 },
         advice: { bait: "Sülünez, Kurt", lure: "Small Soft Plastic", rig: "Surf Casting / Bottom Rig", hook: "4 - 1/0", baitEn: "Razor clam, worm", baitEl: "Razor clam, worm", baitEs: "Navaja, Gusano", lureEn: "Small soft plastic", lureEl: "Small soft plastic", lureEs: "Small Vinilo", rigEn: "Surf casting / bottom rig", rigEl: "Surf casting / bottom rig", rigEs: "Surfcasting / Aparejo de fondo", hookEn: "4 - 1/0", hookEl: "4 - 1/0", hookEs: "4 - 1/0" },
         note: "Çenesindeki küçük bıyığıyla kumluk diplerde yem arar. Dalgalı kıyıları çok sever.",
@@ -14505,7 +14507,144 @@ const SPECIES_DB = {
         noteEn: "A rare species listed in the Red Book of Azerbaijan; it should not be targeted. If caught, release immediately without harm.",
         noteEl: "Σπάνιο είδος στο Κόκκινο Βιβλίο του Αζερμπαϊτζάν· δεν πρέπει να αλιεύεται. Αν πιαστεί, απελευθερώστε το αμέσως χωρίς να το τραυματίσετε.",
         noteEs: "Especie rara incluida en el Libro Rojo de Azerbaiyán; no debe pescarse. Si lo captura, libérelo de inmediato sin dañarlo."
+    },
+
+    // ═══ FAS (2026-12-29) ═══ Kaynak: FAO w9160f, Fas deniz kaynakları tür rehberi.
+    // Derinlik ve dip bu rehberden; sıcaklık, mevsim ve ağırlıklar değerlendirme, saha ölçümü değil.
+    // Fas'ın yasal boyları doğrulanamadı, bu yüzden legalSize yok. Kutular dosya sonunda fasKutulari ile bağlanır.
+    "ma_benekli_levrek": {
+        name: "Benekli Levrek", nameEn: "Spotted Sea Bass", nameEl: "Στικτολάβρακο", nameEs: "Baila", icon: "🐟", scientificName: "Dicentrarchus punctatus",
+        category: "KIYI_AVCI", huntingMode: "visual",
+        peakHours: "DAWN_DUSK", peakHoursDesc: "Alacakaranlıkta kumsal ve nehir ağızları", peakHoursDescEn: "Dusk and dawn, beaches and river mouths", peakHoursDescEl: "Αυγή και σούρουπο, παραλίες και εκβολές", peakHoursDescEs: "Amanecer y atardecer, playas y desembocaduras",
+        tempRange: { min: 12, opt: 19, max: 27 },
+        seasons: { winter: 0.7, spring: 0.8, summer: 0.6, autumn: 0.85 },
+        activity: "DAWN_DUSK", pressureSensitivity: 0.5, wavePref: 0.65, currentPref: 0.45, salinityPref: "MEDIUM", clarityPref: "ANY",
+        regions: [], habitatBboxes: [],
+        depth: { min: 0, opt: 4, max: 30 },
+        advice: { bait: "Karides, Deniz Kurdu, Kalamar", baitEn: "Shrimp, marine worm, squid", baitEl: "Γαρίδα, σκουλήκι, καλαμάρι", baitEs: "Camarón, gusano de mar, calamar", lure: "Küçük Silikon, Küçük Rapala", lureEn: "Small soft plastic, small minnow", lureEl: "Μικρό σιλικόνης, μικρό minnow", lureEs: "Vinilo pequeño, minnow pequeño", rig: "Surf Casting / Spin", rigEn: "Surfcasting / spinning", rigEl: "Surfcasting / spinning", rigEs: "Surfcasting / spinning", hook: "4 - 1/0", hookEn: "4 - 1/0", hookEl: "4 - 1/0", hookEs: "4 - 1/0" },
+        note: "Sırtındaki küçük siyah beneklerle levrekten ayrılır, ondan küçük kalır. Kumluk kıyıyı ve nehir ağzını sever.",
+        noteEn: "Told apart from sea bass by the small black spots on its back; it stays smaller. Likes sandy shores and river mouths.",
+        noteEl: "Ξεχωρίζει από το λαβράκι από τις μικρές μαύρες κηλίδες στη ράχη και μένει μικρότερο. Προτιμά αμμώδεις ακτές και εκβολές.",
+        noteEs: "Se distingue de la lubina por las pequeñas manchas negras del dorso y es más pequeña. Prefiere playas y desembocaduras."
+    },
+    "ma_gri_grunt": {
+        name: "Kalın Dudaklı Grunt", nameEn: "Rubberlip Grunt", nameEl: "P. mediterraneus", nameEs: "Burro", icon: "🐟", scientificName: "Plectorhinchus mediterraneus",
+        category: "DIP_KIYI", huntingMode: "chemosensory",
+        peakHours: "NIGHT", peakHoursDesc: "Gece ve alacakaranlık, kumlu ve çakıllı dip", peakHoursDescEn: "Night and twilight, sand and gravel bottom", peakHoursDescEl: "Νύχτα και λυκόφως, άμμος και χαλίκι", peakHoursDescEs: "Noche y crepúsculo, fondos de arena y grava",
+        tempRange: { min: 14, opt: 19, max: 27 },
+        seasons: { winter: 0.5, spring: 0.7, summer: 0.8, autumn: 0.75 },
+        activity: "NIGHT", pressureSensitivity: 0.4, wavePref: 0.4, currentPref: 0.4, salinityPref: "HIGH", clarityPref: "ANY",
+        regions: [], habitatBboxes: [],
+        depth: { min: 5, opt: 35, max: 180 },
+        advice: { bait: "Kalamar, Karides, Midye", baitEn: "Squid, shrimp, mussel", baitEl: "Καλαμάρι, γαρίδα, μύδι", baitEs: "Calamar, camarón, mejillón", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Dip Takımı", rigEn: "Bottom rig", rigEl: "Αρματωσιά βυθού", rigEs: "Aparejo de fondo", hook: "1/0 - 4/0", hookEn: "1/0 - 4/0", hookEl: "1/0 - 4/0", hookEs: "1/0 - 4/0" },
+        note: "Etli kalın dudaklarıyla tanınır. Kumlu, çamurlu ve çakıllı diplerde gezer.",
+        noteEn: "Known by its thick fleshy lips. Lives over sand, mud and gravel.",
+        noteEl: "Αναγνωρίζεται από τα χοντρά σαρκώδη χείλη. Ζει σε άμμο, λάσπη και χαλίκι.",
+        noteEs: "Se reconoce por sus labios gruesos y carnosos. Vive sobre arena, fango y grava."
+    },
+    "ma_bronz_grunt": {
+        name: "Bronz Grunt", nameEn: "Bastard Grunt", nameEl: "Pomadasys incisus", nameEs: "Roncador", icon: "🐟", scientificName: "Pomadasys incisus",
+        category: "DIP_KIYI", huntingMode: "chemosensory",
+        peakHours: "NIGHT", peakHoursDesc: "Gece, kıyıya yakın kum ve kaya", peakHoursDescEn: "Night, sand and rock near the shore", peakHoursDescEl: "Νύχτα, άμμος και βράχια κοντά στην ακτή", peakHoursDescEs: "Noche, arena y roca cerca de la orilla",
+        tempRange: { min: 15, opt: 20, max: 28 },
+        seasons: { winter: 0.45, spring: 0.65, summer: 0.85, autumn: 0.7 },
+        activity: "NIGHT", pressureSensitivity: 0.35, wavePref: 0.35, currentPref: 0.35, salinityPref: "HIGH", clarityPref: "ANY",
+        regions: [], habitatBboxes: [],
+        depth: { min: 1, opt: 15, max: 100 },
+        advice: { bait: "Karides, Deniz Kurdu", baitEn: "Shrimp, marine worm", baitEl: "Γαρίδα, σκουλήκι", baitEs: "Camarón, gusano de mar", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Hafif Dip Takımı", rigEn: "Light bottom rig", rigEl: "Ελαφριά αρματωσιά βυθού", rigEs: "Aparejo ligero de fondo", hook: "4 - 8", hookEn: "4 - 8", hookEl: "4 - 8", hookEs: "4 - 8" },
+        note: "Sudan çıkınca homurtuya benzer ses çıkarır. Küçük boylu, sürü gezen bir kıyı balığıdır.",
+        noteEn: "Makes a grunting sound when lifted from the water. A small schooling inshore fish.",
+        noteEl: "Βγάζει ήχο σαν γρύλισμα όταν βγαίνει από το νερό. Μικρό παράκτιο ψάρι που κινείται σε κοπάδια.",
+        noteEs: "Emite un ronquido al sacarlo del agua. Pez costero pequeño que vive en cardúmenes."
+    },
+    "ma_kanarya_minekopu": {
+        name: "Kanarya Minekopu", nameEn: "Canary Drum", nameEl: "Umbrina canariensis", nameEs: "Verrugato canario", icon: "🐟", scientificName: "Umbrina canariensis",
+        category: "KUM_TABAN", huntingMode: "chemosensory",
+        peakHours: "NIGHT", peakHoursDesc: "Gece, kumlu ve çamurlu dip", peakHoursDescEn: "Night, sand and mud bottom", peakHoursDescEl: "Νύχτα, αμμώδης και λασπώδης βυθός", peakHoursDescEs: "Noche, fondos de arena y fango",
+        tempRange: { min: 13, opt: 18, max: 25 },
+        seasons: { winter: 0.6, spring: 0.8, summer: 0.75, autumn: 0.75 },
+        activity: "NIGHT", pressureSensitivity: 0.45, wavePref: 0.45, currentPref: 0.35, salinityPref: "HIGH", clarityPref: "ANY",
+        regions: [], habitatBboxes: [],
+        depth: { min: 5, opt: 60, max: 300 },
+        advice: { bait: "Sülünez, Deniz Kurdu, Karides", baitEn: "Razor clam, marine worm, shrimp", baitEl: "Σωλήνας, σκουλήκι, γαρίδα", baitEs: "Navaja, gusano de mar, camarón", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Dip Takımı", rigEn: "Bottom rig", rigEl: "Αρματωσιά βυθού", rigEs: "Aparejo de fondo", hook: "2 - 1/0", hookEn: "2 - 1/0", hookEl: "2 - 1/0", hookEs: "2 - 1/0" },
+        note: "Minekopun derinde gezen akrabasıdır, çenesinde kısa bir bıyık taşır.",
+        noteEn: "A deeper-living relative of the shi drum, with a short barbel on the chin.",
+        noteEl: "Συγγενής του μυλοκοπιού που ζει βαθύτερα, με κοντό μουστάκι στο πηγούνι.",
+        noteEs: "Pariente del verrugato que vive a más profundidad, con una barbilla corta en el mentón."
+    },
+    "ma_esmer_minekop": {
+        name: "Esmer Minekop", nameEn: "Fusca Drum", nameEl: "Umbrina ronchus", nameEs: "Verrugato fusco", icon: "🐟", scientificName: "Umbrina ronchus",
+        category: "KUM_TABAN", huntingMode: "chemosensory",
+        peakHours: "NIGHT", peakHoursDesc: "Gece, kayalığa yakın kumluk", peakHoursDescEn: "Night, sand close to rocks", peakHoursDescEl: "Νύχτα, άμμος κοντά σε βράχια", peakHoursDescEs: "Noche, arena cerca de rocas",
+        tempRange: { min: 14, opt: 19, max: 26 },
+        seasons: { winter: 0.6, spring: 0.75, summer: 0.75, autumn: 0.75 },
+        activity: "NIGHT", pressureSensitivity: 0.45, wavePref: 0.45, currentPref: 0.35, salinityPref: "HIGH", clarityPref: "ANY",
+        regions: [], habitatBboxes: [],
+        depth: { min: 10, opt: 60, max: 200 },
+        advice: { bait: "Sülünez, Deniz Kurdu, Karides", baitEn: "Razor clam, marine worm, shrimp", baitEl: "Σωλήνας, σκουλήκι, γαρίδα", baitEs: "Navaja, gusano de mar, camarón", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Dip Takımı", rigEn: "Bottom rig", rigEl: "Αρματωσιά βυθού", rigEs: "Aparejo de fondo", hook: "2 - 1/0", hookEn: "2 - 1/0", hookEl: "2 - 1/0", hookEs: "2 - 1/0" },
+        note: "Koyu renkli bir minekop türüdür. En çok 50-100 metrede, kaya ve kum üstünde gezer.",
+        noteEn: "A dark-coloured drum, mostly found at 50-100 m over rock and sand.",
+        noteEl: "Σκουρόχρωμο μυλοκόπι. Ζει κυρίως στα 50-100 μ., σε βράχια και άμμο.",
+        noteEs: "Verrugato de color oscuro. Vive sobre todo a 50-100 m, sobre roca y arena."
+    },
+    "ma_afrika_isparozu": {
+        name: "Afrika Isparozu", nameEn: "Senegal Seabream", nameEl: "Diplodus bellottii", nameEs: "Raspallón Senegal", icon: "🐟", scientificName: "Diplodus bellottii",
+        category: "DIP_KIYI", huntingMode: "visual",
+        peakHours: "DAY", peakHoursDesc: "Gündüz, kum ve otluk", peakHoursDescEn: "Daytime, sand and seagrass", peakHoursDescEl: "Ημέρα, άμμος και λιβάδια", peakHoursDescEs: "De día, arena y praderas",
+        tempRange: { min: 14, opt: 19, max: 26 },
+        seasons: { winter: 0.5, spring: 0.8, summer: 0.8, autumn: 0.65 },
+        activity: "DAY", pressureSensitivity: 0.3, wavePref: 0.3, currentPref: 0.4, salinityPref: "HIGH", clarityPref: "ANY",
+        regions: [], habitatBboxes: [],
+        depth: { min: 1, opt: 30, max: 100 },
+        advice: { bait: "Deniz Kurdu, Karides", baitEn: "Marine worm, shrimp", baitEl: "Σκουλήκι, γαρίδα", baitEs: "Gusano de mar, camarón", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Hafif Dip Takımı", rigEn: "Light bottom rig", rigEl: "Ελαφριά αρματωσιά βυθού", rigEs: "Aparejo ligero de fondo", hook: "6 - 10", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
+        note: "Isparoza benzeyen küçük bir karagöz akrabası. Kumlu, çamurlu ve otluk diplerde gezer.",
+        noteEn: "A small relative of the two-banded bream that looks like annular bream. Lives over sand, mud and seagrass.",
+        noteEl: "Μικρός συγγενής του σαργού που μοιάζει με τον σπάρο. Ζει σε άμμο, λάσπη και λιβάδια.",
+        noteEs: "Pequeño pariente de la mojarra, parecido al raspallón. Vive sobre arena, fango y praderas."
+    },
+    "ma_kucuk_dil": {
+        name: "Küçük Dil", nameEn: "Wedge Sole", nameEl: "D. cuneata", nameEs: "Acedía", icon: "🐟", scientificName: "Dicologlossa cuneata",
+        category: "KUM_TABAN", huntingMode: "chemosensory",
+        peakHours: "NIGHT", peakHoursDesc: "Gece, kumlu ve çamurlu dip", peakHoursDescEn: "Night, sand and mud bottom", peakHoursDescEl: "Νύχτα, αμμώδης και λασπώδης βυθός", peakHoursDescEs: "Noche, fondos de arena y fango",
+        tempRange: { min: 12, opt: 18, max: 25 },
+        seasons: { winter: 0.6, spring: 0.75, summer: 0.6, autumn: 0.65 },
+        activity: "NIGHT", pressureSensitivity: 0.35, wavePref: 0.2, currentPref: 0.25, salinityPref: "MEDIUM", clarityPref: "ANY",
+        regions: [], habitatBboxes: [],
+        depth: { min: 10, opt: 35, max: 100 },
+        advice: { bait: "Boru Kurdu, Küçük Karides", baitEn: "Tube worm, small shrimp", baitEl: "Σωληνοσκούληκο, μικρή γαρίδα", baitEs: "Gusano de tubo, camarón pequeño", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Dip Takımı", rigEn: "Bottom rig", rigEl: "Αρματωσιά βυθού", rigEs: "Aparejo de fondo", hook: "6 - 10", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
+        note: "Dil balığının küçük boylu akrabası. Kuma gömülür, gece yem arar.",
+        noteEn: "A small relative of the common sole. Buries in sand and feeds at night.",
+        noteEl: "Μικρός συγγενής της γλώσσας. Θάβεται στην άμμο και τρέφεται τη νύχτα.",
+        noteEs: "Pariente pequeño del lenguado. Se entierra en la arena y come de noche."
     }
 };
+
+// ── FAS KIYISI ──────────────────────────────────────────────────────────────
+// Türkiye için kayıtlı ama Fas'ta da yaşayan türler. Türkiye kaydına kutu EKLENMEZ:
+// isInHabitat kutulu türü kutunun dışında göstermez, tür Türkiye'den düşerdi. Bunun
+// yerine kayıt kopyalanır; Türkiye'ye ait yasal boy, bölge ve kıyı ayları kopyaya geçmez.
+// Kutular listenin SONUNDA kalmalı: getRegion ilk eşleşen kutunun adını kullanır.
+const FAS_AKDENIZ = { lat1: 35.0, lon1: -6.0, lat2: 35.95, lon2: -1.9, name: "Batı/Orta Akdeniz" };
+const FAS_KUZEY = { lat1: 33.4, lon1: -8.2, lat2: 35.85, lon2: -5.85, name: "Fas Atlantik Kıyısı" };
+const FAS_ORTA = { lat1: 27.0, lon1: -13.5, lat2: 33.4, lon2: -8.2, name: "Fas Atlantik Kıyısı" };
+const FAS_GUNEY = { lat1: 20.8, lon1: -17.3, lat2: 27.0, lon2: -13.4, name: "Kuzeybatı Afrika Kıyısı" };
+const fasKutulari = (guney) => [FAS_AKDENIZ, FAS_KUZEY, FAS_ORTA].concat(guney ? [FAS_GUNEY] : []).map(b => ({ ...b }));
+
+for (const k of ['ma_benekli_levrek', 'ma_gri_grunt', 'ma_bronz_grunt', 'ma_kanarya_minekopu',
+    'ma_esmer_minekop', 'ma_afrika_isparozu', 'ma_kucuk_dil']) SPECIES_DB[k].habitatBboxes = fasKutulari(true);
+
+// [yeni anahtar, Türkiye kaydı, 27 K'nın güneyinde de var mı]
+for (const [yeni, asil, guney] of [
+    ['ma_has_kefal', 'kefal', true], ['ma_mavraki', 'mavraki', true], ['ma_sarikulak', 'sarikulak', false],
+    ['ma_kupes', 'kupes', true], ['ma_yabani_mercan', 'yabani_mercan', true], ['ma_fas_mercani', 'fas_mercani', true],
+    ['ma_tranca', 'tranca', true], ['ma_cutre', 'cutre', true], ['ma_zargana', 'zargana', false],
+    ['ma_melanur', 'melanur', true], ['ma_kilkuyruk', 'kilkuyruk', true]
+]) {
+    const kopya = { ...SPECIES_DB[asil], regions: [], habitatBboxes: fasKutulari(guney) };
+    for (const a of ['legalSize', 'legalSizeEn', 'legalSizeEs', 'legalSizeEl', 'shoreMonths', 'monthlyActivity', 'dagilimSiniri']) delete kopya[a];
+    SPECIES_DB[yeni] = kopya;
+}
+SPECIES_DB.ma_fas_mercani.nameEl = 'Συναγρίδα Μαρόκου';
+SPECIES_DB.ma_kilkuyruk.nameEl = 'Λεπτουροσπαθόψαρο';
 
 module.exports = { SPECIES_DB };
