@@ -78,6 +78,12 @@ ol('Karadan kaydırılmış kayıt, deniz noktası → yeniden hesap', g(deniz(1
 ol('Kesin kara kaydı, deniz noktası → yeniden hesap', g({ isLand: true, landReason: 'CERTAIN_LAND', depth: { avg: null } }, -5) === false);
 ol('Kara noktası → kayıt kullanılır', g(deniz(10), 12) === true);
 
+// ── 3b) Aynı hücrede farklı dip (kumsal / kayalık) ────────────────────────
+const dipAyni = (nokta, kutu = true) => new Function('dipKutuda', 'dipBul', fonksiyonSok(src, 'hucreDipiAyni') + '\nreturn hucreDipiAyni;')(() => kutu, () => nokta);
+ol('Kum kaydı, kayalık nokta → yeniden hesap', dipAyni('ROCK')(deniz(3, { substrate: 'SAND' }), 36, 30, -3) === false);
+ol('Dip aynı ya da ikisi de bilinmiyor → kayıt', dipAyni('SAND')(deniz(3, { substrate: 'SAND' }), 36, 30, -3) && dipAyni(null)(deniz(3), 36, 30, -3));
+ol('Yerel veri kutusunun dışı → kayıt', dipAyni('ROCK', false)(deniz(3, { substrate: 'SAND' }), 53, -4, -3) === true);
+
 // ── 4) Rotadaki önbellek dalı gerçekten çalışıyor ─────────────────────────
 async function dal() {
     const bas = src.indexOf('        if (cachedData) {\n            const tazeHam');
@@ -87,10 +93,10 @@ async function dal() {
     }
     if (bas < 0 || son < 0) { ol('Rotadaki önbellek dalı bulundu', false); return; }
     const AF = Object.getPrototypeOf(async function () { }).constructor;
-    const calis = new AF('cachedData', 'lat', 'lon', 'logUser', 'fetchBathymetry', 'hucreKaydiGecerli', '_gonder', 'res', 'console',
+    const calis = new AF('cachedData', 'lat', 'lon', 'logUser', 'fetchBathymetry', 'hucreKaydiGecerli', 'hucreDipiAyni', '_gonder', 'res', 'console',
         src.slice(bas, son) + "\nreturn 'YENIDEN';");
     const kos = (kayit, ham) => calis(kayit, 36.5, 31.9, 'test',
-        async () => { if (ham instanceof Error) throw ham; return ham; }, g, v => v, { json: v => v }, { log() { } });
+        async () => { if (ham instanceof Error) throw ham; return ham; }, g, dipAyni(null), v => v, { json: v => v }, { log() { } });
     const kayit = deniz(10, { instant: { fishList: [1] } });
     const ayni = await kos(kayit, -10.4);
     ol('Dal: yakın derinlik → kayıt, derinlik noktanınki', ayni.depth && ayni.depth.avg === 10.4 && ayni.instant === kayit.instant && kayit.depth.avg === 10);
