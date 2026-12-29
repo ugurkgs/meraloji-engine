@@ -115,6 +115,15 @@ try {
     acilisLog('uyari', 'Kıyı çizgisi', 'kiyicizgisi.js yüklenemedi: ' + e.message);
 }
 
+// ── YEREL BALIK ADLARI (Fas) — gerekçe yereladlar.js başında ────────────────
+// Acil kapatma: Render ortam değişkeni YEREL_ADLAR=kapali → yalnız bilimsel ad görünür.
+let yerelAdEkle = (data) => data;
+try {
+    yerelAdEkle = require('./yereladlar').yerelAdEkle;
+} catch (e) {
+    acilisLog('uyari', 'Yerel balık adları', 'yereladlar.js yüklenemedi: ' + e.message);
+}
+
 // ── DİP YAPISI (kum/çamur/kaya) — kural ve gerekçe dipyapisi.js başında ─────
 // Acil kapatma: Render ortam değişkeni DIP_YAPISI=kapali → dip puana hiç karışmaz.
 let dipBul = () => null, dipKutuda = () => false;
@@ -8827,9 +8836,9 @@ app.get('/api/forecast', async (req, res) => {
          */
         const _gonder = (data) => {
             if (!isRetry) retryHakkiAc(_kimlik, _hucre, data);
-            const cikti = applySanitization(
+            const cikti = yerelAdEkle(applySanitization(
                 guvenKapisi(veriKaynagiKapisi(saatNedenKapisi(ruzgarKalkaniKapisi(ozelUyariKapisi(listeyiSurumeGoreKes(data, _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum), _istemciSurum),
-                isProUser, { widget: req.query.source === 'widget' });
+                isProUser, { widget: req.query.source === 'widget' }), lat, lon, k => SPECIES_DB[k]?.scientificName);
             // [2026-08-24] DENEME DURUMU ARTIK İSTEMCİYE BİLDİRİLİYOR.
             //
             // SORUN: deneme kullanıcısı `isPro:true` alıyordu (6064: isProUser =
