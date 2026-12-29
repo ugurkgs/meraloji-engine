@@ -6144,6 +6144,15 @@ const ABUNDANCE = {
     'EGE': {
         tirsi: 0.65,          // [2026-12-29] kayıtlı ama seyrek (Bilecenoğlu 2014)
         cizgili_karagoz: 0.65, // [2026-12-29] Türkiye kıyısında seyrek
+        // [2026-12-29] Kıyı avı dökümlerinde payı %1 ve altında kalan yeni türler (Gökova,
+        // Cerim 2022: kömürcü %1,0 · esmer sokar %0,8 · gelin ve gün %0,6 · yazılı hani %0,4;
+        // İzmir iç körfez, Ulaş 2019: hiçbiri). Çırçır iki dökümde de yok.
+        circir: 0.80,
+        esmer_sokar: 0.92,
+        gelin_baligi: 0.92,
+        gun_baligi: 0.92,
+        komurcu_kaya: 0.92,
+        yazili_hani: 0.92,
         cinekop: 0.80,        // Lüfer: 138.6 t/yıl, ülke payı 0.044 (çinekop = genç lüfer)
         lufer: 0.80,          // Lüfer: 138.6 t/yıl, ülke payı 0.044
     },
@@ -6160,6 +6169,15 @@ const ABUNDANCE = {
         melanur: 0.92,        // Melanurya: 8.1 t/yıl, ülke payı 0.124
         sinarit: 0.92,        // Sinagrit: 4.0 t/yıl, ülke payı 0.073
         cizgili_karagoz: 0.65, // [2026-12-29] Türkiye kıyısında seyrek
+        // [2026-12-29] Kıyı avı dökümlerinde payı %1 ve altında kalan yeni türler (Gökova,
+        // Cerim 2022: kömürcü %1,0 · esmer sokar %0,8 · gelin ve gün %0,6 · yazılı hani %0,4;
+        // İzmir iç körfez, Ulaş 2019: hiçbiri). Çırçır iki dökümde de yok.
+        circir: 0.80,
+        esmer_sokar: 0.92,
+        gelin_baligi: 0.92,
+        gun_baligi: 0.92,
+        komurcu_kaya: 0.92,
+        yazili_hani: 0.92,
     },
 };
 
@@ -6729,7 +6747,13 @@ function ozelUyarilariUret(fishList, lang, kosul) {
     if (enHirsiz && enHirsiz.score >= OZEL_UYARI_HIRSIZ_ESIK) {
         // İstila = çokluk. Hedef hiç yoksa da istila sayılır: ortada tutulacak
         // bir şey kalmamış, gelen her vuruş harami demektir.
-        const alarm = aktifHirsizlar.length >= OZEL_UYARI_ISTILA_SAYI || !enHedef;
+        //
+        // [2026-12-29] "3 harami" eşiği 10 türlük kümeyle ölçülmüştü. Küme 16'ya çıkınca
+        // istila uyarısı Ege'de iki, Akdeniz'de üç katına fırladı. Yeni altı tür listede
+        // ve uyarı metninde görünür, ama istila SAYIMINA girmez; eşik anlamını korur.
+        const sayimDisi = ['papaz', 'yazili_hani', 'gelin_baligi', 'gun_baligi', 'circir', 'dikenli_cutre'];
+        const istilaSayisi = aktifHirsizlar.filter(f => !sayimDisi.includes(f.key)).length;
+        const alarm = istilaSayisi >= OZEL_UYARI_ISTILA_SAYI || !enHedef;
         const mek = HIRSIZ_MEKANIZMA[enHirsiz.key];
         const tavsiyeler = [];
         if (mek && t.tavsiye[mek]) tavsiyeler.push(t.tavsiye[mek]);
