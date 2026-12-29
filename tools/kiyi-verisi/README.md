@@ -5,7 +5,7 @@ Gerekenler: Python, pyarrow, shapely, numpy. Boş bir veri klasöründe, betikle
 
 1. `ov.py` → `land.parquet` (kara ve ada poligonları)
 2. `div.py division` ve `div.py division_area` → yerleşimler, il ve ilçe sınırları
-3. `kapsam.py` → `kiyipts.pkl` (ana kara kıyı noktaları; dip kapsam ölçümünden kalma)
+3. `kapsam.py` → `kiyipts.pkl` (ana kara kıyı noktaları). Dip ölçümünden kalma; `kiyi.py` ve `tr.pkl` dosyalarını proje klasöründeki `dip-denemesi/` içinden ister.
 4. `kiyiad.py` → `kiyiad2.pkl` (her kıyı noktasının ilçesi ve en yakın köy/belde)
 5. `uret.py` → `kiyi-cizgisi.json`
 6. `bolge.py` → `yeni-bolge.json` (`tr-sea-regions.json` olarak kopyalanır; çalışması için eski bölge dosyası `DEPO`'da olmalı)
