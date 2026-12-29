@@ -105,6 +105,23 @@ try {
     acilisLog('hata', 'Kıyı yapıları', 'kiyiyapi.js yüklenemedi, KAPALI: ' + e.message);
 }
 
+// ── DİP YAPISI (kum/çamur/kaya) — kural ve gerekçe dipyapisi.js başında ─────
+// Acil kapatma: Render ortam değişkeni DIP_YAPISI=kapali → dip puana hiç karışmaz.
+let dipBul = () => null, dipKutuda = () => false;
+try {
+    const _dy = require('./dipyapisi');
+    const _d = _dy.dipDurumu();
+    dipKutuda = _dy.dipKutuda;
+    if (process.env.DIP_YAPISI === 'kapali') acilisLog('uyari', 'Dip yapısı', 'DIP_YAPISI=kapali, kullanılmıyor');
+    else {
+        dipBul = _dy.dipBul;
+        acilisLog(_d.hatalar.length ? 'uyari' : 'ok', 'Dip yapısı',
+            `derin harita ${_d.harita ? 'var' : 'YOK'}, ${_d.kiyi} kıyı işareti` + (_d.hatalar.length ? ' (' + _d.hatalar.join('; ') + ')' : ''));
+    }
+} catch (e) {
+    acilisLog('hata', 'Dip yapısı', 'dipyapisi.js yüklenemedi, KAPALI: ' + e.message);
+}
+
 // [2026-09-26] PUANLAMAYA BAĞLANDI — TEMKİNLİ. Sahip: "aşırı puanlamayı önleyelim."
 // Tetik: dokunulan nokta bir yapıya ≤40 m VE EMODnet kara/yok/<3 m diyor.
 // Etki (YALNIZ PUANLAMA; yanıttaki depth/substrate ekrana aynen gider):
@@ -1847,6 +1864,7 @@ function eunisCategoryToSubstrate(code) {
         'MUD': 'MUD',
         'MUDDY SAND': 'MUD',
         'FINE MUD': 'MUD',
+        'FINE MUD OR SANDY MUD OR MUDDY SAND': 'MUD',   // [2026-12-29] eskiden "sand" geçtiği için SAND oluyordu
         'SANDY MUD': 'MUD',
         'SEAGRASS': 'SEAGRASS',
         'SEAGRASS MEADOW': 'SEAGRASS',
@@ -1887,100 +1905,15 @@ function eunisCategoryToSubstrate(code) {
     return null; // bilinmiyor — null dönünce dip yapısı gösterilmez
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// YEREL DİP IZGARASI — HAZIR AMA KAPALI  [2026-10-25, sahip kararı]
-// ═══════════════════════════════════════════════════════════════════════════
-// SORUN
-//   Dip yapısı (kum/çamur/kaya) aşağıdaki fetchSubstrate ile EMODnet Seabed
-//   Habitats WMS'inden (katman eusm2025_subs_full) okunuyordu. O katman ~14 Eki
-//   2026'dan beri YOK: servis "Could not find layer" diyor, aynı bilgiyi taşıyan
-//   diğer habitat katmanları (msfd/eunis _full, _200) 25 sn+ zaman aşımına düşüyor.
-//   Sonuç: o tarihten beri TÜM analizlerde substrate = null → dip çarpanları
-//   (KAYALIK ×0,70, SUBSTRATE_CEZA ×0,85, SUBSTRATE_PREFS ×1,10-1,15) çalışmıyor.
-//   Analiz yavaşlamıyor (DIP_SİGORTA beklemeyi kesiyor), yalnız dip etkisi yok.
-//
-// NE YAPILDI
-//   O haritanın substrat girdisi zaten EMODnet GEOLOGY'den geliyor ve o servis
-//   çalışıyor. Türkiye çevresi (lon 22-42, lat 34-47) bir kez indirildi:
-//   tools/dip-izgara-uret.js → dip-yapisi.bin (32 KB, bellekte 2,5 MB, 0,01° ≈ 1 km)
-//   + dip-yapisi.meta.json (kaynak, CC-BY 4.0 lisans, sınıflar). Canlı WMS'le
-//   15 kıyı noktasında 15/15 aynı (boş hücrede ≤2 hücre en yakın komşuya bakılarak).
-//
-// NEDEN KAPALI (ölçüm, 14 kıyı, aynı hava verisiyle üç kip)
-//   İlk 10'daki hedef tür: kapalı 86 · tam 103 · temkinli 100 → liste ölçütü LEHTE.
-//   Pamucak kumsalında horozbina düşüyor — DOĞRU (sahibin 24 Eyl Selçuk örneği).
-//   AMA ızgara kaba: dolu hücrelerin %90,5'i çamur, kaya yalnız %0,1. 1 km'lik
-//   ızgara kıyıdaki kayalık şeridi göremiyor; kayalık kıyıda "çamur" deyince kaya
-//   türleri haksız düşüyor: Kaş müren 6.→liste dışı, Mersin müren 2.→25.,
-//   Şile gelincik 3.→19., Bodrum horozbina 6.→24. Kullanıcı bildiği yerde yanlış
-//   liste görür; etiketi gizlemek çözmez (etki sıralamadan görünür).
-//   Sahip: "bu veriye ne kadar güveniyoruz emin değilim" → KAPALI kalsın, veri hazır dursun.
-//
-// NE ZAMAN / NASIL AÇILIR
-//   1) Önce EMODnet'i yokla (~8 Kas 2026). Katman dönerse HİÇBİR ŞEY yapma:
-//      kapalıyken fetchSubstrate eski WMS yolunu kullanır, kendiliğinden düzelir.
-//   2) Dönmezse aday çözüm: KAYALIK ×0,70 cezasını yalnız derin/açık noktalarda
-//      (ör. >20 m) uygula, sığ kıyıda harita kayalığı göremediği için uygulama.
-//      Ölç (olcum skili; yerelde ?dipKip=tam|temkinli ile, aşağıda), sahibe sun.
-//   3) Açmak: Render ortam değişkeni DIP_IZGARA=tam ya da temkinli. Kod değişmez.
-//
-// KİPLER: 'kapali' (VARSAYILAN, bugünkü davranış) · 'tam' (ızgara ne derse) ·
-//   'temkinli' (kaba 1:1M ölçeğin "çamur" dediği hücreyi bilinmiyor say).
-// Folk5 → motor: 1 MUD · 2 SAND · 3 iri taneli → SAND (eunisCategoryToSubstrate ile aynı) · 4 MIXED · 5 ROCK
-// Izgara kutusu dışında (ör. Fas) her kipte eski WMS yolu kullanılır.
-// ═══════════════════════════════════════════════════════════════════════════
-const DIP_IZGARA = process.env.DIP_IZGARA || 'kapali';
-let _dipIzgara;   // undefined = yüklenmedi · null = yok/bozuk · { meta, veri }
-function _dipIzgaraYukle() {
-    if (_dipIzgara !== undefined) return _dipIzgara;
-    try {
-        const meta = JSON.parse(fs.readFileSync(path.join(__dirname, 'dip-yapisi.meta.json'), 'utf8'));
-        const veri = require('zlib').gunzipSync(fs.readFileSync(path.join(__dirname, 'dip-yapisi.bin')));
-        if (veri.length !== meta.genislik * meta.yukseklik) throw new Error('boyut uyuşmuyor');
-        _dipIzgara = { meta, veri };
-        _origConsoleLog(`[DIP-IZGARA] yüklendi (${DIP_IZGARA}) ${meta.genislik}×${meta.yukseklik}, ${meta.doluHucre} dolu hücre`);
-    } catch (e) {
-        _dipIzgara = null;
-        _origConsoleLog(`[DIP-IZGARA] yüklenemedi: ${e.message} — EMODnet WMS yoluna düşülecek`);
-    }
-    return _dipIzgara;
-}
-const _FOLK_MOTOR = [null, 'MUD', 'SAND', 'SAND', 'MIXED', 'ROCK'];
-/** undefined = kutu dışı/ızgara yok (eski yola düş) · null = veri yok · 'MUD'|'SAND'|'MIXED'|'ROCK' */
-function dipIzgaradan(lat, lon, kip = DIP_IZGARA) {
-    const iz = _dipIzgaraYukle();
-    if (!iz) return undefined;
-    const { meta, veri } = iz;
-    const x = Math.floor((lon - meta.kutu.lon0) / meta.adim), y = Math.floor((lat - meta.kutu.lat0) / meta.adim);
-    if (!(x >= 0 && y >= 0 && x < meta.genislik && y < meta.yukseklik)) return undefined;
-    let v = veri[y * meta.genislik + x];
-    for (let r = 1; !v && r <= 2; r++) {
-        let enD = 1e9;
-        for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-            const yy = y + dy, xx = x + dx;
-            if (yy < 0 || xx < 0 || yy >= meta.yukseklik || xx >= meta.genislik) continue;
-            const w = veri[yy * meta.genislik + xx], d = dx * dx + dy * dy;
-            if (w && d < enD) { enD = d; v = w; }
-        }
-    }
-    if (!v) return null;
-    const folk = v & 15, olcek = v >> 4;
-    if (kip === 'temkinli' && folk === 1 && olcek === 1) return null;
-    return _FOLK_MOTOR[folk] || null;
-}
-
-async function fetchSubstrate(lat, lon, silent = false, logUser = null, testKipi = null) {
+// Türkiye ve komşu suları dipBul ile yerel veriden okunur (dipyapisi.js), dışarı istek atılmaz.
+// Bu fonksiyon yalnız o kutunun DIŞI için (ABD kıyısı NOAA, diğer yerler EMODnet WMS).
+async function fetchSubstrate(lat, lon, silent = false, logUser = null) {
+    if (dipKutuda(lat, lon)) return null;
     const latR = parseFloat(lat).toFixed(4);
     const lonR = parseFloat(lon).toFixed(4);
-    const kip = testKipi || DIP_IZGARA;   // testKipi yalnız yerel ölçüm (bkz. _dipKip)
-    const ck = `sub_${parseFloat(lat).toFixed(3)}_${parseFloat(lon).toFixed(3)}` + (testKipi ? `_${testKipi}` : '');
+    const ck = `sub_${parseFloat(lat).toFixed(3)}_${parseFloat(lon).toFixed(3)}`;
     const hit = substrateCache.get(ck);
     if (hit !== undefined) return hit;
-
-    if (kip !== 'kapali') {
-        const iz = dipIzgaradan(parseFloat(lat), parseFloat(lon), kip);
-        if (iz !== undefined) { substrateCache.set(ck, iz); return iz; }
-    }
 
     // ═══════════════════════════════════════════════════════════════════════
     // EMODnet Seabed Habitats — WMS GetFeatureInfo
@@ -3088,6 +3021,11 @@ function hucreKaydiGecerli(kayit, ham) {
     const onceki = kayit.depth ? kayit.depth.avg : null;
     if (typeof onceki !== 'number') return false;                 // derinliksiz hesaplanmış
     return Math.abs(Math.abs(ham) - onceki) <= Math.max(0.5, onceki * 0.15);
+}
+/** Aynı hücrede kumsal ile kayalık yan yana olabilir: kaydın dibi bu noktanınkiyle aynı mı? */
+function hucreDipiAyni(kayit, lat, lon, ham) {
+    if (typeof ham !== 'number' || !(ham < 0) || kayit.isLand || !dipKutuda(lat, lon)) return true;
+    return (kayit.substrate || null) === dipBul(lat, lon, Math.abs(ham));
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -8757,12 +8695,7 @@ app.get('/api/forecast', async (req, res) => {
 
         // Izgara snap — 0.01° ≈ 1.1km hücre, derinlik hassasiyeti artırıldı
         const { gLat, gLon } = snapToGrid(lat, lon);
-        // [2026-10-25] Dip ızgarası ÖLÇÜMÜ için kip seçimi — YALNIZ yerel test sunucusunda
-        // (ALLOW_UNVERIFIED_PURCHASES, Render'da hiç açılmaz). Aynı süreçte dört kip aynı
-        // hava/uydu verisiyle karşılaştırılsın diye; önbellek anahtarı kipe göre ayrılır.
-        const _dipKip = (process.env.ALLOW_UNVERIFIED_PURCHASES === 'true'
-            && ['kapali', 'tam', 'temkinli'].includes(req.query.dipKip)) ? req.query.dipKip : null;
-        const cacheKey = analizAnahtari(gLat, gLon, clickHour, lang) + (_dipKip ? `_dip${_dipKip}` : '');
+        const cacheKey = analizAnahtari(gLat, gLon, clickHour, lang);
         const cachedData = cache.get(cacheKey);
 
         // [GÜVENLİK - Y1] anonFree yalnızca GERÇEKTEN anonim (giriş yapmamış) istemcide
@@ -8898,13 +8831,13 @@ app.get('/api/forecast', async (req, res) => {
         // okunur (nokta başına önbellekli; Hazar ve Avrupa dışı da doğru kaynaktan gelir).
         if (cachedData) {
             const tazeHam = await fetchBathymetry(lat, lon, 4500).catch(() => null);
-            if (hucreKaydiGecerli(cachedData, tazeHam)) {
+            if (hucreKaydiGecerli(cachedData, tazeHam) && hucreDipiAyni(cachedData, lat, lon, tazeHam)) {
                 if (!cachedData.isLand && cachedData.depth && typeof tazeHam === 'number' && tazeHam < 0) {
                     return res.json(_gonder({ ...cachedData, depth: { ...cachedData.depth, avg: Math.abs(tazeHam) } }));
                 }
                 return res.json(_gonder(cachedData));
             }
-            console.log(`[HÜCRE] [${logUser}] derinlik farklı (kayıt ${cachedData.depth?.avg ?? 'yok'} m, nokta ${Math.abs(tazeHam).toFixed(1)} m) → yeniden hesaplanıyor`);
+            console.log(`[HÜCRE] [${logUser}] derinlik ya da dip farklı (kayıt ${cachedData.depth?.avg ?? 'yok'} m ${cachedData.substrate || '-'}, nokta ${Math.abs(tazeHam).toFixed(1)} m) → yeniden hesaplanıyor`);
         }
 
         // ── OFFLİNE KONUM ANALİZİ ─────────────────────────────────────────
@@ -9011,7 +8944,7 @@ app.get('/api/forecast', async (req, res) => {
                 : cache.get(`plankton_yok_${gLat}_${gLon}`) ? Promise.resolve(null)   // [2026-12-28] bkz. aşağı
                 : fetchChlorophyll(lat, lon).catch(() => null),
             fetchSatelliteSST(lat, lon, logUser).catch(() => null),
-            fetchSubstrate(lat, lon, false, logUser, _dipKip).catch(() => null),
+            fetchSubstrate(lat, lon, false, logUser).catch(() => null),
             fetchModelYayilimi(parseFloat(lat), parseFloat(lon)).catch(() => null)   // [2026-10-25] tahmin güveni
         ]);
 
@@ -9244,6 +9177,14 @@ app.get('/api/forecast', async (req, res) => {
             }
         }
         // ─────────────────────────────────────────────────────────────────────
+
+        // ── DİP YAPISI: derinlik ve kıyı kaydırması kesinleştikten sonra, yerel veriden ──
+        if (dipKutuda(lat, lon)) {
+            const _dd = depthData.avg;
+            substrateData = isLand ? null
+                : (snapInfo && _dd > 20) ? dipBul(snapInfo.snapLat, snapInfo.snapLon, _dd)
+                    : dipBul(lat, lon, _dd);
+        }
 
         // ── UYDU SST SONUCU: await et (paralel çekildiydi) ───────────────────
         // Öncelik: NOAA uydu (~1km) → Open-Meteo (~10km) → bölgesel default
@@ -10941,7 +10882,10 @@ app.get('/api/fish-search', async (req, res) => {
         const salinity = getSalinity(regionName, latF, lonF);  // baseParams'tan önce tanımlanmalı
 
         // Substrat — paralel çek (24h cache'li, yavaş değil)
-        const substrateData = await fetchSubstrate(latF, lonF).catch(() => null);
+        const substrateData = !dipKutuda(latF, lonF) ? await fetchSubstrate(latF, lonF).catch(() => null)
+            : isLand ? null
+                : (snapInfo && depthAvg > 20) ? dipBul(snapInfo.snapLat, snapInfo.snapLon, depthAvg)
+                    : dipBul(latF, lonF, depthAvg);
 
         const s_tide = SunCalc.getMoonPosition(now, parseFloat(latF), parseFloat(lonF));
         const s_tideAmplitude = 1.0 + Math.abs(Math.cos(moon.phase * Math.PI * 2)) * 0.5;
@@ -12412,6 +12356,7 @@ function calcPointScoreFromWeather(lat, lon, weather, marine, bathyRaw, fishKey,
             chlorophyll: centerChlorophyll,
             isBoat: false,
             substrate: (kiyiDuz && kiyiDuz.dip) || (ek && ek.substrate)
+                || dipBul(lat, lon, depthAvg)
                 || substrateCache.get(`sub_${parseFloat(lat).toFixed(3)}_${parseFloat(lon).toFixed(3)}`) || null,
             shoreBearing: (ek && ek.shoreBearing) || null,
             capeAlert: capeAlertLevel(cape_s, weatherCode_s, precipProb_s, rain),

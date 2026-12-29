@@ -1,0 +1,22 @@
+{
+ "kaynak": "EMODnet Seabed Habitats, EUSeaMap 2025 Substrate",
+ "lisans": "CC-BY 4.0",
+ "uretildi": "2026-12-29",
+ "kutu": {
+  "lon0": 22,
+  "lon1": 42,
+  "lat0": 34,
+  "lat1": 47
+ },
+ "adim": 0.005,
+ "genislik": 4000,
+ "yukseklik": 2600,
+ "siniflar": {
+  "1": "MUD",
+  "2": "SAND",
+  "3": "MIXED",
+  "4": "ROCK",
+  "5": "SEAGRASS"
+ },
+ "doluHucre": 3794495
+}
