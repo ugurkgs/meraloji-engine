@@ -1,6 +1,6 @@
 'use strict';
 // KIYI ÇİZGİSİ — kıyı adı ("Kaş Kalkan Kıyıları") ve kıyının baktığı yön.
-// Veri: kiyi-cizgisi.json (OpenStreetMap, ODbL; üreten: tools/kiyi-verisi-uret.py).
+// Veri: kiyi-cizgisi.json (OpenStreetMap, ODbL; üreten: tools/kiyi-verisi/).
 //   Türkiye kıyısı ~330 m aralıkla noktalanmış; her noktada il, ilçe ve varsa köy/belde adı.
 //   Yakın Yunan adaları da var (il = 'GR').
 // Eski yöntem: ad için 185 ilçe merkezi, yön için kaba il sınırının köşeleri (tr-cities.json).

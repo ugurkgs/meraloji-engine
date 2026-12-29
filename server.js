@@ -5204,7 +5204,9 @@ function getShoreNormalBearing(lat, lon) {
     if (isNaN(latF) || isNaN(lonF)) return null;
     // [2026-12-29] Kaba il sınırı yerine gerçek kıyı çizgisi. Kıyıya 2 km'den yakın deniz
     // noktalarında eski yöntem %44'ünde yön bulamıyor, bulduklarının yarısında 45°'den çok yanılıyordu.
-    if (kiyiCizgisi.hazir) return kiyiCizgisi.kiyiYonu(latF, lonF, SHORE_BEARING_MAX_KM);
+    // Kıbrıs kıyı çizgisi dosyada yok; orada eski yöntem (tr-cities.json KKTC sınırı) sürer.
+    const kibris = latF < 35.8 && lonF > 32 && lonF < 34.8;
+    if (kiyiCizgisi.hazir && !kibris) return kiyiCizgisi.kiyiYonu(latF, lonF, SHORE_BEARING_MAX_KM);
     if (_coastlineVertices.length === 0) return null;
 
     let nearestDist = Infinity, nearestLat = null, nearestLon = null;
