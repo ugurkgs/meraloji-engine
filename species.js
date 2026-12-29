@@ -2713,7 +2713,9 @@ const SPECIES_DB = {
         salinityPref: "ANY",
         regions: ["EGE", "AKDENİZ", "MARMARA", "KARADENİZ"],
         depth: { min: 8, opt: 40, max: 300 },
-        advice: { bait: "Balık Eti, Kalamar", baitEn: "Fish strip, squid", baitEl: "Κομμάτι ψαριού, καλαμάρι", baitEs: "Tira de pescado, calamar", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Ağır Dip Takımı", rigEn: "Heavy bottom rig", rigEl: "Βαριά αρματωσιά βυθού", rigEs: "Aparejo de fondo pesado", hook: "2/0 - 4/0", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
+        // [2026-12-29] SAHİBİN KARARI: hedef değilse listeye gelmesin. Amatör av kayıtlarında geçmiyor;
+        // Marmara trolünde ıskarta (Daban vd.). gozlemTuru kaydı bütün listelerden çıkarır.
+        gozlemTuru: true, advice: { bait: "Balık Eti, Kalamar", baitEn: "Fish strip, squid", baitEl: "Κομμάτι ψαριού, καλαμάρι", baitEs: "Tira de pescado, calamar", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Ağır Dip Takımı", rigEn: "Heavy bottom rig", rigEl: "Βαριά αρματωσιά βυθού", rigEs: "Aparejo de fondo pesado", hook: "2/0 - 4/0", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEl: "Καμία", legalSizeEs: "Ninguna",
         note: "Sırtında ve kuyruğunda kaba dikenler vardır, bunlar zehirli değildir ama eli keser. Eldiven ve pense kullanın.",
         noteEn: "Has rough thorns on its back and tail; they are not venomous but can cut your hand. Use gloves and pliers.",
@@ -2735,7 +2737,9 @@ const SPECIES_DB = {
         salinityPref: "HIGH",
         regions: ["EGE", "AKDENİZ", "MARMARA"],
         depth: { min: 20, opt: 80, max: 400 },
-        advice: { bait: "Balık Eti, Kalamar", baitEn: "Fish strip, squid", baitEl: "Κομμάτι ψαριού, καλαμάρι", baitEs: "Tira de pescado, calamar", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Ağır Dip Takımı", rigEn: "Heavy bottom rig", rigEl: "Βαριά αρματωσιά βυθού", rigEs: "Aparejo de fondo pesado", hook: "1/0 - 3/0", hookEn: "1/0 - 3/0", hookEl: "1/0 - 3/0", hookEs: "1/0 - 3/0" },
+        // [2026-12-29] SAHİBİN KARARI: hedef değilse listeye gelmesin. Çanakkale fanyalı ağlarında hedef dışı
+        // av (Cilasın vd. 2015), Marmara trolünde ıskarta (Daban vd.). gozlemTuru bütün listelerden çıkarır.
+        gozlemTuru: true, advice: { bait: "Balık Eti, Kalamar", baitEn: "Fish strip, squid", baitEl: "Κομμάτι ψαριού, καλαμάρι", baitEs: "Tira de pescado, calamar", lure: "Yok", lureEn: "None", lureEl: "Κανένα", lureEs: "Ninguno", rig: "Ağır Dip Takımı", rigEn: "Heavy bottom rig", rigEl: "Βαριά αρματωσιά βυθού", rigEs: "Aparejo de fondo pesado", hook: "1/0 - 3/0", hookEn: "1/0 - 3/0", hookEl: "1/0 - 3/0", hookEs: "1/0 - 3/0" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEl: "Καμία", legalSizeEs: "Ninguna",
         note: "Küçük bir köpekbalığıdır, dip oltasına istenmeden gelir. Derisi zımpara gibidir, tutarken eldiven kullanın.",
         noteEn: "A small shark that turns up on bottom rigs uninvited. Its skin is like sandpaper, so wear gloves.",

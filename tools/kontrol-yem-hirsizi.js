@@ -146,7 +146,8 @@ console.log('\n── avSinifi(): varsayılan-1.0 kaçağı ──────�
     `);
     const r = (c.globalThis || c).r;
     ol('izmarit artık bycatch (eskiden target sızıyordu)', r.izmarit === 'bycatch');
-    ol('kupes artık bycatch', r.kupes === 'bycatch');
+    // [2026-12-29] Kupes hem harami hem hedef: kümede kalır, etiketi 'target' olur.
+    ol('kupes hedef tür (harami kümesinde kaldığı hâlde)', r.kupes === 'target');
     ol('levrek hâlâ target', r.levrek === 'target');
     ol('lüfer hâlâ target', r.lufer === 'target');
     // Bunlar AV_DEGERI'de YOK ama hırsız da DEĞİL — 1.0 varsayılanı korunmalı.

@@ -6824,6 +6824,13 @@ function avSinifi(key) {
     // filtrelemiyordu. Varsayılanı 1.0'dan düşürmek TÜM tablosuz türleri
     // etkilerdi (874 türün çoğu); onun yerine yalnız bilinen hırsızlar
     // dışarı alınıyor — dar ve geri dönülür bir düzeltme.
+    //
+    // [2026-12-29] İSTİSNA: kupes yemi soyar AMA peşine de düşülür (sahip sordu, karar
+    // kaynaklarla verildi). Amatör anketinde Foça avının %3,8'i, Gökova avının %7,8'i
+    // (kg; Foça-Gökova ÖÇK amatör balıkçılık raporu); "Türkiye'de oltayla yakalanan ana
+    // türler" arasında sayılır (Soykan ve Kınacıgil 2013). YEM_HIRSIZI ve YEM_BALIGI
+    // üyeliği sürüyor → harami uyarıları değişmez. İzmarit bilerek burada değil.
+    if (key === 'kupes') return 'target';
     if (YEM_HIRSIZI.has(key)) return 'bycatch';
     return avDegeri(key) < 0.6 ? 'bycatch' : 'target';
 }

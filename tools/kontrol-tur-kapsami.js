@@ -46,6 +46,15 @@ const mersin = liste(36.75, 34.65, 'AKDENİZ'), fethiye = liste(36.62, 29.05, 'A
 ol('çizgili kedi balığı Mersin\'de var, Fethiye\'de yok',
     mersin.includes('cizgili_kedi_baligi') && !fethiye.includes('cizgili_kedi_baligi'));
 
+console.log('\n── listeye alınmayan yan av ──────────────────────────────');
+// Sahibin kararı (2026-12-29): hedef değilse hiçbir listede çıkmasın. targetClass yetmez,
+// o etiketi yalnız PRO'daki "Yalnızca hedef türler" anahtarı okur; ücretsiz liste süzülmez.
+const canakkale = liste(40.15, 26.40, 'MARMARA'), trabzon = liste(41.05, 39.70, 'KARADENİZ');
+const izmir = liste(38.43, 27.05, 'EGE');
+ol('Kedi Balığı ve Dikenli Vatoz hiçbir denizde listelenmiyor', ['kedi_baligi', 'dikenli_vatoz']
+    .every(k => S[k] && ![canakkale, trabzon, izmir, mersin, limasol, atina].some(l => l.includes(k))));
+ol('kupes listede duruyor', [canakkale, izmir, mersin].every(l => l.includes('kupes')));
+
 console.log('\n── kayıt bütünlüğü (Türkiye türleri) ─────────────────────');
 const DENIZ = ['KARADENİZ', 'MARMARA', 'EGE', 'AKDENİZ'];
 const tr = Object.keys(S).filter(k => (S[k].regions || []).some(r => DENIZ.includes(r)));
