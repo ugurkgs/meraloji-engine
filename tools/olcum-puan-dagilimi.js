@@ -26,7 +26,11 @@ const { SPECIES_DB } = require(path.join(KOK, 'species.js'));
 const BOLGE = {
     Bakirkoy: ['MARMARA', 1.5], Erdek: ['MARMARA', 1.0], Sile: ['KARADENİZ', 0.8], Samsun: ['KARADENİZ', 1.0],
     Trabzon: ['KARADENİZ', 0.8], Saros: ['EGE', 0.4], Ayvalik: ['EGE', 0.3], Cesme: ['EGE', 0.15],
-    Bodrum: ['EGE', 0.12], Antalya: ['AKDENİZ', 0.1], Mersin: ['AKDENİZ', 0.4]
+    Bodrum: ['EGE', 0.12], Antalya: ['AKDENİZ', 0.1], Mersin: ['AKDENİZ', 0.4],
+    // Dip yapısı denemesi (2026-12-29): bilinen kumluk ve kayalık kıyılar
+    Pamucak: ['EGE', 0.3], Zeytinkoy: ['EGE', 0.3], Assos: ['EGE', 0.3], Karaburun: ['EGE', 0.2], Datca: ['EGE', 0.12],
+    Patara: ['AKDENİZ', 0.12], Side: ['AKDENİZ', 0.12], Kas: ['AKDENİZ', 0.1], Olimpos: ['AKDENİZ', 0.1],
+    Karasu: ['KARADENİZ', 1.0], Amasra: ['KARADENİZ', 0.8], SileKaya: ['KARADENİZ', 0.8]
 };
 // avSinifi() ile aynı eşik: 0,6 altı 'bycatch' (yan av)
 const AV_DEGERI = new Function(sabitSok(fs.readFileSync(path.join(KOK, 'server.js'), 'utf8'), 'AV_DEGERI') + '; return AV_DEGERI;')();
