@@ -70,4 +70,21 @@ function hazarTuzluluk(lat) {
     return Math.round((TUZ_ORTA_GUNEY + (TUZ_KUZEY - TUZ_ORTA_GUNEY) * (la - 44) / 1.5) * 10) / 10;
 }
 
-module.exports = { HAZAR_BOLGE, hazarDerinlik, hazarMi, hazarTuzluluk };
+// Bakü aylık ortalama su sıcaklığı (°C). Open-Meteo Hazar için sıcaklık vermiyor; uydu da
+// yoksa bu kullanılır.
+const AYLIK_SU = [8, 7, 8, 12, 17.5, 23, 26, 27, 24.5, 20, 15, 10.5];
+/**
+ * Mevsim normali su sıcaklığı. Aylık değer ayın 15'ine sayılır, aradaki günler doğrusal
+ * geçer; yoksa 7 günlük tahmin ay başında basamak yapıyordu (31 Aralık 10,5 → 1 Ocak 8).
+ * @param {number} ay 0-11
+ * @param {Date} [tarih] gün bilgisi; başka bir aya aitse ayın ortası alınır
+ */
+function hazarSuSicakligi(ay, tarih) {
+    const orta = AYLIK_SU[ay];
+    if (orta === undefined || !(tarih instanceof Date) || tarih.getMonth() !== ay) return orta;
+    const fark = (tarih.getDate() - 15) / 30.5;
+    const komsu = AYLIK_SU[(ay + (fark < 0 ? 11 : 1)) % 12];
+    return Math.round((orta + (komsu - orta) * Math.abs(fark)) * 10) / 10;
+}
+
+module.exports = { HAZAR_BOLGE, hazarDerinlik, hazarMi, hazarTuzluluk, hazarSuSicakligi };
