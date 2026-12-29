@@ -1111,6 +1111,9 @@ const SPECIES_DB = {
         currentPref: 0.3,
         salinityPref: "MEDIUM",
         regions: ["EGE", "AKDENİZ"],
+        // Yunan sularındaki ilk kayıt Rodos (Kasım 2018, Medit. Mar. Sci. 20/1); Yunan anakarası,
+        // Kiklad ve Batı Girit kaydı yok. 25,5 D Türkiye'nin en batı noktasının (Gökçeada) batısında.
+        dagilimSiniri: { boylamEnAz: 25.5 },
         depth: { min: 0, opt: 10, max: 70 },
         advice: { bait: "Karides, Solucan, Deniz kurdu", lure: "Küçük jig", rig: "Hafif dip", hook: "8 - 12", baitEn: "Shrimp, ragworm, lugworm", baitEl: "Shrimp, ragworm, lugworm", baitEs: "Camarón, ragGusano, Gusano de tubo", lureEn: "Small jig", lureEl: "Small jig", lureEs: "Small Jig", rigEn: "Light bottom", rigEl: "Light bottom", rigEs: "Ligero bottom", hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12" },
         legalSize: "15 cm (önerilen)", legalSizeEn: "15 cm (recommended)", legalSizeEs: "15 cm (recomendado)", legalSizeEl: "15 εκ. (συνιστώμενο)",

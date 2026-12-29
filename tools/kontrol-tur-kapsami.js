@@ -106,6 +106,8 @@ console.log('\n── Yunanistan kıyısı ────────────�
     ol('ek kutulu türler Batı Akdeniz\'e yayılmıyor', Object.keys(S).filter(k => S[k].ekKutular)
         .every(k => !disari.otranto.includes(k) && !disari.malaga.includes(k) && !disari.avlonya.includes(k)));
     ol('ek kutulu Türkiye türleri Türkiye\'de duruyor', ['kefal', 'kupes', 'izmarit'].every(k => izmir.includes(k) && mersin.includes(k)));
+    ol('lokum Yunan anakarasında yok, Rodos ve Türkiye\'de var', ![korfu, selanik, patras, kavala, girit].some(l => l.includes('lokum'))
+        && [liste(36.46, 28.20, 'EGE'), izmir, mersin, disari.gokceada].every(l => l.includes('lokum')));
     const gr = Object.keys(S).filter(k => k.startsWith('gr_'));
     ol(`${gr.length} Yunan kaydının dört dili tam`, gr.length === 5 && gr.every(k => ['name', 'nameEn', 'nameEl', 'nameEs', 'note',
         'noteEn', 'noteEl', 'noteEs', 'peakHoursDesc', 'peakHoursDescEn', 'peakHoursDescEl', 'peakHoursDescEs'].every(a => S[k][a])));
