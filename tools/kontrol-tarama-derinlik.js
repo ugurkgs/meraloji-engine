@@ -107,7 +107,7 @@ async function tara({ derinlik, havaHatasi = false, kop = false }) {
         fetchCenterWeather: async () => { if (havaHatasi) throw new Error('API_UNAVAILABLE'); return { weather: {}, marine: {} }; },
         fetchSubstrate: async () => null, fetchChlorophyll: async () => null, fetchSatelliteSST: async () => null,
         acikSuYayiGetir: async () => null, enFazlaBekle: p => p, fetchGridWeather: async () => pinHava,
-        kiyiNormaliYaydan: () => null, getShoreNormalBearing: () => null, taramaDalgaTavani: (_, m) => m,
+        kiyiYonuBul: () => null, taramaDalgaTavani: (_, m) => m,
         taramaRadarEksenleri: () => null,
         // Puan noktanın kendi havasından gelir: tekrar turunda sıra kayarsa test yakalar.
         calcPointScoreFromWeather: (la, _lo, w, _m, ham) => ({ score: 20 + w.i, fishName: 'x', depth: Math.abs(ham) }),
