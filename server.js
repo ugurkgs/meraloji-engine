@@ -5124,57 +5124,8 @@ function ruzgarKalkaniSaati(yay, ruzgarKmh, ruzgarYonu) {
     };
 }
 
-// En yakın karanın yönü (yoksa null).
-function _enYakinKaraYonu(yay) {
-    if (!yay || !yay.karaKm) return null;
-    let enIyi = null, enKisa = Infinity;
-    for (const b of Object.keys(yay.karaKm)) {
-        const km = yay.karaKm[b];
-        if (km < enKisa) { enKisa = km; enIyi = parseFloat(b); }
-    }
-    return enIyi;
-}
-
-// Sığ su eşiği: derin su dalga boyu L = 1.56*T^2; refraksiyon L/4'ten sığda
-// belirgin. Periyot bilinmiyorsa 4 m varsayılır (Ege'de tipik 3-4 sn dalga
-// için hesaplanan değere yakın). 3-12 m ile sınırlı.
-function _siglikEsigiM(periyotSn) {
-    if (typeof periyotSn !== 'number' || !isFinite(periyotSn) || periyotSn <= 0) return 4;
-    const L = 1.56 * periyotSn * periyotSn;
-    return Math.max(3, Math.min(12, L / 4));
-}
-
-// Çizim için dalga yönü düzeltmesi. Düzeltme GEREKMEZSE null döner, böylece
-// yanıta yalnız gerçekten değişen yerde alan eklenir.
-//
-// İki kural, bu sırayla:
-//   1) KIYI KİLİDİ (sığ su) — dalga tabanı hissediyorsa refraksiyonla kıyıya
-//      döner. Çizim en yakın karaya kilitlenir. Kullanıcı kıyıda dururken
-//      kendinden UZAKLAŞAN dalga göremez; sığ suda bu fiziksel olarak olmaz.
-//   2) AÇIK SU YAYI — derin suda kaynak yönü karaya düşüyorsa (ızgara koyu
-//      çözemediği için olur) yaya en yakın geçerli yöne kaydırılır.
-function dalgaYonuDuzelt(kaynakYon, yay, derinlikM, periyotSn) {
-    if (!yay || !Array.isArray(yay.acik)) return null;
-    if (typeof kaynakYon !== 'number' || !isFinite(kaynakYon) || kaynakYon <= 0) return null;
-    const yariSektor = (360 / ACIK_SU_SEKTOR) / 2;
-
-    // 1) Kıyı kilidi
-    const karaYon = _enYakinKaraYonu(yay);
-    if (karaYon !== null && typeof derinlikM === 'number' && isFinite(derinlikM)
-        && derinlikM > 0 && derinlikM < _siglikEsigiM(periyotSn)) {
-        const yeniKaynak = (karaYon + 180) % 360;            // çizim = karaYon
-        const f = angularDiff(yeniKaynak, kaynakYon);
-        if (f <= yariSektor) return null;                    // zaten aynı yöne bakıyor
-        return { yon: yeniKaynak, kaydirma: Math.round(f), sebep: 'SIG_SU' };
-    }
-
-    // 2) Açık su yayı
-    if (yay.acik.length === 0 || yay.acik.length === ACIK_SU_SEKTOR) return null;
-    for (const b of yay.acik) if (angularDiff(b, kaynakYon) <= yariSektor) return null;
-    let enIyi = yay.acik[0], enIyiF = angularDiff(yay.acik[0], kaynakYon);
-    for (const b of yay.acik) { const f = angularDiff(b, kaynakYon); if (f < enIyiF) { enIyiF = f; enIyi = b; } }
-    return { yon: enIyi, kaydirma: Math.round(enIyiF), sebep: 'KARA_KAYNAK' };
-}
+// Çizim için dalga yönü düzeltmesi (açık su yayı + sığ suda dönme) — bkz. dalgayonu.js.
+const { dalgaYonuDuzelt } = require('./dalgayonu');
 
 // ── KIYI NORMALİ: açık su yayından ────────────────────────────────────────
 // Aşağıdaki getShoreNormalBearing İL SINIRI poligonlarının köşelerine bakıyor.
@@ -5197,6 +5148,15 @@ function kiyiNormaliYaydan(yay) {
     }
     if (enIyi === null) return null;
     return { onshoreBearing: enIyi, distanceKm: enKisa, kaynak: 'YUKSEKLIK' };
+}
+
+// Kıyının baktığı yön. Sıra: gerçek kıyı çizgisi (Türkiye ve Yunanistan), çizginin
+// kapsamadığı yerde açık su yayı, o da yoksa il sınırı. [2026-12-31] Eskiden yay öndeydi;
+// 16 yönlü olduğu ve eşit uzaklıkta ilk yönü seçtiği için canlıda bakılan 21 noktanın 6'sında
+// 35°'den çok sapıyordu (Kaş 45° yerine 121°).
+function kiyiYonuBul(lat, lon, yay) {
+    const cizgi = kiyiCizgisi.hazir ? kiyiCizgisi.kiyiYonu(parseFloat(lat), parseFloat(lon), 3) : null;
+    return cizgi || kiyiNormaliYaydan(yay) || getShoreNormalBearing(lat, lon);
 }
 
 // Noktadan en yakın kıyı köşesine olan yön = "kıyıya doğru" (onshore) eksen.
@@ -9344,9 +9304,7 @@ app.get('/api/forecast', async (req, res) => {
 
         // [YENİ] Kıyı açısı — tıklanan nokta boyunca sabit, döngü dışında bir kez hesaplanır.
         // Kıyıya >8km uzaksa null döner (özellik uygulanmaz — mevcut davranış aynen korunur).
-        // [4.20] Önce yükseklik halkası; yay yoksa (istek başarısız / karada)
-        // eski poligon yöntemine düşülür — davranış gerilemez.
-        const shoreBearingInfo = kiyiNormaliYaydan(acikSuYayi) || getShoreNormalBearing(lat, lon);
+        const shoreBearingInfo = kiyiYonuBul(lat, lon, acikSuYayi);
 
         // ══════════════════════════════════════════════════════════════════
         // [FETCH TAVANI 2026-08-14] Kapalı suda model dalgasını fizikle sınırla
@@ -9801,7 +9759,7 @@ app.get('/api/forecast', async (req, res) => {
                 // (headOnWaveBonus, ~4349). Aşağıdaki EK alan yalnız çizim içindir.
                 // Düzeltme gerekmediyse null gelir.
                 waveDirectionAdjusted: (function () {
-                    const d = dalgaYonuDuzelt(waveDirection, acikSuYayi, depthData.avg, wavePeriod);
+                    const d = dalgaYonuDuzelt(waveDirection, acikSuYayi, depthData.avg, wavePeriod, shoreBearingInfo?.onshoreBearing);
                     return d ? d.yon : null;
                 })(),
                 windWaveHeight: parseFloat(windWaveHeight.toFixed(2)),
@@ -10201,15 +10159,15 @@ app.get('/api/forecast', async (req, res) => {
                 //   waveDirectionShiftDeg : kaç derece kaydırıldı (şeffaflık)
                 //   openWaterSectors      : 16 sektörün kaçı açık su (null = bilinmiyor)
                 waveDirectionAdjusted: (function () {
-                    const d = dalgaYonuDuzelt(i_waveDirection, acikSuYayi, depthData.avg, i_wavePeriod);
+                    const d = dalgaYonuDuzelt(i_waveDirection, acikSuYayi, depthData.avg, i_wavePeriod, shoreBearingInfo?.onshoreBearing);
                     return d ? d.yon : null;
                 })(),
                 waveDirectionShiftDeg: (function () {
-                    const d = dalgaYonuDuzelt(i_waveDirection, acikSuYayi, depthData.avg, i_wavePeriod);
+                    const d = dalgaYonuDuzelt(i_waveDirection, acikSuYayi, depthData.avg, i_wavePeriod, shoreBearingInfo?.onshoreBearing);
                     return d ? d.kaydirma : null;
                 })(),
                 waveDirectionReason: (function () {
-                    const d = dalgaYonuDuzelt(i_waveDirection, acikSuYayi, depthData.avg, i_wavePeriod);
+                    const d = dalgaYonuDuzelt(i_waveDirection, acikSuYayi, depthData.avg, i_wavePeriod, shoreBearingInfo?.onshoreBearing);
                     return d ? d.sebep : null;   // SIG_SU | KARA_KAYNAK | null
                 })(),
                 openWaterSectors: (acikSuYayi && Array.isArray(acikSuYayi.acik)) ? acikSuYayi.acik.length : null,
@@ -10373,7 +10331,7 @@ app.get('/api/forecast', async (req, res) => {
                     // geri döner ve aynı an için iki farklı yön görünür.
                     waveDirectionAdjusted: (function () {
                         const d = dalgaYonuDuzelt(safeNum(marine.hourly?.wave_direction?.[mIdx]),
-                            acikSuYayi, depthData.avg, safeNum(marine.hourly?.wave_period?.[mIdx]));
+                            acikSuYayi, depthData.avg, safeNum(marine.hourly?.wave_period?.[mIdx]), shoreBearingInfo?.onshoreBearing);
                         return d ? d.yon : null;
                     })(),
                     temp: parseFloat(hSst.toFixed(1)),
@@ -12817,7 +12775,7 @@ app.get('/api/scan', async (req, res) => {
                     enFazlaBekle(acikSuYayiGetir(pt.lat, pt.lon), 3000)
                 ]);
                 let shoreBearing = null;
-                try { shoreBearing = kiyiNormaliYaydan(ekYay) || getShoreNormalBearing(pt.lat, pt.lon); } catch (_) { }
+                try { shoreBearing = kiyiYonuBul(pt.lat, pt.lon, ekYay); } catch (_) { }
                 const ek = { substrate: ekSub, sstSat: ekSst, shoreBearing };
                 let result = null;
                 try {

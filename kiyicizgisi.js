@@ -11,6 +11,7 @@ const path = require('path');
 
 const KM_ENLEM = 110.57;
 const HUCRE = 0.1;                       // derece
+const TARAF_KM = 0.2;                    // kıyıya bu kadar yakında nokta çizginin kara tarafında kalabilir
 const KIYI_KM = 4;                       // bu mesafeye kadar "Kıyıları", ötesi "Açıkları"
 let hazir = false, adlar = [];
 let LA = [], LO = [], AD = [], BAG = []; // BAG[i]: i ile i+1 aynı çizgide mi
@@ -82,16 +83,26 @@ function kiyiYonu(lat, lon, maxKm) {
     if (!n) return null;
     const kx = KM_ENLEM * Math.cos(lat * Math.PI / 180) * 1.0068;
     const xy = i => [(LO[i] - lon) * kx, (LA[i] - lat) * KM_ENLEM];
-    let [x, y] = xy(n.i), en = n.km;
+    let [x, y] = xy(n.i), en = n.km, yan = 0, uc = false;
     for (const i of [n.i - 1, n.i]) {
         if (i < 0 || !BAG[i]) continue;
         const [x1, y1] = xy(i), [x2, y2] = xy(i + 1), dx = x2 - x1, dy = y2 - y1;
         const u = dx * dx + dy * dy;
         const t = u ? Math.max(0, Math.min(1, -(x1 * dx + y1 * dy) / u)) : 0;
         const px = x1 + t * dx, py = y1 + t * dy, d = Math.hypot(px, py);
+        // OSM kıyı çizgisinde kara hep solda. En yakın yer iki parçanın köşesiyse
+        // parçaya daha dik bakan karar verir.
+        const c = u ? (dy * x1 - dx * y1) / Math.sqrt(u) : 0;   // > 0: nokta solda, karada
+        if (d < en - 1e-9 || Math.abs(d - en) <= 1e-9 && Math.abs(c) > Math.abs(yan)) {
+            yan = c;
+            uc = t === 0 && !BAG[i - 1] || t === 1 && !BAG[i + 1];   // çizginin ucunda taraf belli olmaz
+        }
         if (d < en) { en = d; x = px; y = py; }
     }
     if (en > maxKm) return null;
+    // Çizgi ~330 m aralıklı; kıyıya dokunan parmak kara tarafına düşebilir. Yön yine denizden karaya.
+    // Uzakta taraf bilgisine güvenilmez (adacık, mendirek), orada nokta zaten denizdedir.
+    if (yan > 0 && !uc && en < TARAF_KM) { x = -x; y = -y; }
     return {
         onshoreBearing: (Math.atan2(x, y) * 180 / Math.PI + 360) % 360,
         distanceKm: parseFloat(en.toFixed(2))
