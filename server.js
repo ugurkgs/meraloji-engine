@@ -6996,6 +6996,21 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
     }
     let s_season = seasonalEff * 22;
     scoreDetails.season = { score: s_season, max: 22, stars: Math.round(seasonalEff * 5) };
+    // [YALNIZ GÖRÜNTÜ 2027-01-01] Türün yılı: 12 ay ya da kış/ilkbahar/yaz/sonbahar (0-1) + şimdinin sırası.
+    // Ekvator kuşağında puan yıl ortalamasıdır, mevsim yok → alan yazılmaz.
+    if (!ekvatorKusagi(params.lat)) {
+        const _simdiAy = targetDate.getMonth();
+        const _yuvarla = (x) => Math.round(x * 20) / 20;
+        if (fish.monthlyActivity && fish.monthlyActivity.length === 12) {
+            const _kay = fish.isGlobal && params.lat < 0 ? 6 : 0;
+            scoreDetails.season.yil = fish.monthlyActivity.map((_, ay) => _yuvarla(fish.monthlyActivity[(ay + _kay) % 12]));
+            scoreDetails.season.simdi = _simdiAy;
+        } else if (fish.seasons) {
+            const _mevsimler = ['winter', 'spring', 'summer', 'autumn'];
+            scoreDetails.season.yil = _mevsimler.map(m => _yuvarla(fish.seasons[m] ?? 0.3));
+            scoreDetails.season.simdi = _mevsimler.indexOf(getSeason(_simdiAy, params.lat));
+        }
+    }
 
     // 2. SICAKLIK (Max 28)  — s_temp = tempScore * 28
     // [DÜZELTME: Trapezoid] — optMin/optMax varsa trapezoid, yoksa gaussian kullan.
@@ -7085,6 +7100,13 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
     let s_temp = tempScore * 28;
     const tempIdealText = (fish.tempRange && fish.tempRange.optMin && fish.tempRange.optMax) ? `${fish.tempRange.optMin}-${fish.tempRange.optMax}°C` : (fish.tempRange && fish.tempRange.opt ? `${fish.tempRange.opt}°C` : null);
     scoreDetails.temp = { score: s_temp, max: 28, stars: Math.round(tempScore * 5), value: tempWater, effTemp: (effTemp !== tempWater ? parseFloat(effTemp.toFixed(1)) : undefined), gate: gateMultiplier, idealText: tempIdealText };
+    // [YALNIZ GÖRÜNTÜ 2027-01-01] Türün rahat ettiği ve dayanabildiği sıcaklık aralığı (°C).
+    if ([tMin, tMax, tOptMinEff, tOptMaxEff].every(Number.isFinite)) {
+        scoreDetails.temp.rahatMin = parseFloat(tOptMinEff.toFixed(1));
+        scoreDetails.temp.rahatMax = parseFloat(tOptMaxEff.toFixed(1));
+        scoreDetails.temp.dayanMin = tMin;
+        scoreDetails.temp.dayanMax = tMax;
+    }
     // Arayüz "balık hafızası" kartını bu alandan besleyecek. Kayma yoksa alan hiç yazılmaz.
     if (acclimShift !== 0) {
         scoreDetails.temp.acclim = {
@@ -7179,7 +7201,7 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
     // Prime-time'da (sabah/akşam) çok sayıda türün üst üste yığılıp 70-82'ye çıkmasının
     // başlıca sebebi bu 20'lik tavandı — beslenme saati bir FIRSAT penceresidir, garanti değil.
     s_activity = s_activity * 0.8;
-    scoreDetails.activity = { score: s_activity, max: 16, stars: Math.round(activityScore * 5), timeMode };
+    scoreDetails.activity = { score: s_activity, max: 16, stars: Math.round(activityScore * 5), timeMode, tur: fish.activity || 'ALL' };   // tur: yalnız görüntü
 
     // 5. TETİKLEYİCİLER (Max 12) — asymptoticTriggerSum ile [-12, +12] bandına sıkıştırılır
     let s_trigger = 0;
