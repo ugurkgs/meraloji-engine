@@ -1,0 +1,35 @@
+# Termoklin sahnesinin günlük verisi. Ana dala dokunmaz: dosya "deniz-verisi" dalına tek kayıt olarak konur,
+# bu yüzden sunucu yeniden yayınlanmaz. Gereken iki gizli değer: COPERNICUSMARINE_SERVICE_USERNAME ve _PASSWORD.
+name: Deniz profili
+on:
+  schedule:
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: deniz-profili
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install "copernicusmarine>=2,<3"
+      - name: Üret
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python3 tools/deniz-profili/uret.py /tmp/deniz-profili.bin.gz
+      - name: Veri dalına koy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan deniz-verisi
+          git rm -rfq --cached .
+          cp /tmp/deniz-profili.bin.gz .
+          git add -f deniz-profili.bin.gz
+          git commit -qm "Deniz profili $(date -u +%F)"
+          git push -f origin deniz-verisi
