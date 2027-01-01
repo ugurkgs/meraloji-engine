@@ -968,7 +968,7 @@ const SPECIES_DB = {
         // [DÜZELTME] max=25m gerçek dışı dardı. Sepia officinalis kışın 100-150m'ye kadar açılıp
         // ilkbaharda üreme için sığa göç eder (bu türün kendi notu da bunu belirtiyor: "sığlaşır").
         depth: { min: 1, opt: 10, max: 100 },
-        advice: { bait: "Kalamar Zokası", lure: "Egi 2.5-3.5", rig: "Eging Takımı", hook: "Zoka", baitEn: "Squid jig", baitEl: "Squid jig", baitEs: "Calamar Jig", lureEn: "Egi 2.5-3.5", lureEl: "Egi 2.5-3.5", lureEs: "Egi 2.5-3.5", rigEn: "Eging setup", rigEl: "Eging setup", rigEs: "Eging setup", hookEn: "Dedicated jig", hookEl: "Dedicated jig", hookEs: "Dedicated Jig" },
+        advice: { bait: "Yok", lure: "Egi 2.5-3.5", rig: "Eging Takımı", hook: "Zoka", baitEn: "None", baitEl: "None", baitEs: "Ninguno", lureEn: "Egi 2.5-3.5", lureEl: "Egi 2.5-3.5", lureEs: "Egi 2.5-3.5", rigEn: "Eging setup", rigEl: "Eging setup", rigEs: "Eging setup", hookEn: "Dedicated jig", hookEl: "Dedicated jig", hookEs: "Dedicated Jig" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Sonbahar favorisi. Eging ile keyifli av. Gece lambası çeker.",
         noteEn: "Autumn favourite. Fun eging. Attracted to light at night.", noteEl: "Autumn favourite. Fun eging. Attracted to light at night.", noteEs: "Autumn favourite. Fun eging. Attracted to light at night."
@@ -1024,7 +1024,7 @@ const SPECIES_DB = {
         category: "SÜRÜ",
         huntingMode: "visual",
         shoreMonths: [], // kıyıya yaklaşma ayları (0=Ocak)
-        peakHours: "DAY", peakHoursDesc: "Sabah/Akşam", peakHoursDescEn: "Morning/Evening", peakHoursDescEl: "Morning/Evening", peakHoursDescEs: "Durante el día",
+        peakHours: "DAY", peakHoursDesc: "Gündüz, en çok sabah ve akşamüstü", peakHoursDescEn: "Daytime, mostly morning and late afternoon", peakHoursDescEl: "Την ημέρα, κυρίως πρωί και απόγευμα", peakHoursDescEs: "De día, sobre todo por la mañana y al atardecer",
         tempRange: { min: 8, opt: 16, max: 22 },
         seasons: { winter: 0.85, spring: 0.40, summer: 0.35, autumn: 0.90 },  // [2026-08-29] ilkbahar zirvesi -> sonbahar. Eski deger ilkbahari 0.85 ile en yuksek yapiyordu; ilkbahar-yaz uskumrunun GOC ve UREME donemi. Kaynaklar (av takvimi + tuketim takvimi) Eylul-Subat'i isaret ediyor.
         monthlyActivity: [0.75, 0.65, 0.45, 0.35, 0.30, 0.25, 0.25, 0.35, 0.80, 0.95, 0.90, 0.80],  // [2026-12-28] ilkbahar zirvesi kaldırıldı, Eylül-Şubat yüksek (sahip onayı). 29 Ağu seasons düzeltmesi takvim öncelikli olduğu için ÖLÜ kalmıştı. Kaynak: FAO W5020E + Öztürk & Öztürk 1996 — Marmara'da kışlar, Mart-Mayıs yumurtlayıp Karadeniz'e çıkar, Ekim-Kasım döner; sahibin kaynağı Eylül-Şubat verimli, Mart-Ağustos göç/üreme.
@@ -1037,7 +1037,7 @@ const SPECIES_DB = {
         sstTrendPref: "ANY",
         regions: ["MARMARA", "EGE", "KARADENİZ", "AKDENİZ"],
         depth: { min: 5, opt: 20, max: 50 },
-        advice: { bait: "Çapari", lure: "Küçük Kaşık", rig: "Çapari Takımı", hook: "6 - 10", baitEn: "Sabiki feathers", baitEl: "Sabiki feathers", baitEs: "Sabiki feathers", lureEn: "Small metal spoon", lureEl: "Small metal spoon", lureEs: "Small Cuchara metálica", rigEn: "Sabiki rig", rigEl: "Sabiki rig", rigEs: "Sabiki rig", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
+        advice: { bait: "Balık filetosu", lure: "Çapari, Küçük Kaşık", rig: "Çapari Takımı", hook: "6 - 10", baitEn: "Fish strip", baitEl: "Φιλέτο ψαριού", baitEs: "Tira de pescado", lureEn: "Sabiki, small metal spoon", lureEl: "Τσαπαρί, μικρό κουτάλι", lureEs: "Sabiki, cucharilla metálica pequeña", rigEn: "Sabiki rig", rigEl: "Sabiki rig", rigEs: "Sabiki rig", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "20 cm", legalSizeEn: "20 cm", legalSizeEs: "20 cm", legalSizeEl: "20 εκ.",
         note: "Serin su sever. Sürü halinde. Lezzetli ve bereketli av.",
         noteEn: "Prefers cool water. Schooling fish. Tasty and plentiful catch.", noteEl: "Prefers cool water. Schooling fish. Tasty and plentiful catch.", noteEs: "Prefiere cool water. Schooling fish. Tasty and plentiful catch."
@@ -1066,7 +1066,7 @@ const SPECIES_DB = {
         sstTrendPref: "WARMING",
         regions: ["MARMARA", "EGE", "KARADENİZ", "AKDENİZ"],
         depth: { min: 5, opt: 25, max: 50 },
-        advice: { bait: "Çapari", lure: "Kaşık", rig: "Çapari Takımı, Spin", hook: "6 - 10", baitEn: "Sabiki feathers", baitEl: "Sabiki feathers", baitEs: "Sabiki feathers", lureEn: "Metal spoon", lureEl: "Metal spoon", lureEs: "Cuchara metálica", rigEn: "Sabiki rig, spin", rigEl: "Sabiki rig, spin", rigEs: "Sabiki rig, Spinning", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
+        advice: { bait: "Balık filetosu", lure: "Çapari, Kaşık", rig: "Çapari Takımı, Spin", hook: "6 - 10", baitEn: "Fish strip", baitEl: "Φιλέτο ψαριού", baitEs: "Tira de pescado", lureEn: "Sabiki, metal spoon", lureEl: "Τσαπαρί, κουτάλι", lureEs: "Sabiki, cucharilla metálica", rigEn: "Sabiki rig, spin", rigEl: "Sabiki rig, spin", rigEs: "Sabiki rig, Spinning", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "18 cm", legalSizeEn: "18 cm", legalSizeEs: "18 cm", legalSizeEl: "18 εκ.",
         note: "Uskumruya benzer ama daha sıcak su sever. Yaz mevsimi balığı.",
         noteEn: "Similar to mackerel but prefers warmer water. Summer species.", noteEl: "Similar to mackerel but prefers warmer water. Summer species.", noteEs: "Similar to mackerel but prefers warmer water. Summer species."
@@ -1362,7 +1362,7 @@ const SPECIES_DB = {
         category: "SÜRÜ",
         huntingMode: "visual",
         shoreMonths: [10, 11, 0, 1], // kıyıya yaklaşma ayları (0=Ocak)
-        peakHours: "NIGHT", peakHoursDesc: "Gündüz, sürü halinde", peakHoursDescEn: "Daytime, in schools", peakHoursDescEl: "Daytime, in schools", peakHoursDescEs: "Durante el día",
+        peakHours: "NIGHT", peakHoursDesc: "Gece, sürü yüzeye yaklaşınca", peakHoursDescEn: "At night, when schools rise to the surface", peakHoursDescEl: "Τη νύχτα, όταν τα κοπάδια ανεβαίνουν", peakHoursDescEs: "De noche, cuando los bancos suben",
         tempRange: { min: 8, opt: 12, max: 18 },
         seasons: { winter: 0.95, spring: 0.50, summer: 0.20, autumn: 0.70 },
         
@@ -1381,7 +1381,7 @@ const SPECIES_DB = {
         sstTrendPref: "COOLING",
         regions: ["KARADENİZ", "MARMARA", "EGE"],
         depth: { min: 5, opt: 25, max: 60 },
-        advice: { bait: "Çapari", lure: "İnce Çapari", rig: "Surf, Çapari", hook: "10 - 14", baitEn: "Sabiki feathers", baitEl: "Sabiki feathers", baitEs: "Sabiki feathers", lureEn: "Fine sabiki", lureEl: "Fine sabiki", lureEs: "Fine Sabiki", rigEn: "Surf, sabiki", rigEl: "Surf, sabiki", rigEs: "Surf, Sabiki", hookEn: "10 - 14", hookEl: "10 - 14", hookEs: "10 - 14" },
+        advice: { bait: "Yok", lure: "İnce Çapari", rig: "Surf, Çapari", hook: "10 - 14", baitEn: "None", baitEl: "None", baitEs: "Ninguno", lureEn: "Fine sabiki", lureEl: "Fine sabiki", lureEs: "Fine Sabiki", rigEn: "Surf, sabiki", rigEl: "Surf, sabiki", rigEs: "Surf, Sabiki", hookEn: "10 - 14", hookEl: "10 - 14", hookEs: "10 - 14" },
         legalSize: "9 cm (önerilen)", legalSizeEn: "9 cm (recommended)", legalSizeEs: "9 cm (recomendado)", legalSizeEl: "9 εκ. (συνιστώμενο)",
         note: "Karadeniz'in simgesi. Kış aylarında bollaşır. Tava için ideal.",
         noteEn: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying.", noteEl: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying.", noteEs: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying."
@@ -1631,7 +1631,7 @@ const SPECIES_DB = {
         category: "TİCARİ",
         
         huntingMode: "filter",  // kıyıya yaklaşma ayları (0=Ocak)
-        peakHours: "NIGHT", peakHoursDesc: "Gündüz, yüzey", peakHoursDescEn: "Daytime, surface", peakHoursDescEl: "Daytime, surface", peakHoursDescEs: "Durante el día",
+        peakHours: "NIGHT", peakHoursDesc: "Gece, yüzeye yakın", peakHoursDescEn: "At night, near the surface", peakHoursDescEl: "Τη νύχτα, κοντά στην επιφάνεια", peakHoursDescEs: "De noche, cerca de la superficie",
         tempRange: { min: 10, opt: 16, max: 27 },
         seasons: { winter: 0.60, spring: 0.75, summer: 0.85, autumn: 0.70 },
         monthlyActivity: [0.55, 0.5, 0.6, 0.7, 0.85, 0.9, 0.9, 0.85, 0.75, 0.65, 0.6, 0.55],
@@ -1787,8 +1787,8 @@ const SPECIES_DB = {
         depth: { min: 10, opt: 50, max: 200 },
         advice: { bait: "Canlı balık, Ahtapot", lure: "Büyük Silikon", rig: "Dip", hook: "4/0 - 6/0", baitEn: "Live fish, octopus", baitEl: "Live fish, octopus", baitEs: "Live fish, octopus", lureEn: "Large soft plastic", lureEl: "Large soft plastic", lureEs: "Large Vinilo", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "4/0 - 6/0", hookEl: "4/0 - 6/0", hookEs: "4/0 - 6/0" },
         legalSize: "50 cm — Haziran/Temmuz/Ağustos avı yasak. Günlük limit: 1 adet.", legalSizeEn: "50 cm — closed in June/July/August. Daily limit: 1 fish.", legalSizeEs: "50 cm — vedado en junio/julio/agosto. Límite diario: 1 ejemplar.", legalSizeEl: "50 εκ. — απαγόρευση Ιούνιο/Ιούλιο/Αύγουστο. Ημερήσιο όριο: 1 άτομο.",
-        note: "⚠️ KORUMA ALTINDA. 1 Haziran - 31 Ağustos arası avlanması yasaktır. 50 cm altı tüm yıl yasak. Yakaladığınızda mutlaka serbest bırakın!",
-        noteEn: "WARNING: PROTECTED. Fishing prohibited 1 June - 31 August. Fish under 50cm prohibited all year. Always release when caught!", noteEl: "WARNING: PROTECTED. Fishing prohibited 1 June - 31 August. Fish under 50cm prohibited all year. Always release when caught!", noteEs: "WARNING: PROTECTED. Fishing prohibido 1 June - 31 August. Fish under 50cm prohibido all year. Always release when caught!"
+        note: "⚠️ 1 Haziran - 31 Ağustos arası avlanması yasaktır, 50 cm altı yıl boyu yasaktır. Bu aylarda ya da 50 cm altında yakalarsanız serbest bırakın. Diğer aylarda günde en çok 1 adet.",
+        noteEn: "WARNING: Fishing is prohibited 1 June - 31 August, and fish under 50 cm are prohibited all year. Release any caught in those months or under 50 cm. In other months, at most 1 fish per day.", noteEl: "ΠΡΟΣΟΧΗ: Η αλιεία απαγορεύεται 1 Ιουνίου - 31 Αυγούστου και κάτω από 50 εκ. όλο τον χρόνο. Απελευθερώστε όσα πιάσετε αυτούς τους μήνες ή κάτω από 50 εκ. Τους άλλους μήνες έως 1 ψάρι την ημέρα.", noteEs: "AVISO: Pesca prohibida del 1 de junio al 31 de agosto, y por debajo de 50 cm todo el año. Libere los capturados en esos meses o de menos de 50 cm. En los demás meses, máximo 1 ejemplar al día."
     },
     // [DÜZELTME - ÖNEMLİ] Karadeniz mersin balığı (Acipenser spp.) 1992'den beri Türkiye'de
     // AVI TAMAMEN YASAK bir türdür; tarihsel 6 türünden 3'ü çoktan tükenmiş, kalan 3'ü de
@@ -1874,7 +1874,7 @@ const SPECIES_DB = {
         category: "PELAJIK",
         huntingMode: "visual",
         shoreMonths: [3, 4, 5, 9, 10], // kıyıya yaklaşma ayları (0=Ocak)
-        peakHours: "NIGHT", peakHoursDesc: "Gündüz sürü halinde orta su", peakHoursDescEn: "Midwater schools by day", peakHoursDescEl: "Κοπάδια στα μεσόνερα την ημέρα", peakHoursDescEs: "Bancos en media agua de día",
+        peakHours: "NIGHT", peakHoursDesc: "Kışın, orta suda sürü halinde", peakHoursDescEn: "In winter, in midwater schools", peakHoursDescEl: "Τον χειμώνα, σε κοπάδια στα μεσόνερα", peakHoursDescEs: "En invierno, en bancos a media agua",
         tempRange: { min: 8, opt: 12, max: 20 },
         seasons: { winter: 0.80, spring: 0.85, summer: 0.40, autumn: 0.70 },
         monthlyActivity: [0.8, 0.75, 0.85, 0.85, 0.7, 0.45, 0.3, 0.3, 0.5, 0.65, 0.75, 0.8],
@@ -1899,7 +1899,7 @@ const SPECIES_DB = {
         category: "PELAJIK",
         huntingMode: "visual",
         shoreMonths: [10, 11, 0, 1], // kıyıya yaklaşma ayları (0=Ocak)
-        peakHours: "NIGHT", peakHoursDesc: "Gündüz sürü halinde", peakHoursDescEn: "In schools by day", peakHoursDescEl: "Σε κοπάδια την ημέρα", peakHoursDescEs: "En bancos de día",
+        peakHours: "NIGHT", peakHoursDesc: "Soğuk suda, sürü halinde", peakHoursDescEn: "In cold water, in schools", peakHoursDescEl: "Σε κρύο νερό, σε κοπάδια", peakHoursDescEs: "En agua fría, en bancos",
         tempRange: { min: 6, opt: 12, max: 18 },
         seasons: { winter: 0.90, spring: 0.80, summer: 0.30, autumn: 0.70 },
         monthlyActivity: [0.9, 0.85, 0.8, 0.65, 0.4, 0.25, 0.2, 0.25, 0.45, 0.65, 0.75, 0.85],

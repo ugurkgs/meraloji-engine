@@ -327,9 +327,9 @@ const SERVER_i18n = {
                 baslikYatisma: 'Fırtına sonrası yatışma',
                 yatismaSaat: (yarin, hhmm) => (yarin ? 'yarın ' : '') + hhmm,
                 yatismaAcik: (tepe, simdi, bitis) =>
-                    `Dalga ${tepe} m'ye çıkmıştı, şimdi ${simdi} m. Fırtına arkası pencere açık: dip karışık, su bulanık; kıyıya yakın beslenme artabilir. Pencere ${bitis} civarına kadar sürüyor.`,
+                    `Dalga ${tepe} m'ye çıkmıştı, şimdi ${simdi} m. Fırtına arkası pencere açık: dip karışmış, su bulanık olabilir; kıyıya yakın beslenme artabilir. Pencere ${bitis} civarına kadar sürüyor.`,
                 yatismaYakinda: (tepe, basDalga, bas) =>
-                    `Fırtına dalgası en çok ${tepe} m; ${bas} civarı ${basDalga} m'ye iniyor. Fırtına arkası pencere o saatte açılıyor: dip karışık, su bulanık olacak.`,
+                    `Fırtına dalgası en çok ${tepe} m; ${bas} civarı ${basDalga} m'ye iniyor. Fırtına arkası pencere o saatte açılıyor: dip karışmış olacak, su da bulanık olabilir.`,
                 yatismaKapaniyor: (tepe, simdi) =>
                     `Dalga ${tepe} m'ye çıkmıştı, şimdi ${simdi} m. Fırtına arkası pencerenin son saatleri: su durulmaya başlıyor.`,
                 trakonyaMetin: (skor) =>
