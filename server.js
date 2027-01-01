@@ -9682,6 +9682,7 @@ app.get('/api/forecast', async (req, res) => {
                                     method: tavsiye(fish, 'rig', lang),
                                     lure: tavsiye(fish, 'lure', lang),
                                     rig: tavsiye(fish, 'rig', lang),
+                                    hook: tavsiye(fish, 'hook', lang),   // iğne numarası — yalnız gösterim (Balıkçılık İpuçları)
                                     note: getLoc(fish, 'note', lang),
                                     legalSize: boyMetni(fish, lang), reason: result.reason,
                                     activation: result.activeTriggers.join(", "),
@@ -10081,6 +10082,7 @@ app.get('/api/forecast', async (req, res) => {
                                 method: tavsiye(fish, 'rig', lang),
                                 lure: tavsiye(fish, 'lure', lang),
                                 rig: tavsiye(fish, 'rig', lang),
+                                hook: tavsiye(fish, 'hook', lang),   // iğne numarası — yalnız gösterim (Balıkçılık İpuçları)
                                 note: getLoc(fish, 'note', lang),
                                 legalSize: boyMetni(fish, lang), reason: result.reason,
                                 scoreDetails: result.scoreDetails
