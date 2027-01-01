@@ -83,7 +83,7 @@ const teknikAlanlar = {
     pressure: 1013, tide: 0.4, current: 0.22,
     swellHeight: 1.1, precipProb: 40,
     // Aynı değer hem anlıkta hem bugünün gününde gidiyor — ikisinde de kapanmalı.
-    thermoclineDepth: 18, currentDirection: 210, swellDirection: 190, swellPeriod: 6.2,
+    thermoclineDepth: 18, waterProfile: { z: [1, 20], t: [24, 17] }, currentDirection: 210, swellDirection: 190, swellPeriod: 6.2,
     chlorophyll: { value: 0.42, date: '2026-12-27', daysAgo: 1, stale: false }
 };
 
@@ -237,7 +237,7 @@ kontrol('instant: hiçbir alan silinmemiş', Object.keys(ham.instant).every(k =>
 kontrol('pressureSeries uzunluğu korunuyor', ins.pressureSeries.length === 7);
 kontrol('güvenlik uyarıları açık',
         ins.capeAlert === 'MODERATE' && ins.ripCurrentRisk.level === 'HIGH');
-for (const alan of ['chlorophyll', 'thermoclineDepth', 'currentDirection', 'swellDirection', 'swellPeriod']) {
+for (const alan of ['chlorophyll', 'thermoclineDepth', 'waterProfile', 'currentDirection', 'swellDirection', 'swellPeriod']) {
     kontrol(`forecast.${alan} kapalı (anlıkla aynı değer)`, gun[alan] === null,
             `değer=${JSON.stringify(gun[alan])}`);
 }

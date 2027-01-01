@@ -141,6 +141,19 @@ try {
     acilisLog('hata', 'Dip yapısı', 'dipyapisi.js yüklenemedi, KAPALI: ' + e.message);
 }
 
+// ── DENİZ PROFİLİ (derinliğe göre sıcaklık) — gerekçe denizprofili.js başında ─
+// Yalnız uygulamadaki Termoklin sahnesi için; PUANA GİRMEZ. Acil kapatma: DENIZ_PROFILI=kapali.
+let denizProfiliBul = () => null;
+try {
+    const _dp = require('./denizprofili');
+    denizProfiliBul = _dp.profilBul;
+    const _yukle = () => _dp.profilYukle((d, m) => (d === 'ok' ? console.log : console.warn)('[DENİZ-PROFİLİ] ' + m));
+    setTimeout(_yukle, 5000).unref();
+    setInterval(_yukle, 6 * 3600 * 1000).unref();
+} catch (e) {
+    acilisLog('hata', 'Deniz profili', 'denizprofili.js yüklenemedi, KAPALI: ' + e.message);
+}
+
 // [2026-09-26] PUANLAMAYA BAĞLANDI — TEMKİNLİ. Sahip: "aşırı puanlamayı önleyelim."
 // Tetik: dokunulan nokta bir yapıya ≤40 m VE EMODnet kara/yok/<3 m diyor.
 // Etki (YALNIZ PUANLAMA; yanıttaki depth/substrate ekrana aynen gider):
@@ -8466,7 +8479,7 @@ function applySanitization(data, isProUser, secenek) {
         'hasActiveFish',                   // var/yok bayrağı, sayı taşımaz
         'cloud', 'visibility', 'windGust'  // bulut/görüş/hamle bu turda dokunulmadı
     ]);
-    const GUN_VE_ANLIK_KAPALI = ['chlorophyll', 'thermoclineDepth', 'currentDirection',
+    const GUN_VE_ANLIK_KAPALI = ['chlorophyll', 'thermoclineDepth', 'waterProfile', 'currentDirection',
         'swellDirection', 'swellPeriod'];
     const kapat = (o, alanlar) => { for (const a of alanlar) if (a in o) o[a] = null; };
 
@@ -9745,6 +9758,7 @@ app.get('/api/forecast', async (req, res) => {
                 acclimTemp: tempShock.acclimTemp,
                 sstTrend: { trend: tempShock.trend, direction: tempShock.trendDirection },
                 thermoclineDepth,
+                waterProfile: isLand ? null : denizProfiliBul(lat, lon, targetDate, { dip: depthData.avg, yuzey: tempWater, bolge: regionName }),   // yalnız sahne; puana girmez
                 chlorophyll: chlorophyllData ? {
                     value: chlorophyllData.chlorophyll,
                     date: chlorophyllData.date,
@@ -10141,6 +10155,7 @@ app.get('/api/forecast', async (req, res) => {
                 tempShock: i_tempShock.shock ? i_tempShock : null,
                 acclimTemp: i_tempShock.acclimTemp,   // şok null'lansa da uyum korunmalı
                 thermoclineDepth: i_thermoclineDepth,
+                waterProfile: isLand ? null : denizProfiliBul(lat, lon, now, { dip: depthData.avg, yuzey: i_tempWater, bolge: regionName }),
                 moonlightIntensity: parseFloat(i_moonlightIntensity.toFixed(2)),
                 chlorophyll: chlorophyllData ? {
                     value: chlorophyllData.chlorophyll,
