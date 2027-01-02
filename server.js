@@ -12312,7 +12312,7 @@ async function fetchBathymetrySnap(lat, lon, durum = {}) {
 
 // OpenStreetMap'e göre denizde olan ama dalga modelinin kara saydığı nokta (kapalı körfez, liman) için
 // en yakın dalga verisi: { marine, km } · { hata: true } istek başarısız · { } yakında veri yok.
-// Adaylar 2-12 km'de, denizde, aynı denizde (getRegion) ve arada 300 m'den uzun kara olmadan.
+// Adaylar 1-12 km'de, denizde, aynı denizde (getRegion) ve arada 300 m'den uzun kara olmadan.
 // Önce hepsine TEK hafif istek (yalnız bugünün dalgası), sonra seçilene tam istek. Hangi noktada
 // veri olduğu model ızgarasına bağlı, değişmez → 30 gün saklanır.
 async function yakinDenizVerisi(lat, lon, pastDays) {
@@ -12320,14 +12320,19 @@ async function yakinDenizVerisi(lat, lon, pastDays) {
     const ck = `yakindeniz_v1_${la.toFixed(2)}_${lo.toFixed(2)}`;
     let sec = acikSuCache.get(ck);
     if (sec === undefined) {
-        const bolge = getRegion(la, lo), adaylar = [];
-        for (const km of [2, 4, 6, 8, 12]) {
-            for (let y = 0; y < 8; y++) {
-                const a = la + km / 111.32 * Math.cos(y * Math.PI / 4);
-                const b = lo + km / (111.32 * Math.cos(la * Math.PI / 180)) * Math.sin(y * Math.PI / 4);
-                if (denizMi(a, b) === true && getRegion(a, b) === bolge && aradakiKaraM(la, lo, a, b) <= 300)
-                    adaylar.push({ lat: a.toFixed(4), lon: b.toFixed(4), km });
-            }
+        // Dalga modelinin her hücresinden (1/24°) noktaya en yakın deniz yeri. Yalnız 8 yöne bakmak
+        // İzmit gibi dar körfezde hep karaya düşüyordu.
+        const bolge = getRegion(la, lo), yerler = [], hucreler = new Set(), adaylar = [];
+        for (let i = -12; i <= 12; i++) for (let j = -16; j <= 16; j++) {
+            const a = la + i * 0.01, b = lo + j * 0.01, km = haversineKm(la, lo, a, b);
+            if (km >= 1 && km <= 12 && denizMi(a, b) === true) yerler.push({ a, b, km });
+        }
+        yerler.sort((x, y) => x.km - y.km);
+        for (const { a, b, km } of yerler) {
+            const h = Math.round(a * 24) + '_' + Math.round(b * 24);
+            if (hucreler.has(h) || getRegion(a, b) !== bolge || aradakiKaraM(la, lo, a, b) > 300) continue;
+            hucreler.add(h);
+            adaylar.push({ lat: a.toFixed(4), lon: b.toFixed(4), km });
         }
         if (!adaylar.length) return {};
         const r = await queuedFetch(omKey(`https://${OM_MARINE_HOST}/v1/marine?latitude=${adaylar.map(x => x.lat).join(',')}&longitude=${adaylar.map(x => x.lon).join(',')}&hourly=wave_height&forecast_days=2&timezone=GMT`), 8000);

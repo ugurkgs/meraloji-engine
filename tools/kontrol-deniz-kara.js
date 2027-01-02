@@ -45,6 +45,7 @@ function kararKur(kok = KOK) {
             denizMi, aradakiKaraM, cache: kutu, acikSuCache: kutu, OM_MARINE_HOST: 'deniz', omKey: u => u,
             queuedFetch: denizIste, safeFetchJSON: denizIste, console: { log() { } }, logUser: 'x',
             getRegion: (a, b) => a > 41.2 ? 'KARADENİZ' : a > 40.2 && b > 26.5 ? 'MARMARA' : 'EGE',
+            haversineKm: (a, b, c, d) => Math.hypot((c - a) * 111.32, (d - b) * 111.32 * Math.cos(a * Math.PI / 180)),
             hazarDerinlik: () => undefined, i18n: () => ({ scan: { landError: 'kara' } }), lang: 'tr',
             fetchBathymetrySnap: async (a, b, d) => { sayac.derinlik++; const v = derinlik(+a, +b, true); if (v === 'HATA') { d.hata = 'zaman aşımı'; return null; } return v; },
         };
@@ -122,7 +123,8 @@ async function calis() {
 
     console.log('\nDalga verisi olmayan körfez');
     {
-        const korfez = servis((_a, o) => o < 29.87 ? 0.15 : null);
+        // Canlıda 2027-01-02'de görülen durum: körfezin ucundaki model hücreleri boş, batısı dolu.
+        const korfez = servis((_a, o) => Math.round(o * 24) / 24 < 29.86 ? 0.15 : null);
         let k = kur({ derinlik: () => -2.5, deniz: korfez });
         let r = await k.analiz(...IZMIT);
         bak('İzmit: deniz, dalga yakındaki denizden', !r.isLand && r.derinlik === 2.5 && r.marine.longitude < 29.87, r);
