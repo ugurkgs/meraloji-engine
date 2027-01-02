@@ -2454,7 +2454,8 @@ function golYanitiKur(f, lang) {
 // çağrıları gerçek kullanıcıların IP kotasını/limitini tüketmesin.
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, max: 100,
-    skip: (req) => req.ip === '127.0.0.1' || req.ip === '::1' || req.ip === '::ffff:127.0.0.1'
+    // Maket verisinin kendi sınırı var (/api/scan-relief): çizim, analiz hakkını tüketmesin.
+    skip: (req) => req.path === '/scan-relief' || req.ip === '127.0.0.1' || req.ip === '::1' || req.ip === '::ffff:127.0.0.1'
 });
 app.use('/api/', limiter);
 
@@ -12609,6 +12610,15 @@ function calcPointScoreFromWeather(lat, lon, weather, marine, bathyRaw, fishKey,
         console.log('[SCAN-SCORE] Error:', e.message);
         return null;
     }
+}
+
+// [2027-01-02] MERA TARAMA MAKETİ: seçilen alanın kara yüksekliği ve deniz dibi.
+// Yalnız çizim; puana ve taramaya girmez. Bkz. kabartma.js. Yüklenemezse uç 404 verir.
+try {
+    app.get('/api/scan-relief', rateLimit({ windowMs: 15 * 60 * 1000, max: 120 }),
+        require('./kabartma').kabartmaUcu({ NodeCache, hazarDerinlik, emodnetMi: isEmodnetArea }));
+} catch (e) {
+    console.error('[KABARTMA] yüklenemedi, maket dipsiz çizilecek:', e.message);
 }
 
 app.get('/api/scan', async (req, res) => {
