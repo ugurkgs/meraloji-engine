@@ -327,9 +327,9 @@ const SERVER_i18n = {
                 baslikYatisma: 'Fırtına sonrası yatışma',
                 yatismaSaat: (yarin, hhmm) => (yarin ? 'yarın ' : '') + hhmm,
                 yatismaAcik: (tepe, simdi, bitis) =>
-                    `Dalga ${tepe} m'ye çıkmıştı, şimdi ${simdi} m. Fırtına arkası pencere açık: dip karışık, su bulanık; kıyıya yakın beslenme artabilir. Pencere ${bitis} civarına kadar sürüyor.`,
+                    `Dalga ${tepe} m'ye çıkmıştı, şimdi ${simdi} m. Fırtına arkası pencere açık: dip karışmış, su bulanık olabilir; kıyıya yakın beslenme artabilir. Pencere ${bitis} civarına kadar sürüyor.`,
                 yatismaYakinda: (tepe, basDalga, bas) =>
-                    `Fırtına dalgası en çok ${tepe} m; ${bas} civarı ${basDalga} m'ye iniyor. Fırtına arkası pencere o saatte açılıyor: dip karışık, su bulanık olacak.`,
+                    `Fırtına dalgası en çok ${tepe} m; ${bas} civarı ${basDalga} m'ye iniyor. Fırtına arkası pencere o saatte açılıyor: dip karışmış olacak, su da bulanık olabilir.`,
                 yatismaKapaniyor: (tepe, simdi) =>
                     `Dalga ${tepe} m'ye çıkmıştı, şimdi ${simdi} m. Fırtına arkası pencerenin son saatleri: su durulmaya başlıyor.`,
                 trakonyaMetin: (skor) =>
@@ -4000,6 +4000,15 @@ function saatlikHavaOzeti(code, lang, rain, wind, olasilik) {
 // berraklık ve capeAlert analiz saatinin değerleriyle kalır. 1 mm altı gün analiz saatinin
 // kodunu korur, tek saatlik 0,1 mm günü "yağmurlu" yapmasın. Fırtına kodu varsa o, yoksa en
 // yağışlı saatin kodu; o saatte kod yağış içermiyorsa (ölçüldü: yağışlı saatlerin %17'si) 61.
+// [2027-01-02] Vaat içermeyen not ("av için ideal koşullar" kalktı; 75 puanda da çıkıyordu).
+const BASKIN_TUR_NOTU = {
+    tr: '⭐ Bir tür öne çıkıyor: koşullar ona buradaki diğer türlerden daha uygun.',
+    en: '⭐ One species stands out: conditions suit it better than the others here.',
+    es: '⭐ Una especie destaca: las condiciones le convienen más que a las demás de la zona.',
+    el: '⭐ Ένα είδος ξεχωρίζει: οι συνθήκες του ταιριάζουν περισσότερο από τα άλλα είδη εδώ.'
+};
+const baskinTurNotu = (lang) => BASKIN_TUR_NOTU[lang] || BASKIN_TUR_NOTU.en;
+
 function gunlukYagisOzeti(hourly, baslangic, saatKodu, saatOlasiligi) {
     let toplam = 0, tepe = 0, tepeKod = null, firtina = null, olasilik = saatOlasiligi;
     for (let i = baslangic; i < baslangic + 24; i++) {
@@ -8111,7 +8120,7 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
     // yok — cam deniz yalnızca bir tercih uyumsuzluğudur, güvenlik sorunu değil. Bu blok
     // bilinçli olarak korundu; "tutarlılık" adına kaldırılmamalı.
     if (wave > 1 && wave <= 1.5) rawScore *= dalgaCarpani(wave);
-    if (wave > 2.5) { rawScore *= dalgaCarpani(wave); penalties.push(i18n(lang).penalties.dangerWave); activeTriggers = [i18n(lang).penalties.dangerWaveTrigger]; }
+    if (wave > 3.0) { rawScore *= dalgaCarpani(wave); penalties.push(i18n(lang).penalties.dangerWave); activeTriggers = [i18n(lang).penalties.dangerWaveTrigger]; }
     else if (wave > 2.0) { rawScore *= dalgaCarpani(wave); penalties.push(i18n(lang).reasons.highWave); activeTriggers.push(i18n(lang).triggers.highWave); }
     else if (wave > 1.5) { rawScore *= dalgaCarpani(wave); penalties.push(i18n(lang).penalties.wavyWater); }
 
@@ -8122,8 +8131,9 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
     else if (windSpeed > 25) penalties.push(i18n(lang).penalties.windy);
 
     rawScore *= yagisCarpani(rain);
-    if (rain > 10) penalties.push(i18n(lang).penalties.heavyRain);
-    else if (rain > 5) penalties.push(i18n(lang).penalties.rainy);
+    // Adlar simülasyonla aynı (2,5 / 7,5 mm/sa); 2 mm'lik alt sınır ve çarpan değişmedi.
+    if (rain > 7.5) penalties.push(i18n(lang).penalties.heavyRain);
+    else if (rain > 2.5) penalties.push(i18n(lang).penalties.rainy);
     else if (rain > 2) penalties.push(i18n(lang).penalties.lightRain);
 
     // DİP BALIKLARI KIYI CEZASI — Artık derinlik tabanlı (DIP_DERIN sabit ceza kaldırıldı)
@@ -8227,9 +8237,12 @@ function calculateFishScore(fish, key, params, lang = 'tr') {
     // her iki durumda da 99'un altındadır, yani cap hiçbir girdide bağlamıyordu.
 
     let reason = "";
-    if (finalScore < 25) reason = activeTriggers.length > 0 ? activeTriggers[0] : i18n(lang).score.badConditions;
+    // [2027-01-02] Söz uygulamadaki sınıflarla (40/60/80) aynı; düşük puana olumlu bir tetikleyici
+    // ("Temiz Su") yazılmaz. Uyarılar (fırtına, tehlikeli dalga) puandan bağımsız öne geçer.
+    if (activeTriggers.length > 0 && activeTriggers[0].startsWith('⚠️')) reason = activeTriggers[0];
+    else if (finalScore < 25) reason = i18n(lang).score.badConditions;
     else if (finalScore < 40) reason = i18n(lang).score.lowActivity;
-    else if (finalScore >= 65) reason = activeTriggers.length > 0 ? activeTriggers[0] : i18n(lang).score.goodConditions;
+    else if (finalScore >= 60) reason = activeTriggers.length > 0 ? activeTriggers[0] : i18n(lang).score.goodConditions;
     else reason = i18n(lang).score.moderateActivity;
 
     return { finalScore, activeTriggers, reason, scoreDetails };
@@ -9746,7 +9759,7 @@ app.get('/api/forecast', async (req, res) => {
 
             if (isDominant && tacticKey === "TACTIC_SAFE") {
                 tacticKey = "TACTIC_DOMINANT";
-                tacticData = { dominantNote: i18n(lang).tactic.dominantNote };
+                tacticData = { dominantNote: baskinTurNotu(lang) };
             }
 
             // [YENİ] Çeken akıntı (rip current) risk tahmini — DÖNGÜ SCOPE'unda (isLand
@@ -10123,7 +10136,7 @@ app.get('/api/forecast', async (req, res) => {
 
             if (i_isDominant && instantTacticKey === "TACTIC_SAFE") {
                 instantTacticKey = "TACTIC_DOMINANT";
-                instantTacticData = { dominantNote: i18n(lang).tactic.dominantNote };
+                instantTacticData = { dominantNote: baskinTurNotu(lang) };
             }
 
             instantData = {
