@@ -115,6 +115,23 @@ try {
     acilisLog('uyari', 'Kıyı çizgisi', 'kiyicizgisi.js yüklenemedi: ' + e.message);
 }
 
+// ── DENİZ Mİ, KARA MI (OpenStreetMap kıyısı) — gerekçe denizkara.js başında ──
+// Yalnız "burası deniz" bilgisi kullanılır: kıyıdaki deniz noktası, kaba derinlik haritası ya da
+// yanıt vermeyen dış servis yüzünden "kara" çıkmasın. null ve kara → eski kural aynen.
+// Acil kapatma: Render ortam değişkeni DENIZ_KARA=kapali.
+let denizMi = () => null, aradakiKaraM = () => 0;
+try {
+    const _dk = require('./denizkara');
+    ({ denizMi, aradakiKaraM } = _dk);
+    const _d = _dk.durum();
+    acilisLog(_d.hazir ? 'ok' : 'uyari', 'Deniz/kara sınırı', _d.hazir ? 'yüklendi' : 'kapalı, eski kural: ' + _d.hata);
+} catch (e) {
+    acilisLog('uyari', 'Deniz/kara sınırı', 'denizkara.js yüklenemedi: ' + e.message);
+}
+// Kıyıda derinliği bulunamayan deniz noktası: ekranda derinlik boş kalır, PUAN sığ su (1 m) gibi
+// hesaplanır. Boş derinlik puanda "her derinlik uygun" demek; kıyıda orkinos, kolyoz öne çıkıyordu.
+const KIYI_SIG_DERINLIK = 1;
+
 // ── YEREL BALIK ADLARI (Fas) — gerekçe yereladlar.js başında ────────────────
 // Acil kapatma: Render ortam değişkeni YEREL_ADLAR=kapali → yalnız bilimsel ad görünür.
 let yerelAdEkle = (data) => data;
@@ -3045,8 +3062,10 @@ function periyotCarpani(sn, dalga, derinDip) {
  * yeniden hesaplanır; ham hava/deniz verisi aynı hücrede önbellekte olduğu için ucuzdur.
  * @param {object} kayit  önbellekteki ham yanıt
  * @param {number|null} ham  tıklanan noktanın batimetrisi (negatif = deniz, null = bilinmiyor)
+ * @param {boolean|null} deniz  OpenStreetMap kıyısına göre nokta denizde mi (bkz. denizMi)
  */
-function hucreKaydiGecerli(kayit, ham) {
+function hucreKaydiGecerli(kayit, ham, deniz = null) {
+    if (kayit.isLand && deniz === true) return false;             // karaya dokunanın kaydı denize gitmez
     if (typeof ham !== 'number' || !isFinite(ham)) return true;   // ölçüm yok → kayıt kullanılır
     if (ham >= 0) return true;                                    // kara: kaydırma sonucu hücrece paylaşılır
     if (kayit.isLand) return kayit.landReason !== 'CERTAIN_LAND'; // kara kaydı, deniz noktası
@@ -8897,13 +8916,13 @@ app.get('/api/forecast', async (req, res) => {
         // okunur (nokta başına önbellekli; Hazar ve Avrupa dışı da doğru kaynaktan gelir).
         if (cachedData) {
             const tazeHam = await fetchBathymetry(lat, lon, 4500).catch(() => null);
-            if (hucreKaydiGecerli(cachedData, tazeHam) && hucreDipiAyni(cachedData, lat, lon, tazeHam)) {
+            if (hucreKaydiGecerli(cachedData, tazeHam, denizMi(lat, lon)) && hucreDipiAyni(cachedData, lat, lon, tazeHam)) {
                 if (!cachedData.isLand && cachedData.depth && typeof tazeHam === 'number' && tazeHam < 0) {
                     return res.json(_gonder({ ...cachedData, depth: { ...cachedData.depth, avg: Math.abs(tazeHam) } }));
                 }
                 return res.json(_gonder(cachedData));
             }
-            console.log(`[HÜCRE] [${logUser}] derinlik ya da dip farklı (kayıt ${cachedData.depth?.avg ?? 'yok'} m ${cachedData.substrate || '-'}, nokta ${Math.abs(tazeHam).toFixed(1)} m) → yeniden hesaplanıyor`);
+            console.log(`[HÜCRE] [${logUser}] derinlik ya da dip farklı (kayıt ${cachedData.depth?.avg ?? 'yok'} m ${cachedData.substrate || '-'}, nokta ${typeof tazeHam === 'number' ? Math.abs(tazeHam).toFixed(1) : 'yok'} m) → yeniden hesaplanıyor`);
         }
 
         // ── OFFLİNE KONUM ANALİZİ ─────────────────────────────────────────
@@ -9153,6 +9172,19 @@ app.get('/api/forecast', async (req, res) => {
             }
         }
 
+        // OpenStreetMap'e göre deniz ama dalga modeli burayı kara sayıyor (kapalı körfez, liman):
+        // en yakın dalga verisi alınır. Uzaklığı yanıttaki gridDistanceKm'de görünür.
+        const osmDeniz = denizMi(lat, lon) === true;
+        if (isLand && osmDeniz && !karaGeciciNeden) {
+            const _y = await yakinDenizVerisi(lat, lon, 7);
+            if (_y.marine) {
+                console.log(`[OSM-DENİZ] [${logUser}] dalga verisi ${_y.km.toFixed(1)} km ötedeki denizden alındı`);
+                marine = _y.marine;
+                isLand = false;
+                landReason = '';
+            } else if (_y.hata) karaGeciciNeden = 'yakındaki denizin verisi alınamadı';
+        }
+
         // Batimetri ile hassas kara tespiti
         // bathymetryRaw: negatif = deniz tabanı (derinlik), pozitif = kara (yükseklik), null = belirsiz
         // Çok sığ eşiği: 0.5m ve altı = kara veya sığ uyarısı
@@ -9210,7 +9242,7 @@ app.get('/api/forecast', async (req, res) => {
                 // paylaşımı eskisiyle aynı: önceden de hücrenin ilk yanıtı herkese gidiyordu.
                 const _snapKey = `snap_v1_${gLat}_${gLon}`;
                 const _snapHit = cache.get(_snapKey);
-                const _snapDurum = {};
+                const _snapDurum = { erkenBirak: osmDeniz };
                 const snap = _snapHit ? _snapHit.snap : await findNearestSeaPoint(lat, lon, _snapDurum);
                 if (snap) {
                     // Snap noktasının marine verisini çek — past_days=7 (tempShock için)
@@ -9236,6 +9268,15 @@ app.get('/api/forecast', async (req, res) => {
                             snapLon: parseFloat(snap.lon)
                         };
                         console.log(`[SNAP] [${logUser}] ✅ Kıyı→Deniz: ${snap.distanceM}m açık (${snap.lat},${snap.lon}), derinlik: ${Math.abs(snap.depthRaw).toFixed(1)}m`);
+                    } else if (osmDeniz) {
+                        // Derinlik bulundu, yalnız o noktanın dalgası gelmedi: dokunulan noktanın kendi deniz verisi kalır.
+                        const _d = Math.abs(snap.depthRaw);
+                        depthData = { avg: _d, min: _d, max: _d };
+                        isLand = false;
+                        landReason = '';
+                        elevationM = null;
+                        snapInfo = { distanceM: snap.distanceM, snapLat: parseFloat(snap.lat), snapLon: parseFloat(snap.lon) };
+                        console.log(`[SNAP] [${logUser}] ✅ derinlik ${snap.distanceM}m açıktan, deniz verisi noktanın kendisinden`);
                     } else {
                         console.log(`[SNAP] [${logUser}] ⚠️ Snap noktası (${snap.lat},${snap.lon}) için marine verisi alınamadı`);
                         if (!snapMarine || snapMarine.error) karaGeciciNeden = 'kaydırılan noktanın deniz verisi alınamadı';
@@ -9250,11 +9291,23 @@ app.get('/api/forecast', async (req, res) => {
                 karaGeciciNeden = 'kaydırma hatası';
             }
         }
+        // Kaydırma sonuç vermedi ama OpenStreetMap'e göre nokta denizde: kara denmez. Derinlik
+        // haritasındaki pozitif değer derinlik DEĞİL → ekranda boş kalır, puan sığ su sayar.
+        // karaGeciciNeden duruyorsa sonuç saklanmaz; sonraki istek derinliği yeniden arar.
+        let osmSig = false;
+        if (isLand && landReason === 'CERTAIN_LAND' && osmDeniz) {
+            console.log(`[OSM-DENİZ] [${logUser}] (${(+lat).toFixed(2)},${(+lon).toFixed(2)}) derinlik bulunamadı, deniz sayıldı${karaGeciciNeden ? ' — ' + karaGeciciNeden : ''}`);
+            osmSig = true;
+            isLand = false;
+            landReason = '';
+            elevationM = null;
+            depthData = { avg: null, min: null, max: null };
+        }
         // ─────────────────────────────────────────────────────────────────────
 
         // ── DİP YAPISI: derinlik ve kıyı kaydırması kesinleştikten sonra, yerel veriden ──
         if (dipKutuda(lat, lon)) {
-            const _dd = depthData.avg;
+            const _dd = osmSig ? KIYI_SIG_DERINLIK : depthData.avg;
             substrateData = isLand ? null
                 : (snapInfo && _dd > 20) ? dipBul(snapInfo.snapLat, snapInfo.snapLon, _dd)
                     : dipBul(lat, lon, _dd);
@@ -9606,7 +9659,7 @@ app.get('/api/forecast', async (req, res) => {
                     moonPhase: moon.phase,
                     lat: parseFloat(lat),
                     lon: parseFloat(lon),
-                    depthAvg: kiyiYapiPuanDerinligi(kiyiDuz, depthData.avg),
+                    depthAvg: kiyiYapiPuanDerinligi(kiyiDuz, osmSig ? KIYI_SIG_DERINLIK : depthData.avg),
                     salinity,
                     hour: correctedClickHour,
                     cloudCover: cloud,
@@ -9965,7 +10018,7 @@ app.get('/api/forecast', async (req, res) => {
                 targetDate: instantDate, isInstant: true, currentSpeed: i_current,
                 pressureTrend: i_pressureTrend, moonPhase: i_moon.phase,
                 lat: parseFloat(lat), lon: parseFloat(lon),
-                depthAvg: kiyiYapiPuanDerinligi(kiyiDuz, depthData.avg),
+                depthAvg: kiyiYapiPuanDerinligi(kiyiDuz, osmSig ? KIYI_SIG_DERINLIK : depthData.avg),
                 salinity,
                 hour: correctedClickHour,
                 cloudCover: i_cloud,
@@ -10557,7 +10610,7 @@ app.get('/api/forecast', async (req, res) => {
             isPro: true              // Ham veri her zaman "Tam/Açık" veridir.
         };
 
-        if (isLand && karaGeciciNeden) {
+        if (karaGeciciNeden) {   // kara ya da derinliği bulunamamış deniz: geçici sonuç
             console.log(`[KARA] (${(+lat).toFixed(2)},${(+lon).toFixed(2)}) sonuç saklanmadı — ${karaGeciciNeden}`);
         } else {
             cache.set(cacheKey, rawResponseData);
@@ -10868,6 +10921,12 @@ app.get('/api/fish-search', async (req, res) => {
             isLand = true;
             landReason = i18n(lang).scan.landError;
         }
+        // [OSM-DENİZ] /api/forecast ile aynı kural.
+        const osmDeniz = denizMi(latF, lonF) === true;
+        if (isLand && osmDeniz && marine.hourly?.wave_height) {
+            const _y = await yakinDenizVerisi(latF, lonF, 1);
+            if (_y.marine) { marine = _y.marine; isLand = false; landReason = ''; }
+        }
 
         if (!isLand && bathymetryRaw !== null) {
             if (bathymetryRaw > 0) {
@@ -10880,7 +10939,7 @@ app.get('/api/fish-search', async (req, res) => {
         let snapInfo = null;
         if (isLand && landReason === 'CERTAIN_LAND') {
             try {
-                const snap = await findNearestSeaPoint(latF, lonF);
+                const snap = await findNearestSeaPoint(latF, lonF, { erkenBirak: osmDeniz });
                 if (snap) {
                     const snapMarineUrl = omKey(`https://${OM_MARINE_HOST}/v1/marine?latitude=${snap.lat}&longitude=${snap.lon}&daily=wave_height_max&hourly=sea_level_height_msl,wave_height,wave_period,wave_direction,wind_wave_height,swell_wave_height,swell_wave_period,swell_wave_direction,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&past_days=1&timezone=auto`);
                     const snapMarine = await safeFetchJSON(snapMarineUrl, 10000);
@@ -10892,11 +10951,23 @@ app.get('/api/fish-search', async (req, res) => {
                         landReason = '';
                         snapInfo = { distanceM: snap.distanceM, snapLat: parseFloat(snap.lat), snapLon: parseFloat(snap.lon) };
                         console.log(`[SNAP/search] ✅ ${snap.distanceM}m açık (${snap.lat},${snap.lon})`);
+                    } else if (osmDeniz) {
+                        depthAvg = Math.abs(snap.depthRaw);
+                        isLand = false;
+                        landReason = '';
+                        snapInfo = { distanceM: snap.distanceM, snapLat: parseFloat(snap.lat), snapLon: parseFloat(snap.lon) };
                     }
                 }
             } catch (snapErr) {
                 console.log(`[SNAP/search] Hata (non-critical): ${snapErr.message}`);
             }
+        }
+        let osmSig = false;
+        if (isLand && landReason === 'CERTAIN_LAND' && osmDeniz) {
+            osmSig = true;
+            isLand = false;
+            landReason = '';
+            depthAvg = null;
         }
         // ─────────────────────────────────────────────────────────────────────
 
@@ -10965,7 +11036,7 @@ app.get('/api/fish-search', async (req, res) => {
         const substrateData = !dipKutuda(latF, lonF) ? await fetchSubstrate(latF, lonF).catch(() => null)
             : isLand ? null
                 : (snapInfo && depthAvg > 20) ? dipBul(snapInfo.snapLat, snapInfo.snapLon, depthAvg)
-                    : dipBul(latF, lonF, depthAvg);
+                    : dipBul(latF, lonF, osmSig ? KIYI_SIG_DERINLIK : depthAvg);
 
         const s_tide = SunCalc.getMoonPosition(now, parseFloat(latF), parseFloat(lonF));
         const s_tideAmplitude = 1.0 + Math.abs(Math.cos(moon.phase * Math.PI * 2)) * 0.5;
@@ -10981,7 +11052,7 @@ app.get('/api/fish-search', async (req, res) => {
             timeMode, solunar, region: regionName, targetDate: now, isInstant: true,
             currentSpeed: currentEst, pressureTrend, moonPhase: moon.phase,
             lat: parseFloat(latF), lon: parseFloat(lonF),
-            depthAvg: kiyiYapiPuanDerinligi(kiyiDuzFS, depthAvg),
+            depthAvg: kiyiYapiPuanDerinligi(kiyiDuzFS, osmSig ? KIYI_SIG_DERINLIK : depthAvg),
             salinity,
             hour: clickHour, // fish-search: already corrected above
             cloudCover: cloud,
@@ -12239,6 +12310,39 @@ async function fetchBathymetrySnap(lat, lon, durum = {}) {
 // İlk bulunan ≥1m derin noktayı döner.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// OpenStreetMap'e göre denizde olan ama dalga modelinin kara saydığı nokta (kapalı körfez, liman) için
+// en yakın dalga verisi: { marine, km } · { hata: true } istek başarısız · { } yakında veri yok.
+// Adaylar 2-12 km'de, denizde, aynı denizde (getRegion) ve arada 300 m'den uzun kara olmadan.
+// Önce hepsine TEK hafif istek (yalnız bugünün dalgası), sonra seçilene tam istek. Hangi noktada
+// veri olduğu model ızgarasına bağlı, değişmez → 30 gün saklanır.
+async function yakinDenizVerisi(lat, lon, pastDays) {
+    const la = parseFloat(lat), lo = parseFloat(lon);
+    const ck = `yakindeniz_v1_${la.toFixed(2)}_${lo.toFixed(2)}`;
+    let sec = acikSuCache.get(ck);
+    if (sec === undefined) {
+        const bolge = getRegion(la, lo), adaylar = [];
+        for (const km of [2, 4, 6, 8, 12]) {
+            for (let y = 0; y < 8; y++) {
+                const a = la + km / 111.32 * Math.cos(y * Math.PI / 4);
+                const b = lo + km / (111.32 * Math.cos(la * Math.PI / 180)) * Math.sin(y * Math.PI / 4);
+                if (denizMi(a, b) === true && getRegion(a, b) === bolge && aradakiKaraM(la, lo, a, b) <= 300)
+                    adaylar.push({ lat: a.toFixed(4), lon: b.toFixed(4), km });
+            }
+        }
+        if (!adaylar.length) return {};
+        const r = await queuedFetch(omKey(`https://${OM_MARINE_HOST}/v1/marine?latitude=${adaylar.map(x => x.lat).join(',')}&longitude=${adaylar.map(x => x.lon).join(',')}&hourly=wave_height&forecast_days=2&timezone=GMT`), 8000);
+        const liste = Array.isArray(r) ? r : r && !r.error ? [r] : null;
+        if (!liste || liste.length !== adaylar.length) return { hata: true };
+        const i = liste.findIndex(x => x?.hourly?.wave_height?.some(v => v > 0));
+        sec = i < 0 ? null : adaylar[i];
+        // "Yok" kısa saklanır: o günün denizi dümdüz olabilir.
+        acikSuCache.set(ck, sec, sec ? 2592000 : 10800);
+    }
+    if (!sec) return {};
+    const m = await queuedFetch(omKey(`https://${OM_MARINE_HOST}/v1/marine?latitude=${sec.lat}&longitude=${sec.lon}&daily=wave_height_max&hourly=sea_level_height_msl,wave_height,wave_period,wave_direction,wind_wave_height,swell_wave_height,swell_wave_period,swell_wave_direction,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&past_days=${pastDays}&timezone=auto`), 10000);
+    return m && !m.error && m.hourly?.wave_height ? { marine: m, km: sec.km } : { hata: true };
+}
+
 // `durum` verilirse aramadaki bağlantı hatası durum.hata'ya yazılır: null sonuç o zaman
 // "yakında deniz yok" değil "bakılamadı" demektir.
 async function findNearestSeaPoint(lat, lon, durum = {}) {
@@ -12319,6 +12423,10 @@ async function findNearestSeaPoint(lat, lon, durum = {}) {
                 return { ...c, bathyRaw: raw };
             })
         );
+
+        // Derinlik servisi hiç yanıt vermiyorsa kalan halkalar da 4'er saniye bekletir. Nokta zaten
+        // deniz sayılacaksa (erkenBirak) kullanıcı bunu beklemesin.
+        if (durum.erkenBirak && durum.hata && results.every(r => r.bathyRaw === null)) return null;
 
         // ≥0.1m derin deniz noktaları (bathyRaw < -0.1) — Sığ su avcıları (Mırmır vb.) için hassaslaştırıldı
         const seaPoints = results.filter(r => r.bathyRaw !== null && r.bathyRaw < -0.1);
