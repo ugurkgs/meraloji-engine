@@ -2586,16 +2586,26 @@ async function _chlKumedenCek(kume, lat, lon, timeoutMs) {
 // ürünün kutusundaysa ama değer çıkmazsa (ör. Saros/Kuzey Ege sınırı) diğer
 // ürün de denenir.
 //
-// ⚠ BU KATMAN SÜRÜMÜNÜN EMEKLİLİK TARİHİ 2027-01-12 (WMTS capabilities,
-// admp_retired_date). Sonrası yeni sürüm kimliği gerekecek; o gün bu kaynak
-// sessizce null döner ve NOAA'ya (varsa) düşülür. Takvimde hatırlatma var.
+// [2027-01-02] SÜRÜM GEÇİŞİ: 202207 katmanı 2027-01-12 13:00 UTC'de emekli oluyor
+// (Copernicus STAC kataloğu, admp_retired_date). Yerine aynı ürünün 202611 sürümü
+// geldi (24 Kas 2026'da yayınlandı, emeklilik tarihi yok; ızgara, kutu, birim ve
+// CHL adı aynı). GECIS_ANI'na kadar eski sürüm sorulur, o boş dönerse yenisi
+// denenir (erken kapanırsa veri kesilmesin); sonrasında yalnız yenisi sorulur.
+// Geçiş, kapanıştan 13 saat önce (12 Oca 00:00 UTC = TSİ 03:00) yapılır.
+// Ölçüldü (16 kıyı noktası, 8 gün): yeni/eski oranı ortanca Akdeniz-Ege 1,27,
+// Karadeniz-Marmara 0,93.
 // ═══════════════════════════════════════════════════════════════════════════
 const CMEMS_CHL = [
     { ad: 'CMEMS-BLK', kutu: [26.507, 40.005, 41.993, 47.995],
-      katman: 'OCEANCOLOUR_BLK_BGC_L4_NRT_009_152/cmems_obs-oc_blk_bgc-plankton_nrt_l4-gapfree-multi-1km_P1D_202207/CHL' },
+      veri: 'OCEANCOLOUR_BLK_BGC_L4_NRT_009_152/cmems_obs-oc_blk_bgc-plankton_nrt_l4-gapfree-multi-1km_P1D' },
     { ad: 'CMEMS-MED', kutu: [-5.994, 30.005, 36.494, 45.995],
-      katman: 'OCEANCOLOUR_MED_BGC_L4_NRT_009_142/cmems_obs-oc_med_bgc-plankton_nrt_l4-gapfree-multi-1km_P1D_202207/CHL' },
+      veri: 'OCEANCOLOUR_MED_BGC_L4_NRT_009_142/cmems_obs-oc_med_bgc-plankton_nrt_l4-gapfree-multi-1km_P1D' },
 ];
+const CMEMS_CHL_GECIS_ANI = Date.parse('2027-01-12T00:00:00Z');
+/** O an sorulacak sürümler, öncelik sırasıyla. */
+function _cmemsChlSurumler(simdi = Date.now()) {
+    return simdi >= CMEMS_CHL_GECIS_ANI ? ['202611'] : ['202207', '202611'];
+}
 const CMEMS_ZOOM = 12;   // EPSG:3857 karo seviyesi — piksel ~30 m, 1 km ürün için fazlasıyla ince
 
 /** WMTS karo + karo içi piksel (EPSG:3857). */
@@ -2634,7 +2644,8 @@ async function _chlCmemsCek(lat, lon, timeoutMs) {
     for (const dy of [-1, 0, 1]) for (const dx of [-1, 0, 1]) izgara.push([la + dy * ADIM, lo + dx * ADIM]);
 
     // L4 genelde 1 gün gecikmeli; dünden başla, en çok 3 gün geriye bak.
-    for (const u of urunler) {
+    const kaynaklar = _cmemsChlSurumler().flatMap(s => urunler.map(u => ({ ad: u.ad, katman: `${u.veri}_${s}/CHL` })));
+    for (const u of kaynaklar) {
         for (let g = 1; g <= 3; g++) {
             const kalan = bitis - Date.now();
             if (kalan < 250) return null;
