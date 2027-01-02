@@ -16,6 +16,7 @@ const rateLimit = require('express-rate-limit');
 const NodeCache = require('node-cache');
 const cron = require('node-cron'); // BİLDİRİMLER İÇİN EKLENDİ
 const fetch = globalThis.fetch || require('node-fetch');
+const { akisKur, klorofilOlayi } = require('./akis');   // ?akis=1: kaynaklar geldikçe olay (bekleme ekranı)
 
 // ── SPECIES_DB — Dairesel bağımlılığa karşı güvenli yükleme ──────────────────
 // species.js başlangıçta server.js'e (dolaylı) bağımlı olabilir.
@@ -9028,20 +9029,22 @@ app.get('/api/forecast', async (req, res) => {
         const _hamHava = cache.get(`raw_weather_${gLat}_${gLon}`);
         const _hamHavaBugunun = !!_hamHava && findTodayIndex(_hamHava.hourly?.time, _hamHava.utc_offset_seconds) === 24;
 
+        // ?akis=1 yoksa izle() sözü olduğu gibi geri verir. Klorofil PRO değeridir: ücretsiz istemciye olayı da gitmez.
+        const izle = akisKur(req, res);
         let [weather, marine, bathymetryRaw, chlorophyllDataPre, sstSatPre, substrateData, modelYayilim] = await Promise.all([
-            _hamHavaBugunun
+            izle('hava', _hamHavaBugunun
                 ? Promise.resolve(_hamHava)
-                : deduplicatedFetch(`w_${gLat}_${gLon}`, () => queuedFetch(weatherUrl)),
-            cache.get(`raw_marine_${gLat}_${gLon}`)
+                : deduplicatedFetch(`w_${gLat}_${gLon}`, () => queuedFetch(weatherUrl))),
+            izle('deniz', cache.get(`raw_marine_${gLat}_${gLon}`)
                 ? Promise.resolve(cache.get(`raw_marine_${gLat}_${gLon}`))
-                : deduplicatedFetch(`m_${gLat}_${gLon}`, () => queuedFetch(marineUrl)),
-            skipBathymetry ? Promise.resolve(null) : fetchBathymetry(lat, lon, 4500).catch(() => null),
-            chlFromCache ? Promise.resolve(chlFromCache)
+                : deduplicatedFetch(`m_${gLat}_${gLon}`, () => queuedFetch(marineUrl))),
+            izle('derinlik', skipBathymetry ? Promise.resolve(null) : fetchBathymetry(lat, lon, 4500).catch(() => null)),
+            izle('klorofil', chlFromCache ? Promise.resolve(chlFromCache)
                 : cache.get(`plankton_yok_${gLat}_${gLon}`) ? Promise.resolve(null)   // [2026-12-28] bkz. aşağı
-                : fetchChlorophyll(lat, lon).catch(() => null),
+                : fetchChlorophyll(lat, lon).catch(() => null), d => klorofilOlayi(d, isProUser)),
             fetchSatelliteSST(lat, lon, logUser).catch(() => null),
             fetchSubstrate(lat, lon, false, logUser).catch(() => null),
-            fetchModelYayilimi(parseFloat(lat), parseFloat(lon)).catch(() => null)   // [2026-10-25] tahmin güveni
+            izle('modeller', fetchModelYayilimi(parseFloat(lat), parseFloat(lon)).catch(() => null))   // [2026-10-25] tahmin güveni
         ]);
 
         // Fallback: gelişmiş URL başarısızsa basit URL dene
