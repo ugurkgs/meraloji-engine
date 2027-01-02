@@ -51,7 +51,7 @@ const SPECIES_DB = {
         // Baş-başa dalga: dalga kıyıya tam dik vurunca dip karışır — aynı mekanizmanın
         // geliş açısına göre incelenmiş hâli. surfBonus ile birlikte tetiklenebilir.
         headOnWaveBonus: { waveMin: 0.5, alignMin: 0.85, maxBonus: 1.5 },
-        note: "Dalgalı ve köpüklü suyu sever ancak durgun sularda da av verir. Gürültüden kaçının. Vicdani limit 40 cm.", noteEn: "Prefers foamy water but also caught in calm seas. Avoid noise. Ethical limit 40cm.", noteEl: "Prefers foamy water but also caught in calm seas. Avoid noise. Ethical limit 40cm.", noteEs: "Prefiere foamy water but also caught in calm seas. Evitar noise. Ethical limit 40cm."
+        note: "Dalgalı ve köpüklü suyu sever ancak durgun sularda da av verir. Gürültüden kaçının. Vicdani limit 40 cm.", noteEn: "Prefers foamy water but also caught in calm seas. Avoid noise. Ethical limit 40cm.", noteEl: "Προτιμά νερό με κύμα και αφρό, αλλά πιάνεται και με μπουνάτσα. Αποφύγετε τον θόρυβο. Ηθικό όριο 40 εκ.", noteEs: "Prefiere el agua movida y con espuma, pero también se pesca con mar en calma. Evite el ruido. Límite ético: 40 cm."
     },
     "lufer": {
         name: "Lüfer/Kofana", nameEn: "Bluefish", nameEl: "Γοφάρι", nameEs: "Anjova", icon: "🦈", scientificName: "Pomatomus saltatrix",
@@ -119,7 +119,7 @@ const SPECIES_DB = {
         },
         legalSize: "35 cm", legalSizeEn: "35 cm", legalSizeEs: "35 cm", legalSizeEl: "35 εκ.",
         note: "Zifiri karanlıkta avlanır. Fosforlu şamandıra şart.",
-        noteEn: "Hunts in pitch black darkness. Luminous float is essential.", noteEl: "Hunts in pitch black darkness. Luminous float is essential.", noteEs: "Se pesca en plena oscuridad. Hace falta una boya luminosa."
+        noteEn: "Hunts in pitch black darkness. Luminous float is essential.", noteEl: "Ψαρεύεται σε απόλυτο σκοτάδι. Ο φωσφορίζων φελλός είναι απαραίτητος.", noteEs: "Se pesca en plena oscuridad. Hace falta una boya luminosa."
     },
     "ustura_baligi": {
         name: "Fare Balığı/Ustura Balığı",
@@ -158,7 +158,7 @@ const SPECIES_DB = {
         },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Sadece gündüz av verir; gece kuma gömülür. Çok keskin dişleri vardır, misinayı kesebilir. Eti lezzetlidir. Kışın 150 m derinliğe kadar inebilir.",
-        noteEn: "Diurnal species; buries in sand at night. Sharp teeth can cut lines. Delicious meat. Can descend to 150m in winter.", noteEl: "Diurnal species; buries in sand at night. Sharp teeth can cut lines. Delicious meat. Can descend to 150m in winter.", noteEs: "Solo pica de día; de noche se entierra en la arena. Sus dientes afilados pueden cortar el sedal. Carne sabrosa. En invierno baja hasta 150 m."
+        noteEn: "Diurnal species; buries in sand at night. Sharp teeth can cut lines. Delicious meat. Can descend to 150m in winter.", noteEl: "Πιάνεται μόνο την ημέρα· τη νύχτα θάβεται στην άμμο. Έχει πολύ κοφτερά δόντια που κόβουν την πετονιά. Νόστιμο κρέας. Τον χειμώνα κατεβαίνει έως τα 150 μ.", noteEs: "Solo pica de día; de noche se entierra en la arena. Sus dientes afilados pueden cortar el sedal. Carne sabrosa. En invierno baja hasta 150 m."
     },
     "minekop": {
         name: "Minekop (Kötek)",
@@ -192,7 +192,7 @@ const SPECIES_DB = {
         },
         legalSize: "45 cm (günlük 5 kg)", legalSizeEn: "45 cm (5 kg per day)", legalSizeEs: "45 cm (5 kg por día)", legalSizeEl: "45 εκ. (5 κιλά ημερησίως)",
         note: "Gece ve alacakaranlıkta aktif. Çalkantılı suyu sever.",
-        noteEn: "Active during night and dusk. Prefers turbulent waters.", noteEl: "Active during night and dusk. Prefers turbulent waters.", noteEs: "Activo de noche y al crepúsculo. Le gusta el agua movida."
+        noteEn: "Active during night and dusk. Prefers turbulent waters.", noteEl: "Δραστήριο τη νύχτα και στο λυκόφως. Προτιμά ταραγμένα νερά.", noteEs: "Activo de noche y al crepúsculo. Le gusta el agua movida."
     },
     "izmarit": {
         name: "İzmarit",
@@ -231,7 +231,7 @@ const SPECIES_DB = {
         },
         legalSize: "11 cm (önerilen)", legalSizeEn: "11 cm (recommended)", legalSizeEs: "11 cm (recomendado)", legalSizeEl: "11 εκ. (συνιστώμενο)",
         note: "Sürü halinde gezer. Küçük yem ve ince misina şart.",
-        noteEn: "Travels in schools. Small bait and thin lines are essential.", noteEl: "Travels in schools. Small bait and thin lines are essential.", noteEs: "Se mueve en cardúmenes. Hacen falta cebos pequeños y sedal fino."
+        noteEn: "Travels in schools. Small bait and thin lines are essential.", noteEl: "Κινείται σε κοπάδια. Χρειάζεται μικρό δόλωμα και λεπτή πετονιά.", noteEs: "Se mueve en cardúmenes. Hacen falta cebos pequeños y sedal fino."
     },
     "cipura": {
         name: "Çipura", nameEn: "Gilt-head Bream", nameEl: "Τσιπούρα", nameEs: "Dorada", icon: "🐠", scientificName: "Sparus aurata",
@@ -312,7 +312,7 @@ const SPECIES_DB = {
         advice: { bait: "Mamun, Yengeç, Madya, Çin Kurdu, Teke, Sülünez", lure: "Silikon Karides (Nadir)", rig: "Şeytan Oltası, Tek İğneli Dip", hook: "2 - 5 Sağlam Dövme", baitEn: "Mud shrimp, crab, murex, Chinese ragworm, prawn, razor clam", baitEl: "Καραβιδάκι, καβούρι, πορφύρα, κινέζικο σκουλήκι, γαρίδα, σωλήνας", baitEs: "Camarón de fango, cangrejo, cañaílla, gusana coreana, quisquilla, navaja", lureEn: "Soft plastic shrimp (rare)", lureEl: "Soft plastic shrimp (rare)", lureEs: "Vinilo Camarón (rare)", rigEn: "Paternoster, single bottom hook", rigEl: "Paternoster, single bottom hook", rigEs: "Paternoster, single bottom Anzuelo", hookEn: "2 - 5 forged", hookEl: "2 - 5 forged", hookEs: "2 - 5 forged" },
         legalSize: "18 cm", legalSizeEn: "18 cm", legalSizeEs: "18 cm", legalSizeEl: "18 εκ.",
         note: "Kayalık, köpüklü sularda. Misina sürtünmesine dikkat.",
-        noteEn: "Rocky, foamy water. Watch for line friction.", noteEl: "Rocky, foamy water. Watch for line friction.", noteEs: "Rocky, foamy water. Watch for line friction."
+        noteEn: "Rocky, foamy water. Watch for line friction.", noteEl: "Σε βραχώδη νερά με αφρό. Προσοχή στην τριβή της πετονιάς.", noteEs: "En aguas rocosas y con espuma. Cuidado con el roce del sedal."
     },
     "mirmir": {
         name: "Mırmır", nameEn: "Striped Seabream", nameEl: "Μουρμούρα", nameEs: "Herrera", icon: "🐟", scientificName: "Lithognathus mormyrus",
@@ -357,7 +357,7 @@ const SPECIES_DB = {
         advice: { bait: "Boru Kurdu (Favori), Mamun, Kum Solucanı, Çin Kurdu, Sülünez", lure: "Kokulu Silikon (Kurt/Yengeç)", rig: "Hafif Gezer Kurşunlu Dip", hook: "4 - 6 İnce Pala", baitEn: "Tube worm (favourite), mud shrimp, lugworm, Chinese ragworm, razor clam", baitEl: "Σωληνοσκούληκο (αγαπημένο), καραβιδάκι, σκουλήκι της άμμου, κινέζικο σκουλήκι, σωλήνας", baitEs: "Gusano de tubo (favorito), camarón de fango, gusano de arena, gusana coreana, navaja", lureEn: "Scented soft plastic", lureEl: "Scented soft plastic", lureEs: "Scented Vinilo", rigEn: "Light running sinker bottom", rigEl: "Light running sinker bottom", rigEs: "Ligero Plomo corrido bottom", hookEn: "4 - 6 fine wire", hookEl: "4 - 6 fine wire", hookEs: "4 - 6 Alambre fino" },
         legalSize: "20 cm (Etik)", legalSizeEn: "20 cm (ethical)", legalSizeEs: "20 cm (ético)", legalSizeEl: "20 εκ. (ηθικό όριο)",
         note: "Gece kıyıya 1m'ye kadar yaklaşır. Işık tutmayın! Kumluk mera balığıdır.",
-        noteEn: "Approaches within 1m of shore at night. No flashlights! Sand bottom specialist.", noteEl: "Approaches within 1m of shore at night. No flashlights! Sand bottom specialist.", noteEs: "Approaches within 1m of shore at night. No flashlights! Sand bottom specialist."
+        noteEn: "Approaches within 1m of shore at night. No flashlights! Sand bottom specialist.", noteEl: "Τη νύχτα πλησιάζει έως και 1 μ. από την ακτή. Μην ανάβετε φως! Ψάρι των αμμωδών βυθών.", noteEs: "De noche se acerca hasta a 1 m de la orilla. ¡No use luces! Es un pez de fondos de arena."
     },
     "kalamar": {
         name: "Kalamar", nameEn: "European Squid", nameEl: "Καλαμάρι", nameEs: "Calamar", icon: "🦑", scientificName: "Loligo vulgaris",
@@ -385,7 +385,7 @@ const SPECIES_DB = {
         advice: { bait: "Yok", lure: "Kalamar Zokası (Renkli/Fosforlu)", rig: "Zoka At-Çek (Whipping)", hook: "Özel Zoka İğnesi", baitEn: "None", baitEl: "None", baitEs: "Ninguno", lureEn: "Coloured/phosphorescent squid jig", lureEl: "Coloured/phosphorescent squid jig", lureEs: "Coloured/phosphorescent Calamar Jig", rigEn: "Eging (cast and retrieve)", rigEl: "Eging (cast and retrieve)", rigEs: "Eging (cast and retrieve)", hookEn: "Dedicated squid jig", hookEl: "Dedicated squid jig", hookEs: "Dedicated Calamar Jig" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Berrak su ve ay ışığında. Yaz başı üreme dönemi, avlamayın.",
-        noteEn: "Clear water and moonlight. Avoid catching during early summer spawning.", noteEl: "Clear water and moonlight. Avoid catching during early summer spawning.", noteEs: "Clear water and moonlight. Evitar catching during early summer desove."
+        noteEn: "Clear water and moonlight. Avoid catching during early summer spawning.", noteEl: "Σε καθαρό νερό και με φεγγάρι. Αναπαράγεται στις αρχές του καλοκαιριού· μην το ψαρεύετε τότε.", noteEs: "En agua clara y con luz de luna. Se reproduce a comienzos del verano; no lo pesque entonces."
     },
     "ahtapot": {
         name: "Ahtapot", nameEn: "Common Octopus", nameEl: "Χταπόδι", nameEs: "Pulpo", icon: "🐙", scientificName: "Octopus vulgaris",
@@ -394,7 +394,7 @@ const SPECIES_DB = {
         huntingMode: "chemosensory",
         // [DÜZELTME] Literatür Akdeniz popülasyonlarında baskın olarak gece/alacakaranlık
         // aktivitesi gösteriyor (dens'te gündüz saklanma, alacakaranlıkta çıkış) — DAY yanlıştı.
-        peakHours: "DAWN_DUSK", peakHoursDesc: "Alacakaranlık ve gece, kovuklardan çıkış", peakHoursDescEn: "Dusk and night, emerging from dens", peakHoursDescEl: "Dusk and night, emerging from dens", peakHoursDescEs: "Anochecer y noche",
+        peakHours: "DAWN_DUSK", peakHoursDesc: "Alacakaranlık, kovuğundan çıkınca", peakHoursDescEn: "Twilight, when it leaves its den", peakHoursDescEl: "Λυκαυγές και λυκόφως, όταν βγαίνει από τη φωλιά", peakHoursDescEs: "Crepúsculo, al salir de su guarida",
         // [DÜZELTME] max 24°C çok düşüktü — Ege/Akdeniz yazında yüzey suyu rahatlıkla 26-27°C'ye
         // çıkıyor ve ahtapot avcılığı yaz aylarında da (örn. Bodrum/Datça) sürüyor.
         tempRange: { min: 10, opt: 20, max: 27 } /* [2026-08-03] min 13→10: Marmara Şubat (8.5°C) sıfırlanıyordu, oysa seasons.winter=0.65 kaydın en yüksek değeri. GÜVEN: ORTA */,
@@ -413,7 +413,7 @@ const SPECIES_DB = {
         advice: { bait: "Yengeç, Tavuk But", lure: "Ahtapot Zokası, Plastik Yengeç", rig: "Çarpmalı Zoka", hook: "Özel Zoka", baitEn: "Crab, chicken leg", baitEl: "Crab, chicken leg", baitEs: "Cangrejo, chicken leg", lureEn: "Octopus jig, plastic crab", lureEl: "Octopus jig, plastic crab", lureEs: "Octopus Jig, plastic Cangrejo", rigEn: "Jigging with bounce", rigEl: "Jigging with bounce", rigEs: "Jigging with bounce", hookEn: "Dedicated jig", hookEl: "Dedicated jig", hookEs: "Dedicated Jig" },
         legalSize: "750 gr", legalSizeEn: "750 g", legalSizeEs: "750 g", legalSizeEl: "750 γρ.",
         note: "Yemi sarıp yapışır. Ağırlık hissedince sert tasma.",
-        noteEn: "Wraps around bait. Strike firmly when you feel weight.", noteEl: "Wraps around bait. Strike firmly when you feel weight.", noteEs: "Wraps around bait. Strike firmly when you feel weight."
+        noteEn: "Wraps around bait. Strike firmly when you feel weight.", noteEl: "Τυλίγεται γύρω από το δόλωμα. Καρφώστε δυνατά μόλις νιώσετε βάρος.", noteEs: "Se enrosca en el cebo. Clave con fuerza cuando note el peso."
     },
 
     "kikla": {
@@ -434,7 +434,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Yengeç, Midye", lure: "LRF Silikon, Micro Jig", rig: "Dip Takımı, LRF", hook: "4 - 1 Güçlü", baitEn: "Shrimp, crab, mussel", baitEl: "Shrimp, crab, mussel", baitEs: "Camarón, Cangrejo, Mejillón", lureEn: "LRF soft plastic, micro jig", lureEl: "LRF soft plastic, micro jig", lureEs: "LRF Vinilo, Micro jig", rigEn: "Bottom rig, LRF", rigEl: "Bottom rig, LRF", rigEs: "Aparejo de fondo, LRF", hookEn: "4 - 1 strong", hookEl: "4 - 1 strong", hookEs: "4 - 1 Fuerte" },
         legalSize: "Yasal limit yok", legalSizeEn: "No legal limit", legalSizeEs: "Sin límite legal", legalSizeEl: "Χωρίς νόμιμο όριο",
         note: "Kayalık ve yosunluk bölgelerde yaşayan güçlü bir dip balığıdır. Kabukluları kırabilecek güçlü çenesi vardır.",
-        noteEn: "Lives in rocky and weedy areas. Strong jaw can crush crustaceans.", noteEl: "Lives in rocky and weedy areas. Strong jaw can crush crustaceans.", noteEs: "Lives in rocky and weedy areas. Strong jaw can crush crustaceans."
+        noteEn: "Lives in rocky and weedy areas. Strong jaw can crush crustaceans.", noteEl: "Δυνατό ψάρι του βυθού, σε βραχώδεις περιοχές με φύκια. Τα ισχυρά σαγόνια του σπάνε όστρακα.", noteEs: "Pez de fondo fuerte, de zonas rocosas y con algas. Su mandíbula rompe las conchas."
     },
 
     "istavrit": {
@@ -465,7 +465,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides Parçası, Tavuk Göğsü", lure: "Çapari, LRF Silikon, Micro Jig", rig: "Çapari, LRF", hook: "9 - 12 İnce", baitEn: "Shrimp piece, chicken breast", baitEl: "Shrimp piece, chicken breast", baitEs: "Camarón piece, Pechuga de pollo", lureEn: "Sabiki, LRF soft plastic, micro jig", lureEl: "Sabiki, LRF soft plastic, micro jig", lureEs: "Sabiki, LRF Vinilo, Micro jig", rigEn: "Sabiki, LRF", rigEl: "Sabiki, LRF", rigEs: "Sabiki, LRF", hookEn: "9 - 12 fine", hookEl: "9 - 12 fine", hookEs: "9 - 12 fine" },
         legalSize: "12 cm", legalSizeEn: "12 cm", legalSizeEs: "12 cm", legalSizeEl: "12 εκ.",
         note: "Sürü halinde. Çapari ile kova doldurulur.",
-        noteEn: "Schooling fish. Sabiki can fill a bucket quickly.", noteEl: "Schooling fish. Sabiki can fill a bucket quickly.", noteEs: "Schooling fish. Sabiki can fill a bucket quickly."
+        noteEn: "Schooling fish. Sabiki can fill a bucket quickly.", noteEl: "Σε κοπάδια. Με τσαπαρί γεμίζει γρήγορα ο κουβάς.", noteEs: "En bancos. Con sabiki se llena el cubo rápidamente."
     },
     "barbun": {
         name: "Barbun", nameEn: "Red Mullet", nameEl: "Κουτσομούρα", nameEs: "Salmonete", icon: "🐟", scientificName: "Mullus barbatus",
@@ -490,7 +490,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Kurt, Midye, Tavuk Göğsü, Sülünez, Boru Kurdu", lure: "Genelde Yok", rig: "Üçlü Dip Oltası", hook: "9 - 11 İnce Telli", baitEn: "Shrimp, worm, mussel, chicken breast, razor clam, tube worm", baitEl: "Γαρίδα, σκουλήκι, μύδι, στήθος κοτόπουλου, σωλήνας, σωληνοσκούληκο", baitEs: "Camarón, gusano, mejillón, pechuga de pollo, navaja, gusano de tubo", lureEn: "Rarely used", lureEl: "Rarely used", lureEs: "Raramente used", rigEn: "Three-hook bottom rig", rigEl: "Three-hook bottom rig", rigEs: "Three-Anzuelo Aparejo de fondo", hookEn: "9 - 11 fine wire", hookEl: "9 - 11 fine wire", hookEs: "9 - 11 Alambre fino" },
         legalSize: "12 cm", legalSizeEn: "12 cm", legalSizeEs: "12 cm", legalSizeEl: "12 εκ.",
         note: "Yumuşak dudak yapısı var — ince telli küçük iğne (9-11 no) şart. Yemi emerek alır.",
-        noteEn: "Soft lips — fine wire small hook (9-11) essential. Sucks bait in gently.", noteEl: "Soft lips — fine wire small hook (9-11) essential. Sucks bait in gently.", noteEs: "Soft lips — fine wire small hook (9-11) essential. Sucks bait in gently."
+        noteEn: "Soft lips — fine wire small hook (9-11) essential. Sucks bait in gently.", noteEl: "Έχει μαλακά χείλη· χρειάζεται μικρό αγκίστρι με λεπτό σύρμα (αρ. 9-11). Ρουφάει το δόλωμα.", noteEs: "Tiene los labios blandos: hace falta un anzuelo pequeño de alambre fino (n.º 9-11). Succiona el cebo."
     },
     "iskorpit": {
         name: "İskorpit", nameEn: "Scorpionfish", nameEl: "Σκορπιόψαρο", nameEs: "Rascacio", icon: "🐟", scientificName: "Scorpaena porcus",
@@ -512,7 +512,7 @@ const SPECIES_DB = {
         advice: { bait: "İstavrit Fleto, Karides", lure: "Kokulu Silikonlar (LRF)", rig: "Dip Takımı, LRF", hook: "4 - 6 Uzun Pala", baitEn: "Horse mackerel fillet, shrimp", baitEl: "Horse mackerel fillet, shrimp", baitEs: "Horse mackerel fillet, Camarón", lureEn: "Scented soft plastics (LRF)", lureEl: "Scented soft plastics (LRF)", lureEs: "Scented Vinilos (LRF)", rigEn: "Bottom rig, LRF", rigEl: "Bottom rig, LRF", rigEs: "Aparejo de fondo, LRF", hookEn: "4 - 6 long shank", hookEl: "4 - 6 long shank", hookEs: "4 - 6 Pata larga" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "⚠️ DİKENLERİ ZEHİRLİ! Dikkatli olun.",
-        noteEn: "WARNING: VENOMOUS SPINES! Handle with extreme caution.", noteEl: "WARNING: VENOMOUS SPINES! Handle with extreme caution.", noteEs: "WARNING: VENOMOUS SPINES! Handle with extreme caution."
+        noteEn: "WARNING: VENOMOUS SPINES! Handle with extreme caution.", noteEl: "⚠️ ΔΗΛΗΤΗΡΙΩΔΗ ΑΓΚΑΘΙΑ! Προσοχή.", noteEs: "⚠️ ¡ESPINAS VENENOSAS! Tenga mucho cuidado."
     },
 
     "trakun": {
@@ -536,7 +536,7 @@ const SPECIES_DB = {
         advice: { bait: "Hamsi, İstavrit", lure: "Metal Kaşık, Jig", rig: "Paternoster, Trolling", hook: "2 - 4", baitEn: "Anchovy, horse mackerel", baitEl: "Anchovy, horse mackerel", baitEs: "Boquerón, horse mackerel", lureEn: "Metal spoon, jig", lureEl: "Metal spoon, jig", lureEs: "Cuchara metálica, Jig", rigEn: "Paternoster, trolling", rigEl: "Paternoster, trolling", rigEs: "Paternoster, Curricán", hookEn: "2 - 4", hookEl: "2 - 4", hookEs: "2 - 4" },
         legalSize: "18 cm (önerilen)", legalSizeEn: "18 cm (recommended)", legalSizeEs: "18 cm (recomendado)", legalSizeEl: "18 εκ. (συνιστώμενο)",
         note: "Sürü halinde yüzer. Yaz aylarında Ege ve Akdeniz kıyılarında yoğun.",
-        noteEn: "Schooling fish. Dense in Aegean and Mediterranean shores in summer.", noteEl: "Schooling fish. Dense in Aegean and Mediterranean shores in summer.", noteEs: "Schooling fish. Dense in Aegean and Mediterranean shores in summer."
+        noteEn: "Schooling fish. Dense in Aegean and Mediterranean shores in summer.", noteEl: "Κολυμπά σε κοπάδια. Το καλοκαίρι αφθονεί στις ακτές του Αιγαίου και της Μεσογείου.", noteEs: "Nada en bancos. En verano abunda en las costas del Egeo y del Mediterráneo."
     },
     "kefal": {
         name: "Kefal", nameEn: "Flathead Grey Mullet", nameEl: "Κέφαλος", nameEs: "Lisa",
@@ -559,7 +559,7 @@ const SPECIES_DB = {
         advice: { bait: "Ekmek İçi, Kıbrıs Sarma", lure: "Yok", rig: "Kıbrıs Takımı, Şamandıralı", hook: "6 - 9", baitEn: "Bread dough, Cypriot rig bait", baitEl: "Bread dough, Cypriot rig bait", baitEs: "Pan Masa, Cypriot rig bait", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Cypriot rig, float rig", rigEl: "Cypriot rig, float rig", rigEs: "Cypriot rig, Aparejo de flotador", hookEn: "6 - 9", hookEl: "6 - 9", hookEs: "6 - 9" },
         legalSize: "30 cm", legalSizeEn: "30 cm", legalSizeEs: "30 cm", legalSizeEl: "30 εκ.",
         note: "Lagün ve nehir ağızlarında. Düşük tuzluluğu sever.",
-        noteEn: "Found in lagoons and river mouths. Tolerates low salinity.", noteEl: "Found in lagoons and river mouths. Tolerates low salinity.", noteEs: "Found in lagoons and river mouths. Tolerates low salinity."
+        noteEn: "Found in lagoons and river mouths. Tolerates low salinity.", noteEl: "Σε λιμνοθάλασσες και εκβολές ποταμών. Προτιμά χαμηλή αλατότητα.", noteEs: "En lagunas y desembocaduras de ríos. Le gusta la baja salinidad."
     },
     "zargana": {
         name: "Zargana", nameEn: "Garfish", nameEl: "Ζαργάνα", nameEs: "Aguja",
@@ -582,7 +582,7 @@ const SPECIES_DB = {
         advice: { bait: "Kurt, Fleto Balık", lure: "İpek (Turuncu)", rig: "Şamandıralı Top, İpek", hook: "6 - 10 İnce", baitEn: "Worm, fish strip", baitEl: "Worm, fish strip", baitEs: "Gusano, Tira de pescado", lureEn: "Silk feather (orange)", lureEl: "Silk feather (orange)", lureEs: "Silk feather (orange)", rigEn: "Float with bobber, silk", rigEl: "Float with bobber, silk", rigEs: "Float with bobber, silk", hookEn: "6 - 10 fine wire", hookEl: "6 - 10 fine wire", hookEs: "6 - 10 Alambre fino" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Güneşli havalarda yüzeyde. Berrak su sever.",
-        noteEn: "Surface fish on sunny days. Prefers clear water.", noteEl: "Surface fish on sunny days. Prefers clear water.", noteEs: "Surface fish on sunny days. Prefiere clear water."
+        noteEn: "Surface fish on sunny days. Prefers clear water.", noteEl: "Στην επιφάνεια τις ηλιόλουστες μέρες. Προτιμά καθαρό νερό.", noteEs: "En la superficie los días soleados. Prefiere el agua clara."
     },
     // ═══════════════════════════════════════════════════════════════════════════
     // YENİ TÜRLER - FishBase & FAO Referansları
@@ -607,7 +607,7 @@ const SPECIES_DB = {
         advice: { bait: "-", lure: "-", rig: "-", hook: "-", baitEn: "-", baitEl: "-", baitEs: "-", lureEn: "-", lureEl: "-", lureEs: "-", rigEn: "-", rigEl: "-", rigEs: "-", hookEn: "-", hookEl: "-", hookEs: "-" },
         legalSize: "YASAK", legalSizeEn: "PROHIBITED", legalSizeEs: "PROHIBIDO", legalSizeEl: "ΑΠΑΓΟΡΕΥΕΤΑΙ",
         note: "🚫 AVLANMASI KESİNLİKLE YASAKTIR. IUCN Tehlike Altında (Endangered). 6/2 Numaralı Tebliğ. Görürsen bırak.",
-        noteEn: "STRICTLY PROHIBITED to catch. IUCN Endangered. Regulation 6/2. Release immediately if caught.", noteEl: "STRICTLY PROHIBITED to catch. IUCN Endangered. Regulation 6/2. Release immediately if caught.", noteEs: "STRICTLY PROHIBITED to catch. IUCN Endangered. Regulation 6/2. Release immediately if caught."
+        noteEn: "STRICTLY PROHIBITED to catch. IUCN Endangered. Regulation 6/2. Release immediately if caught.", noteEl: "🚫 Η ΑΛΙΕΙΑ ΤΟΥ ΑΠΑΓΟΡΕΥΕΤΑΙ ΑΥΣΤΗΡΑ στην Τουρκία (Ανακοίνωση 6/2). Κινδυνεύον είδος κατά την IUCN. Αν το πιάσετε, αφήστε το ελεύθερο.", noteEs: "🚫 SU PESCA ESTÁ ESTRICTAMENTE PROHIBIDA en Turquía (Comunicado 6/2). En peligro según la UICN. Si captura uno, suéltelo."
     },
     "akya": {
         // [DÜZELTME] "sarikuyruk" anahtarı aynı bilimsel türün (Seriola dumerili) çelişkili
@@ -649,8 +649,8 @@ const SPECIES_DB = {
         depth: { min: 10, opt: 40, max: 250 },
         advice: { bait: "Canlı İstavrit, Sardalya, Kalamar", lure: "Popper, Stickbait, Metal Jig", rig: "Trolling, Jigging, Popping", hook: "3/0 - 6/0 + Çelik Tel", baitEn: "Live horse mackerel, sardine, Squid", baitEl: "Live horse mackerel, sardine, Squid", baitEs: "Live horse mackerel, Sardina, Calamar", lureEn: "Popper, stickbait, metal jig", lureEl: "Popper, stickbait, metal jig", lureEs: "Popper, Stickbait, metal Jig", rigEn: "Trolling, jigging, popping", rigEl: "Trolling, jigging, popping", rigEs: "Curricán, Jigging, popping", hookEn: "3/0 - 6/0 + wire trace", hookEl: "3/0 - 6/0 + wire trace", hookEs: "3/0 - 6/0 + wire trace" },
         legalSize: "30 cm", legalSizeEn: "30 cm", legalSizeEs: "30 cm", legalSizeEl: "30 εκ.",
-        note: "Güçlü avcı! Tekne gerektirir. Yaz aylarında açıklarda bollaşır.",
-        noteEn: "Powerful predator! Boat required. Abundant offshore in summer.", noteEl: "Powerful predator! Boat required. Abundant offshore in summer.", noteEs: "Powerful predator! Boat required. Abundant offshore in summer."
+        note: "Güçlü avcı! Çoğunlukla tekneden tutulur; yazın kıyıya da yaklaşır.",
+        noteEn: "Powerful predator! Mostly caught from a boat; also comes close to shore in summer.", noteEl: "Δυνατός θηρευτής! Πιάνεται κυρίως από σκάφος· το καλοκαίρι πλησιάζει και στην ακτή.", noteEs: "¡Depredador potente! Se pesca sobre todo desde barco; en verano también se acerca a la costa."
     },
     "sinarit": {
         name: "Sinarit", nameEn: "Common Dentex", nameEl: "Συναγρίδα", nameEs: "Dentón", icon: "🐟", scientificName: "Dentex dentex",
@@ -701,7 +701,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Kalamar, Midye, Sülünez, Mamun", lure: "Jig, Silikon", rig: "Dip Takımı", hook: "2 - 6", baitEn: "Shrimp, squid, mussel, razor clam, mud shrimp", baitEl: "Γαρίδα, καλαμάρι, μύδι, σωλήνας, καραβιδάκι", baitEs: "Camarón, calamar, mejillón, navaja, camarón de fango", lureEn: "Jig, soft plastic", lureEl: "Jig, soft plastic", lureEs: "Jig, Vinilo", rigEn: "Bottom rig", rigEl: "Bottom rig", rigEs: "Aparejo de fondo", hookEn: "2 - 6", hookEl: "2 - 6", hookEs: "2 - 6" },
         legalSize: "18 cm (önerilen)", legalSizeEn: "18 cm (recommended)", legalSizeEs: "18 cm (recomendado)", legalSizeEl: "18 εκ. (συνιστώμενο)",
         note: "Kayalık-kumluk karışık dipte gezer. Yem dibe oturmalı. Hafif akıntıda daha istekli vurur.",
-        noteEn: "Roams mixed rocky-sandy bottom. Bait must reach bottom. More active in light current.", noteEl: "Roams mixed rocky-sandy bottom. Bait must reach bottom. More active in light current.", noteEs: "Roams mixed rocky-sandy bottom. Bait must reach bottom. More active in light current."
+        noteEn: "Roams mixed rocky-sandy bottom. Bait must reach bottom. More active in light current.", noteEl: "Κινείται σε μεικτούς βυθούς με βράχια και άμμο. Το δόλωμα πρέπει να ακουμπά στον βυθό. Τσιμπά πιο πρόθυμα με ελαφρύ ρεύμα.", noteEs: "Se mueve por fondos mixtos de roca y arena. El cebo debe tocar el fondo. Pica mejor con corriente suave."
     },
     "antenli_mercan": {
         name: "Antenli Mercan", nameEn: "Blackspot Seabream", nameEl: "Κεφαλάς", nameEs: "Besugo", icon: "🐟", scientificName: "Pagellus bogaraveo",
@@ -727,7 +727,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Kurt, Kalamar", lure: "Yok", rig: "Derin Su Dip Takımı", hook: "4 - 8", baitEn: "Shrimp, worm, squid", baitEl: "Shrimp, worm, squid", baitEs: "Camarón, Gusano, Calamar", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Deep water bottom rig", rigEl: "Deep water bottom rig", rigEs: "Deep water Aparejo de fondo", hookEn: "4 - 8", hookEl: "4 - 8", hookEs: "4 - 8" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "⚠️ Derin suda (50-700m). Tekne ile parakete avı.",
-        noteEn: "WARNING: Deep water (50-700m). Longline fishing from boat.", noteEl: "WARNING: Deep water (50-700m). Longline fishing from boat.", noteEs: "WARNING: Deep water (50-700m). Longline fishing from boat."
+        noteEn: "WARNING: Deep water (50-700m). Longline fishing from boat.", noteEl: "⚠️ Σε βαθιά νερά (50-700 μ.). Ψαρεύεται με παραγάδι από σκάφος.", noteEs: "⚠️ En aguas profundas (50-700 m). Se pesca con palangre desde barco."
     },
 
     "lipsoz": {
@@ -752,7 +752,7 @@ const SPECIES_DB = {
         advice: { bait: "İstavrit Fleto, Karides, Kalamar", lure: "Kokulu Silikon (LRF)", rig: "Dip Takımı", hook: "2/0 - 4/0", baitEn: "Horse mackerel fillet, shrimp, squid", baitEl: "Horse mackerel fillet, shrimp, squid", baitEs: "Horse mackerel fillet, Camarón, Calamar", lureEn: "Scented soft plastic (LRF)", lureEl: "Scented soft plastic (LRF)", lureEs: "Scented Vinilo (LRF)", rigEn: "Bottom rig", rigEl: "Bottom rig", rigEs: "Aparejo de fondo", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
         legalSize: "15 cm", legalSizeEn: "15 cm", legalSizeEs: "15 cm", legalSizeEl: "15 εκ.",
         note: "⚠️ DİKENLERİ ZEHİRLİ! Karadeniz'de bulunmaz. Kayalık ve taşlık diplerde pusu kurar. Yazın sığ kıyılara yaklaşır.",
-        noteEn: "WARNING: VENOMOUS SPINES! Absent in Black Sea. Ambushes in rocky/stony bottoms. Approaches shallow shores in summer.", noteEl: "WARNING: VENOMOUS SPINES! Absent in Black Sea. Ambushes in rocky/stony bottoms. Approaches shallow shores in summer.", noteEs: "WARNING: VENOMOUS SPINES! Absent in Black Sea. Ambushes in rocky/stony bottoms. Approaches shallow shores in summer."
+        noteEn: "WARNING: VENOMOUS SPINES! Absent in Black Sea. Ambushes in rocky/stony bottoms. Approaches shallow shores in summer.", noteEl: "⚠️ ΔΗΛΗΤΗΡΙΩΔΗ ΑΓΚΑΘΙΑ! Δεν υπάρχει στη Μαύρη Θάλασσα. Ενεδρεύει σε βραχώδεις και πετρώδεις βυθούς. Το καλοκαίρι πλησιάζει στα ρηχά.", noteEs: "⚠️ ¡ESPINAS VENENOSAS! No vive en el mar Negro. Acecha en fondos de roca y piedra. En verano se acerca a la orilla."
     },
     "melanur": {
         name: "Melanur", nameEn: "Saddled Seabream", nameEl: "Μελανούρι", nameEs: "Oblada", icon: "🐟", scientificName: "Oblada melanura",
@@ -777,7 +777,7 @@ const SPECIES_DB = {
         advice: { bait: "Ekmek, Midye, Kurt", lure: "Micro Jig", rig: "Şamandıralı, LRF", hook: "8 - 12", baitEn: "Bread, mussel, worm", baitEl: "Bread, mussel, worm", baitEs: "Pan, Mejillón, Gusano", lureEn: "Micro jig", lureEl: "Micro jig", lureEs: "Micro jig", rigEn: "Float, LRF", rigEl: "Float, LRF", rigEs: "Float, LRF", hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Kuyruk sapındaki siyah benekle tanınır. Kayalık sever.",
-        noteEn: "Identified by black spot at tail base. Prefers rocky areas.", noteEl: "Identified by black spot at tail base. Prefers rocky areas.", noteEs: "Identified by black spot at tail base. Prefiere rocky areas."
+        noteEn: "Identified by black spot at tail base. Prefers rocky areas.", noteEl: "Αναγνωρίζεται από τη μαύρη κηλίδα στη βάση της ουράς. Προτιμά βράχια.", noteEs: "Se reconoce por la mancha negra en la base de la cola. Prefiere las rocas."
     },
     "kupes": {
         name: "Kupes/Mandagöz", nameEn: "Bogue", nameEl: "Γόπα", nameEs: "Boga", icon: "🐟", scientificName: "Boops boops",
@@ -800,7 +800,7 @@ const SPECIES_DB = {
         advice: { bait: "Ekmek, Hamur, Kurt", lure: "Çapari", rig: "Çapari, Şamandıralı", hook: "10 - 14", baitEn: "Bread, dough, worm", baitEl: "Bread, dough, worm", baitEs: "Pan, Masa, Gusano", lureEn: "Sabiki", lureEl: "Sabiki", lureEs: "Sabiki", rigEn: "Sabiki, float", rigEl: "Sabiki, float", rigEs: "Sabiki, float", hookEn: "10 - 14", hookEl: "10 - 14", hookEs: "10 - 14" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Sürü halinde. Çapari ile bol av. Canlı yem olarak kullanılır.",
-        noteEn: "Schooling fish. Abundant with sabiki. Used as live bait.", noteEl: "Schooling fish. Abundant with sabiki. Used as live bait.", noteEs: "Schooling fish. Abundant with sabiki. Used as live bait."
+        noteEn: "Schooling fish. Abundant with sabiki. Used as live bait.", noteEl: "Σε κοπάδια. Πιάνεται άφθονα με τσαπαρί. Χρησιμοποιείται ως ζωντανό δόλωμα.", noteEs: "En bancos. Se pesca en abundancia con sabiki. Se usa como cebo vivo."
     },
     "sivriburun": {
         name: "Sivriburun Karagöz", nameEn: "Sharpsnout Seabream", nameEl: "Μυτάκι", nameEs: "Sargo Picudo", icon: "🐟", scientificName: "Diplodus puntazzo",
@@ -820,7 +820,7 @@ const SPECIES_DB = {
         advice: { bait: "Yengeç, Midye, Mamun", lure: "Silikon Karides", rig: "Şeytan Oltası, Dip Takımı", hook: "2 - 6", baitEn: "Crab, mussel, mud shrimp", baitEl: "Καβούρι, μύδι, καραβιδάκι", baitEs: "Cangrejo, mejillón, camarón de fango", lureEn: "Soft plastic shrimp", lureEl: "Soft plastic shrimp", lureEs: "Vinilo Camarón", rigEn: "Paternoster, bottom rig", rigEl: "Paternoster, bottom rig", rigEs: "Paternoster, Aparejo de fondo", hookEn: "2 - 6", hookEl: "2 - 6", hookEs: "2 - 6" },
         legalSize: "18 cm (önerilen)", legalSizeEn: "18 cm (recommended)", legalSizeEs: "18 cm (recomendado)", legalSizeEl: "18 εκ. (συνιστώμενο)",
         note: "Sivri burunlu karagöz. Köpüklü su sever.",
-        noteEn: "Sharp-nosed bream. Prefers foamy water.", noteEl: "Sharp-nosed bream. Prefers foamy water.", noteEs: "Sharp-nosed bream. Prefiere foamy water."
+        noteEn: "Sharp-nosed bream. Prefers foamy water.", noteEl: "Σαργός με μυτερό ρύγχος. Προτιμά νερό με αφρό.", noteEs: "Sargo de hocico puntiagudo. Prefiere el agua con espuma."
     },
     "sargoz": {
         name: "Sargoz", nameEn: "White Seabream", nameEl: "Σαργός", nameEs: "Sargo Común", icon: "🐟", scientificName: "Diplodus sargus",
@@ -841,7 +841,7 @@ const SPECIES_DB = {
         advice: { bait: "Midye, Yengeç, Mamun, Çin Kurdu, Sülünez", lure: "Silikon", rig: "Şeytan Oltası, Dip", hook: "1 - 4", baitEn: "Mussel, crab, mud shrimp, Chinese ragworm, razor clam", baitEl: "Μύδι, καβούρι, καραβιδάκι, κινέζικο σκουλήκι, σωλήνας", baitEs: "Mejillón, cangrejo, camarón de fango, gusana coreana, navaja", lureEn: "Soft plastic", lureEl: "Soft plastic", lureEs: "Vinilo", rigEn: "Paternoster, bottom", rigEl: "Paternoster, bottom", rigEs: "Paternoster, bottom", hookEn: "1 - 4", hookEl: "1 - 4", hookEs: "1 - 4" },
         legalSize: "21 cm", legalSizeEn: "21 cm", legalSizeEs: "21 cm", legalSizeEl: "21 εκ.",
         note: "Karagözün büyük akrabası. Köpüklü, dalgalı su sever.",
-        noteEn: "Larger relative of two-banded bream. Prefers foamy, choppy water.", noteEl: "Larger relative of two-banded bream. Prefers foamy, choppy water.", noteEs: "Larger relative of two-banded bream. Prefiere foamy, choppy water."
+        noteEn: "Larger relative of two-banded bream. Prefers foamy, choppy water.", noteEl: "Μεγαλύτερος συγγενής του αυλιά. Προτιμά νερό με κύμα και αφρό.", noteEs: "Pariente mayor de la mojarra. Prefiere el agua movida y con espuma."
     },
     "hani": {
         name: "Hani/Hanos", nameEn: "Comber", nameEl: "Χάνος", nameEs: "Serrano", icon: "🐟", scientificName: "Serranus cabrilla",
@@ -862,7 +862,7 @@ const SPECIES_DB = {
         adviceEn: { bait: "Shrimp, Worm, Mussel", lure: "LRF Soft Plastic", rig: "LRF, Bottom Rig", hook: "6 - 10" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEl: "Καμία", legalSizeEs: "Ninguna",
         note: "Küçük ama lezzetli. Kayalık dip sever. LRF ile eğlenceli.",
-        noteEn: "Small but tasty. Prefers rocky bottom. Fun with LRF.", noteEl: "Small but tasty. Prefers rocky bottom. Fun with LRF.", noteEs: "Small but tasty. Prefiere rocky bottom. Fun with LRF."
+        noteEn: "Small but tasty. Prefers rocky bottom. Fun with LRF.", noteEl: "Μικρό αλλά νόστιμο. Προτιμά βραχώδη βυθό. Διασκεδαστικό με LRF.", noteEs: "Pequeño pero sabroso. Prefiere el fondo rocoso. Divertido con LRF."
     },
     "sarikulak": {
         name: "Sarıkulak Kefal", nameEn: "Golden Grey Mullet", nameEl: "Μυξινάρι", nameEs: "Lisa Dorada", icon: "🐟", scientificName: "Chelon auratus",
@@ -882,7 +882,7 @@ const SPECIES_DB = {
         advice: { bait: "Ekmek, Kıbrıs Sarma", lure: "Yok", rig: "Kıbrıs Takımı, Şamandıralı", hook: "6 - 10", baitEn: "Bread, Cypriot rig bait", baitEl: "Bread, Cypriot rig bait", baitEs: "Pan, Cypriot rig bait", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Cypriot rig, float", rigEl: "Cypriot rig, float", rigEs: "Cypriot rig, float", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "30 cm", legalSizeEn: "30 cm", legalSizeEs: "30 cm", legalSizeEl: "30 εκ.",
         note: "Solungaç kapağındaki sarı lekeyle tanınır. Lagün sever.",
-        noteEn: "Identified by yellow spot on gill cover. Likes lagoons.", noteEl: "Identified by yellow spot on gill cover. Likes lagoons.", noteEs: "Identified by yellow spot on gill cover. Likes lagoons."
+        noteEn: "Identified by yellow spot on gill cover. Likes lagoons.", noteEl: "Αναγνωρίζεται από την κίτρινη κηλίδα στο βραγχιακό κάλυμμα. Του αρέσουν οι λιμνοθάλασσες.", noteEs: "Se reconoce por la mancha amarilla del opérculo. Le gustan las lagunas."
     },
     "ceran": {
         name: "Ceran Kefal", nameEn: "Thinlip Grey Mullet", nameEl: "Μαυράκι", nameEs: "Morragute", icon: "🐟", scientificName: "Chelon ramada",
@@ -920,7 +920,7 @@ const SPECIES_DB = {
         advice: { bait: "Ekmek İçi, Kıbrıs Sarma", lure: "Yok", rig: "Kıbrıs Takımı, Şamandıralı", hook: "6 - 10", baitEn: "Bread dough, Cypriot rig bait", baitEl: "Bread dough, Cypriot rig bait", baitEs: "Pan Masa, Cypriot rig bait", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Cypriot rig, float", rigEl: "Cypriot rig, float", rigEs: "Cypriot rig, flotador", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "20 cm", legalSizeEn: "20 cm", legalSizeEs: "20 cm", legalSizeEl: "20 εκ.",
         note: "Kalın üst dudağından tanınır. Sonbahar ve kış balığıdır; lagün kapanınca dalyan ağzında toplanır.",
-        noteEn: "Recognised by its thick upper lip. An autumn and winter fish that gathers at lagoon mouths.", noteEl: "Recognised by its thick upper lip. An autumn and winter fish that gathers at lagoon mouths.", noteEs: "Recognised by its thick upper lip. An autumn and winter fish that gathers at lagoon mouths."
+        noteEn: "Recognised by its thick upper lip. An autumn and winter fish that gathers at lagoon mouths.", noteEl: "Αναγνωρίζεται από το χοντρό πάνω χείλος. Ψάρι του φθινοπώρου και του χειμώνα· μαζεύεται στα στόμια των λιμνοθαλασσών.", noteEs: "Se reconoce por su grueso labio superior. Pez de otoño e invierno; se reúne en las bocas de las lagunas."
     },
     // ═══════════════════════════════════════════════════════════════════════════
     // YENİ EKLENEN TÜRLER - v2.4
@@ -945,7 +945,7 @@ const SPECIES_DB = {
         advice: { bait: "Canlı Kalamar, Teke", lure: "Jig, Inchiku", rig: "Jig Takımı, Derin Dip", hook: "2/0 - 4/0", baitEn: "Live squid, prawn", baitEl: "Ζωντανό καλαμάρι, γαρίδα", baitEs: "Calamar vivo, quisquilla", lureEn: "Jig, inchiku", lureEl: "Jig, inchiku", lureEs: "Jig, inchiku", rigEn: "Jig setup, deep bottom", rigEl: "Jig setup, deep bottom", rigEs: "Jig setup, deep bottom", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
         legalSize: "25 cm (önerilen)", legalSizeEn: "25 cm (recommended)", legalSizeEs: "25 cm (recomendado)", legalSizeEl: "25 εκ. (συνιστώμενο)",
         note: "Derin suyun kralı. Jigging ile efsanevi av. Sert direnç gösterir.",
-        noteEn: "King of the deep. Legendary catch on jigging. Fights hard.", noteEl: "King of the deep. Legendary catch on jigging. Fights hard.", noteEs: "King of the deep. Legendary catch on jigging. Fights hard."
+        noteEn: "King of the deep. Legendary catch on jigging. Fights hard.", noteEl: "Ο βασιλιάς των βαθιών νερών. Εξαιρετικό ψάρεμα με jigging. Παλεύει σκληρά.", noteEs: "El rey de las aguas profundas. Pesca legendaria con jigging. Ofrece mucha resistencia."
     },
     "subye": {
         name: "Sübye", nameEn: "Common Cuttlefish", nameEl: "Σουπιά", nameEs: "Sepia", icon: "🦑", scientificName: "Sepia officinalis",
@@ -971,7 +971,7 @@ const SPECIES_DB = {
         advice: { bait: "Yok", lure: "Egi 2.5-3.5", rig: "Eging Takımı", hook: "Zoka", baitEn: "None", baitEl: "None", baitEs: "Ninguno", lureEn: "Egi 2.5-3.5", lureEl: "Egi 2.5-3.5", lureEs: "Egi 2.5-3.5", rigEn: "Eging setup", rigEl: "Eging setup", rigEs: "Eging setup", hookEn: "Dedicated jig", hookEl: "Dedicated jig", hookEs: "Dedicated Jig" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Sonbahar favorisi. Eging ile keyifli av. Gece lambası çeker.",
-        noteEn: "Autumn favourite. Fun eging. Attracted to light at night.", noteEl: "Autumn favourite. Fun eging. Attracted to light at night.", noteEs: "Autumn favourite. Fun eging. Attracted to light at night."
+        noteEn: "Autumn favourite. Fun eging. Attracted to light at night.", noteEl: "Αγαπημένη του φθινοπώρου. Απολαυστικό ψάρεμα με eging. Τη νύχτα την τραβά το φως.", noteEs: "Favorita del otoño. Pesca entretenida con eging. De noche la atrae la luz."
     },
     "granyoz": {
         name: "Granyoz (Sarıağız)", nameEn: "Meagre", nameEl: "Κρανιός", nameEs: "Corvina", icon: "🐟", scientificName: "Argyrosomus regius",
@@ -992,7 +992,7 @@ const SPECIES_DB = {
         advice: { bait: "Canlı Teke, Sübye", lure: "Silikon 12-18cm", rig: "Dip, Spin", hook: "2/0 - 4/0", baitEn: "Live prawn, cuttlefish", baitEl: "Ζωντανή γαρίδα, σουπιά", baitEs: "Quisquilla viva, sepia", lureEn: "Large soft plastic 12-18cm", lureEl: "Large soft plastic 12-18cm", lureEs: "Large Vinilo 12-18cm", rigEn: "Bottom, spin", rigEl: "Bottom, spin", rigEs: "Bottom, Spinning", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
         legalSize: "25 cm", legalSizeEn: "25 cm", legalSizeEs: "25 cm", legalSizeEl: "25 εκ.",
         note: "Gece avcısı dev. 50kg'a ulaşabilir. Ses çıkarır (davul balığı).",
-        noteEn: "Giant night predator. Can reach 50kg. Makes sounds (drumfish).", noteEl: "Giant night predator. Can reach 50kg. Makes sounds (drumfish).", noteEs: "Giant night predator. Can reach 50kg. Makes sounds (drumfish)."
+        noteEn: "Giant night predator. Can reach 50kg. Makes sounds (drumfish).", noteEl: "Γιγάντιος θηρευτής της νύχτας. Φτάνει τα 50 κιλά. Βγάζει ήχους.", noteEs: "Gigante depredador nocturno. Puede alcanzar los 50 kg. Emite sonidos."
     },
     "lambuga": {
         name: "Lambuga (Mahi Mahi)", nameEn: "Common Dolphinfish", nameEl: "Κυνηγός", nameEs: "Dorado", icon: "🐟", scientificName: "Coryphaena hippurus",
@@ -1016,7 +1016,7 @@ const SPECIES_DB = {
         advice: { bait: "Küçük balık", lure: "Popper, Sahte Balık", rig: "Trolling, Spin", hook: "2/0 - 4/0", baitEn: "Small fish", baitEl: "Small fish", baitEs: "Small fish", lureEn: "Popper, swim bait", lureEl: "Popper, swim bait", lureEs: "Popper, swim bait", rigEn: "Trolling, spin", rigEl: "Trolling, spin", rigEs: "Curricán, Spinning", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
         legalSize: "50 cm", legalSizeEn: "50 cm", legalSizeEs: "50 cm", legalSizeEl: "50 εκ.",
         note: "Tropikal güzellik. Yüzen nesnelerin altında bulunur. Hızlı büyür.",
-        noteEn: "Tropical beauty. Found under floating objects. Fast-growing.", noteEl: "Tropical beauty. Found under floating objects. Fast-growing.", noteEs: "Tropical beauty. Found under floating objects. Fast-growing."
+        noteEn: "Tropical beauty. Found under floating objects. Fast-growing.", noteEl: "Τροπική ομορφιά. Βρίσκεται κάτω από αντικείμενα που επιπλέουν. Μεγαλώνει γρήγορα.", noteEs: "Belleza tropical. Se encuentra bajo objetos flotantes. Crece rápido."
     },
     "uskumru": {
         name: "Uskumru", nameEn: "Atlantic Mackerel", nameEl: "Σκουμπρί", nameEs: "Caballa", icon: "🐟", scientificName: "Scomber scombrus",
@@ -1040,7 +1040,7 @@ const SPECIES_DB = {
         advice: { bait: "Balık filetosu", lure: "Çapari, Küçük Kaşık", rig: "Çapari Takımı", hook: "6 - 10", baitEn: "Fish strip", baitEl: "Φιλέτο ψαριού", baitEs: "Tira de pescado", lureEn: "Sabiki, small metal spoon", lureEl: "Τσαπαρί, μικρό κουτάλι", lureEs: "Sabiki, cucharilla metálica pequeña", rigEn: "Sabiki rig", rigEl: "Sabiki rig", rigEs: "Sabiki rig", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "20 cm", legalSizeEn: "20 cm", legalSizeEs: "20 cm", legalSizeEl: "20 εκ.",
         note: "Serin su sever. Sürü halinde. Lezzetli ve bereketli av.",
-        noteEn: "Prefers cool water. Schooling fish. Tasty and plentiful catch.", noteEl: "Prefers cool water. Schooling fish. Tasty and plentiful catch.", noteEs: "Prefiere cool water. Schooling fish. Tasty and plentiful catch."
+        noteEn: "Prefers cool water. Schooling fish. Tasty and plentiful catch.", noteEl: "Προτιμά δροσερό νερό. Σε κοπάδια. Νόστιμο και άφθονο ψάρι.", noteEs: "Prefiere el agua fresca. En bancos. Captura sabrosa y abundante."
     },
     "kolyoz": {
         name: "Kolyoz", nameEn: "Chub Mackerel", nameEl: "Κολιός", nameEs: "Estornino", icon: "🐟", scientificName: "Scomber colias",
@@ -1069,7 +1069,7 @@ const SPECIES_DB = {
         advice: { bait: "Balık filetosu", lure: "Çapari, Kaşık", rig: "Çapari Takımı, Spin", hook: "6 - 10", baitEn: "Fish strip", baitEl: "Φιλέτο ψαριού", baitEs: "Tira de pescado", lureEn: "Sabiki, metal spoon", lureEl: "Τσαπαρί, κουτάλι", lureEs: "Sabiki, cucharilla metálica", rigEn: "Sabiki rig, spin", rigEl: "Sabiki rig, spin", rigEs: "Sabiki rig, Spinning", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "18 cm", legalSizeEn: "18 cm", legalSizeEs: "18 cm", legalSizeEl: "18 εκ.",
         note: "Uskumruya benzer ama daha sıcak su sever. Yaz mevsimi balığı.",
-        noteEn: "Similar to mackerel but prefers warmer water. Summer species.", noteEl: "Similar to mackerel but prefers warmer water. Summer species.", noteEs: "Similar to mackerel but prefers warmer water. Summer species."
+        noteEn: "Similar to mackerel but prefers warmer water. Summer species.", noteEl: "Μοιάζει με το σκουμπρί αλλά προτιμά πιο ζεστό νερό. Ψάρι του καλοκαιριού.", noteEs: "Se parece a la caballa, pero prefiere aguas más cálidas. Pez de verano."
     },
     "sarpa": {
         name: "Sarpa (Salpa)", nameEn: "Salema", nameEl: "Σάλπα", nameEs: "Salema", icon: "🐟", scientificName: "Sarpa salpa",
@@ -1089,7 +1089,7 @@ const SPECIES_DB = {
         advice: { bait: "Ekmek, Yosun", lure: "Yok", rig: "Şamandıralı", hook: "10 - 14", baitEn: "Bread, seaweed", baitEl: "Bread, seaweed", baitEs: "Pan, seaweed", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Float rig", rigEl: "Float rig", rigEs: "Aparejo de flotador", hookEn: "10 - 14", hookEl: "10 - 14", hookEs: "10 - 14" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Otobur balık. Ekmekle kolay avlanır. Halüsinasyon yapabilir (dikkat!).",
-        noteEn: "Herbivore fish. Easily caught with bread. Can cause hallucinations (caution!).", noteEl: "Herbivore fish. Easily caught with bread. Can cause hallucinations (caution!).", noteEs: "Herbivore fish. Easily caught with bread. Can cause hallucinations (caution!)."
+        noteEn: "Herbivore fish. Easily caught with bread. Can cause hallucinations (caution!).", noteEl: "Φυτοφάγο ψάρι. Πιάνεται εύκολα με ψωμί. Μπορεί να προκαλέσει παραισθήσεις (προσοχή!).", noteEs: "Pez herbívoro. Se pesca fácilmente con pan. Puede causar alucinaciones (¡cuidado!)."
     },
 
     "lokum": {
@@ -1118,7 +1118,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Solucan, Deniz kurdu", lure: "Küçük jig", rig: "Hafif dip", hook: "8 - 12", baitEn: "Shrimp, ragworm, lugworm", baitEl: "Shrimp, ragworm, lugworm", baitEs: "Camarón, ragGusano, Gusano de tubo", lureEn: "Small jig", lureEl: "Small jig", lureEs: "Small Jig", rigEn: "Light bottom", rigEl: "Light bottom", rigEs: "Ligero bottom", hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12" },
         legalSize: "15 cm (önerilen)", legalSizeEn: "15 cm (recommended)", legalSizeEs: "15 cm (recomendado)", legalSizeEl: "15 εκ. (συνιστώμενο)",
         note: "Lesepsiyen istilacı tür. Kumlu ve çamurlu sığ sularda sürü halinde. Yaz aylarında Akdeniz ve Ege kıyılarında çok yaygın. Dipte karides ve solucanla kolayca avlanır.",
-        noteEn: "Lessepsian invasive species. Sandy and muddy shallow waters in schools. Very common in Aegean and Mediterranean shores in summer. Easily caught with shrimp and worm on bottom.", noteEl: "Lessepsian invasive species. Sandy and muddy shallow waters in schools. Very common in Aegean and Mediterranean shores in summer. Easily caught with shrimp and worm on bottom.", noteEs: "Lessepsian invasive species. Sandy and muddy shallow waters in schools. Very common in Aegean and Mediterranean shores in summer. Easily caught with shrimp and worm on bottom."
+        noteEn: "Lessepsian invasive species. Sandy and muddy shallow waters in schools. Very common in Aegean and Mediterranean shores in summer. Easily caught with shrimp and worm on bottom.", noteEl: "Λεσσεψιανό χωροκατακτητικό είδος. Σε κοπάδια σε ρηχά νερά με άμμο και λάσπη. Πολύ συχνό το καλοκαίρι στις ακτές της Μεσογείου και του Αιγαίου. Πιάνεται εύκολα στον βυθό με γαρίδα και σκουλήκι.", noteEs: "Especie invasora lessepsiana. En bancos, en aguas someras de arena y fango. Muy común en verano en las costas del Mediterráneo y del Egeo. Se pesca fácilmente en el fondo con camarón y gusano."
     },
     "muren": {
         name: "Müren", nameEn: "Mediterranean Moray", nameEl: "Σμέρνα", nameEs: "Morena", icon: "🐍", scientificName: "Muraena helena",
@@ -1138,7 +1138,7 @@ const SPECIES_DB = {
         advice: { bait: "Balık Kafası, Kalamar", lure: "Yok", rig: "Ağır Dip", hook: "4/0 - 6/0", baitEn: "Fish head, squid", baitEl: "Fish head, squid", baitEs: "Fish head, Calamar", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Heavy bottom", rigEl: "Heavy bottom", rigEs: "Pesado bottom", hookEn: "4/0 - 6/0", hookEl: "4/0 - 6/0", hookEs: "4/0 - 6/0" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Keskin dişli! Dikkatli tutun. Gece avcısı. Kayalık kovuklarda yaşar.",
-        noteEn: "Sharp teeth! Handle carefully. Night predator. Lives in rocky crevices.", noteEl: "Sharp teeth! Handle carefully. Night predator. Lives in rocky crevices.", noteEs: "Sharp teeth! Handle carefully. Night predator. Lives in rocky crevices."
+        noteEn: "Sharp teeth! Handle carefully. Night predator. Lives in rocky crevices.", noteEl: "Κοφτερά δόντια! Κρατήστε τη με προσοχή. Κυνηγά τη νύχτα. Ζει σε τρύπες βράχων.", noteEs: "¡Dientes afilados! Manéjela con cuidado. Cazadora nocturna. Vive en grietas de las rocas."
     },
     "migri": {
         name: "Mığrı (Deniz Yılanı)", nameEn: "European Conger", nameEl: "Μουγγρί", nameEs: "Congrio", icon: "🐍", scientificName: "Conger conger",
@@ -1159,7 +1159,7 @@ const SPECIES_DB = {
         advice: { bait: "Balık Eti, Kalamar", lure: "Yok", rig: "Ağır Dip", hook: "4/0 - 8/0", baitEn: "Fish strip, squid", baitEl: "Fish strip, squid", baitEs: "Tira de pescado, Calamar", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Heavy bottom", rigEl: "Heavy bottom", rigEs: "Pesado bottom", hookEn: "4/0 - 8/0", hookEl: "4/0 - 8/0", hookEs: "4/0 - 8/0" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Dev olabilir (2m+). Gece avcısı. Kayalık kovukları sever.",
-        noteEn: "Can grow huge (2m+). Night predator. Prefers rocky crevices.", noteEl: "Can grow huge (2m+). Night predator. Prefers rocky crevices.", noteEs: "Can grow huge (2m+). Night predator. Prefiere rocky crevices."
+        noteEn: "Can grow huge (2m+). Night predator. Prefers rocky crevices.", noteEl: "Μπορεί να γίνει τεράστιο (2 μ.+). Κυνηγά τη νύχτα. Προτιμά τις τρύπες των βράχων.", noteEs: "Can grow huge (2m+). Night predator. Prefiere rocky crevices."
     },
     "zurna": {
         name: "İskarmoz" /* [2026-08-03] Sphyraena sphyraena Türkçe adı İSKARMOZ (deniz turnası). Kayıt anahtarı geçmişten "zurna" kaldı ama zurna balığı AYRI bir türdür (Scomberesox saurus, Scomberesocidae) ve bu veritabanında yok. Parantezle alias vermek iki türü karıştırıyordu. */, nameEn: "European Barracuda", nameEl: "Λούτσος", nameEs: "Espetón europeo", icon: "🐟", scientificName: "Sphyraena sphyraena",
@@ -1177,10 +1177,10 @@ const SPECIES_DB = {
         salinityPref: "MEDIUM",
         regions: ["EGE", "AKDENİZ"],
         depth: { min: 0, opt: 5, max: 20 },
-        advice: { bait: "İpek", lure: "Küçük Sahte Balık", rig: "Spin, LRF", hook: "6 - 2", baitEn: "Silk feather", baitEl: "Silk feather", baitEs: "Silk feather", lureEn: "Small swim bait", lureEl: "Small swim bait", lureEs: "Small swim bait", rigEn: "Spin, LRF", rigEl: "Spin, LRF", rigEs: "Spinning, LRF", hookEn: "6 - 2", hookEl: "6 - 2", hookEs: "6 - 2" },
+        advice: { bait: "Yok", lure: "İpek, Küçük Sahte Balık", rig: "Spin, LRF", hook: "6 - 2", baitEn: "None", baitEl: "Κανένα", baitEs: "Ninguno", lureEn: "Silk feather, small swim bait", lureEl: "Μεταξωτό φτερό, μικρό ψαράκι", lureEs: "Pluma de seda, señuelo pequeño", rigEn: "Spin, LRF", rigEl: "Spin, LRF", rigEs: "Spinning, LRF", hookEn: "6 - 2", hookEl: "6 - 2", hookEs: "6 - 2" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Hızlı avcı. Yüzeyde sürü halinde. Lüfer/Kofana yemi olarak kullanılır.",
-        noteEn: "Fast predator. Schools at surface. Used as lure fish.", noteEl: "Fast predator. Schools at surface. Used as lure fish.", noteEs: "Fast predator. Schools at surface. Used as lure fish."
+        noteEn: "Fast predator. Schools at the surface. Used as bait for bluefish.", noteEl: "Γρήγορος θηρευτής. Σε κοπάδια στην επιφάνεια. Χρησιμοποιείται ως δόλωμα για γοφάρι.", noteEs: "Depredador rápido. En bancos en la superficie. Se usa como cebo para la anjova."
     },
     "barakuda": {
         name: "Baraküda", nameEn: "Yellowmouth Barracuda", nameEl: "Λούτσος", nameEs: "Espetón", icon: "🐟", scientificName: "Sphyraena viridensis",
@@ -1188,7 +1188,7 @@ const SPECIES_DB = {
         category: "AVCI",
         huntingMode: "visual",
         shoreMonths: [6, 7, 8, 9], // kıyıya yaklaşma ayları (0=Ocak)
-        peakHours: "CREPUSCULAR", peakHoursDesc: "Alacakaranlık ve gece", peakHoursDescEn: "Dusk and night", peakHoursDescEl: "Dusk and night", peakHoursDescEs: "Crepúsculo y noche",
+        peakHours: "CREPUSCULAR", peakHoursDesc: "Alacakaranlık (gün doğumu ve gün batımı)", peakHoursDescEn: "Twilight (dawn and dusk)", peakHoursDescEl: "Λυκαυγές και λυκόφως", peakHoursDescEs: "Crepúsculo (amanecer y atardecer)",
         tempRange: { min: 18, opt: 24, max: 29 },
         seasons: { winter: 0.25, spring: 0.50, summer: 0.85, autumn: 0.70 },
         // [DÜZELTME] Sphyraenidae (baraküda/zurna) görsel avcılardır — Sphyraena viridensis
@@ -1206,10 +1206,10 @@ const SPECIES_DB = {
         sstTrendPref: "WARMING",
         regions: ["EGE", "AKDENİZ"],
         depth: { min: 2, opt: 15, max: 40 },
-        advice: { bait: "Yapay tercih", lure: "Uzun Sahte Balık", rig: "Spin", hook: "2/0 - 4/0", baitEn: "Artificial preferred", baitEl: "Artificial preferred", baitEs: "Artificial preferred", lureEn: "Long swim bait", lureEl: "Long swim bait", lureEs: "Long swim bait", rigEn: "Spin", rigEl: "Spin", rigEs: "Spinning", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
+        advice: { bait: "Yok", lure: "Uzun Sahte Balık", rig: "Spin", hook: "2/0 - 4/0", baitEn: "None", baitEl: "Κανένα", baitEs: "Ninguno", lureEn: "Long swim bait", lureEl: "Long swim bait", lureEs: "Long swim bait", rigEn: "Spin", rigEl: "Spin", rigEs: "Spinning", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Keskin dişli! Çelik tel şart. Alacakaranlıkta agresif avlanır.",
-        noteEn: "Sharp teeth! Wire trace essential. Aggressively hunts at dusk.", noteEl: "Sharp teeth! Wire trace essential. Aggressively hunts at dusk.", noteEs: "Sharp teeth! Wire trace essential. Aggressively hunts at dusk."
+        noteEn: "Sharp teeth! Wire trace essential. Aggressively hunts at dusk.", noteEl: "Κοφτερά δόντια! Το συρμάτινο παράμαλλο είναι απαραίτητο. Κυνηγά επιθετικά στο λυκόφως.", noteEs: "¡Dientes afilados! El bajo de acero es imprescindible. Caza con agresividad en el crepúsculo."
     },
     "kirlangic": {
         name: "Kırlangıç", nameEn: "Tub Gurnard", nameEl: "Καπόνι", nameEs: "Bejel", icon: "🐟", scientificName: "Chelidonichthys lucerna",
@@ -1229,7 +1229,7 @@ const SPECIES_DB = {
         advice: { bait: "Teke, İstavrit", lure: "Jig", rig: "Dip, Jig", hook: "2 - 2/0", baitEn: "Prawn, horse mackerel", baitEl: "Γαρίδα, σαυρίδι", baitEs: "Quisquilla, jurel", lureEn: "Jig", lureEl: "Jig", lureEs: "Jig", rigEn: "Bottom, jig", rigEl: "Bottom, jig", rigEs: "Bottom, Jig", hookEn: "2 - 2/0", hookEl: "2 - 2/0", hookEs: "2 - 2/0" },
         legalSize: "18 cm", legalSizeEn: "18 cm", legalSizeEs: "18 cm", legalSizeEl: "18 εκ.",
         note: "Renkli yüzgeçlerle uçar gibi yüzer. Lezzetli eti var.",
-        noteEn: "Swims as if flying with colourful fins. Tasty flesh.", noteEl: "Swims as if flying with colourful fins. Tasty flesh.", noteEs: "Swims as if flying with colourful fins. Tasty flesh."
+        noteEn: "Swims as if flying with colourful fins. Tasty flesh.", noteEl: "Κολυμπά σαν να πετά με τα πολύχρωμα πτερύγιά του. Νόστιμο κρέας.", noteEs: "Nada como si volara con sus aletas de colores. Carne sabrosa."
     },
     "dil_baligi": {
         name: "Dil Balığı", nameEn: "Common Sole", nameEl: "Γλώσσα", nameEs: "Lenguado común", icon: "🐟", scientificName: "Solea solea",
@@ -1249,7 +1249,7 @@ const SPECIES_DB = {
         advice: { bait: "Boru Kurdu", lure: "Yok", rig: "Dip", hook: "6 - 10", baitEn: "Tube worm", baitEl: "Σωληνοσκούληκο", baitEs: "Gusano de tubo", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "20 cm", legalSizeEn: "20 cm", legalSizeEs: "20 cm", legalSizeEl: "20 εκ.",
         note: "Gece aktif, gündüz kuma gömülür. Boru kurdu en iyi yem.",
-        noteEn: "Active at night, buries in sand during day. Lugworm is best bait.", noteEl: "Active at night, buries in sand during day. Lugworm is best bait.", noteEs: "Activo at night, buries in sand during day. Lugworm is best bait."
+        noteEn: "Active at night, buries in sand during day. Lugworm is best bait.", noteEl: "Δραστήρια τη νύχτα, την ημέρα θάβεται στην άμμο. Το καλύτερο δόλωμα είναι το σκουλήκι της άμμου.", noteEs: "Activo de noche; de día se entierra en la arena. El mejor cebo es la gusana de arena."
     },
     "gelincik": {
         name: "Gelincik", nameEn: "Shore Rockling", nameEl: "Γαϊδουρόψαρο", nameEs: "Lota de roca", icon: "🐟", scientificName: "Gaidropsarus mediterraneus",
@@ -1269,7 +1269,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Balık eti", lure: "Yok", rig: "Dip", hook: "4 - 8", baitEn: "Shrimp, fish strip", baitEl: "Shrimp, fish strip", baitEs: "Camarón, Tira de pescado", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "4 - 8", hookEl: "4 - 8", hookEs: "4 - 8" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Yılan gibi görünür. Gece kayalık aralarında avlanır.",
-        noteEn: "Snake-like appearance. Hunts in rocky crevices at night.", noteEl: "Snake-like appearance. Hunts in rocky crevices at night.", noteEs: "Snake-like appearance. Caza in rocky crevices at night."
+        noteEn: "Snake-like appearance. Hunts in rocky crevices at night.", noteEl: "Μοιάζει με φίδι. Κυνηγά τη νύχτα ανάμεσα στα βράχια.", noteEs: "Parece una serpiente. De noche caza entre las rocas."
     },
     "vatoz": {
         name: "Vatoz", nameEn: "Common Stingray", nameEl: "Τρυγόνα", nameEs: "Raya látigo común", icon: "🦈", scientificName: "Dasyatis pastinaca",
@@ -1289,7 +1289,7 @@ const SPECIES_DB = {
         advice: { bait: "Balık Eti", lure: "Yok", rig: "Ağır Dip", hook: "4/0 - 6/0", baitEn: "Fish strip", baitEl: "Fish strip", baitEs: "Tira de pescado", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Heavy bottom", rigEl: "Heavy bottom", rigEs: "Pesado bottom", hookEn: "4/0 - 6/0", hookEl: "4/0 - 6/0", hookEs: "4/0 - 6/0" },
         legalSize: "Yasal boy sınırı yok — ticari değeri yoktur, tutan genellikle bırakır", legalSizeEn: "No legal size limit — no commercial value, usually released", legalSizeEs: "Sin talla mínima legal — sin valor comercial, suele liberarse", legalSizeEl: "Χωρίς ελάχιστο νόμιμο μέγεθος — άνευ εμπορικής αξίας, συνήθως ελευθερώνεται",
         note: "DİKKAT: Zehirli dikeni var! Tutarken çok dikkatli olun.",
-        noteEn: "CAUTION: Venomous spine! Handle with great care.", noteEl: "CAUTION: Venomous spine! Handle with great care.", noteEs: "CAUTION: Venomous spine! Handle with great care."
+        noteEn: "CAUTION: Venomous spine! Handle with great care.", noteEl: "ΠΡΟΣΟΧΗ: Έχει δηλητηριώδες κεντρί! Κρατήστε το με μεγάλη προσοχή.", noteEs: "CUIDADO: ¡tiene un aguijón venenoso! Manéjela con mucha precaución."
     },
     "cutre": {
         name: "Çütre (Tetik)", nameEn: "Grey Triggerfish", nameEl: "Γουρουνόψαρο", nameEs: "Pejepuerco blanco", icon: "🐟", scientificName: "Balistes capriscus",
@@ -1310,7 +1310,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Midye", lure: "Yok", rig: "Dip", hook: "4 - 8", baitEn: "Shrimp, mussel", baitEl: "Shrimp, mussel", baitEs: "Camarón, Mejillón", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "4 - 8", hookEl: "4 - 8", hookEs: "4 - 8" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Sert çeneli, iğneyi koparır. Güçlü bir tetik mekanizması var.",
-        noteEn: "Hard-jawed; snaps hooks. Has a powerful trigger mechanism.", noteEl: "Hard-jawed; snaps hooks. Has a powerful trigger mechanism.", noteEs: "Hard-jawed; snaps hooks. Has a powerful trigger mechanism."
+        noteEn: "Hard-jawed; snaps hooks. Has a powerful trigger mechanism.", noteEl: "Σκληρά σαγόνια που κόβουν αγκίστρια. Έχει ισχυρό μηχανισμό σκανδάλης στο ραχιαίο.", noteEs: "Mandíbula dura que rompe anzuelos. Tiene un potente mecanismo de gatillo."
     },
     "kurbaga": {
         name: "Kurbağa Balığı", nameEn: "Atlantic Stargazer", nameEl: "Λύχνος", nameEs: "Rata", icon: "🐟", scientificName: "Uranoscopus scaber",
@@ -1330,7 +1330,7 @@ const SPECIES_DB = {
         advice: { bait: "Balık Eti", lure: "Yok", rig: "Dip", hook: "2 - 4", baitEn: "Fish strip", baitEl: "Fish strip", baitEs: "Tira de pescado", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "2 - 4", hookEl: "2 - 4", hookEs: "2 - 4" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "DİKKAT: Zehirli dikenleri var! Kuma gömülü bekler.",
-        noteEn: "CAUTION: Venomous spines! Waits buried in sand.", noteEl: "CAUTION: Venomous spines! Waits buried in sand.", noteEs: "CAUTION: Venomous spines! Waits buried in sand."
+        noteEn: "CAUTION: Venomous spines! Waits buried in sand.", noteEl: "ΠΡΟΣΟΧΗ: Έχει δηλητηριώδη αγκάθια! Περιμένει θαμμένο στην άμμο.", noteEs: "CUIDADO: ¡tiene espinas venenosas! Espera enterrado en la arena."
     },
     "fener": {
         name: "Fener Balığı", nameEn: "Anglerfish", nameEl: "Πεσκαντρίτσα", nameEs: "Rape", icon: "🐟", scientificName: "Lophius piscatorius",
@@ -1354,7 +1354,7 @@ const SPECIES_DB = {
         advice: { bait: "Balık Eti", lure: "Yok", rig: "Ağır Dip", hook: "4/0 - 8/0", baitEn: "Fish strip", baitEl: "Fish strip", baitEs: "Tira de pescado", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Heavy bottom", rigEl: "Heavy bottom", rigEs: "Pesado bottom", hookEn: "4/0 - 8/0", hookEl: "4/0 - 8/0", hookEs: "4/0 - 8/0" },
         legalSize: "30 cm (önerilen)", legalSizeEn: "30 cm (recommended)", legalSizeEs: "30 cm (recomendado)", legalSizeEl: "30 εκ. (συνιστώμενο)",
         note: "Çirkin ama çok lezzetli. Derin suda yaşar. Kuyruk eti makbul.",
-        noteEn: "Ugly but very tasty. Lives in deep water. Tail meat is prized.", noteEl: "Ugly but very tasty. Lives in deep water. Tail meat is prized.", noteEs: "Ugly but very tasty. Lives in deep water. Tail meat is prized."
+        noteEn: "Ugly but very tasty. Lives in deep water. Tail meat is prized.", noteEl: "Άσχημο αλλά πολύ νόστιμο. Ζει σε βαθιά νερά. Η ουρά του είναι περιζήτητη.", noteEs: "Feo pero muy sabroso. Vive en aguas profundas. La carne de la cola es muy apreciada."
     },
     "hamsi": {
         name: "Hamsi", nameEn: "European Anchovy", nameEl: "Γαύρος", nameEs: "Boquerón", icon: "🐟", scientificName: "Engraulis encrasicolus",
@@ -1384,7 +1384,7 @@ const SPECIES_DB = {
         advice: { bait: "Yok", lure: "İnce Çapari", rig: "Surf, Çapari", hook: "10 - 14", baitEn: "None", baitEl: "None", baitEs: "Ninguno", lureEn: "Fine sabiki", lureEl: "Fine sabiki", lureEs: "Fine Sabiki", rigEn: "Surf, sabiki", rigEl: "Surf, sabiki", rigEs: "Surf, Sabiki", hookEn: "10 - 14", hookEl: "10 - 14", hookEs: "10 - 14" },
         legalSize: "9 cm (önerilen)", legalSizeEn: "9 cm (recommended)", legalSizeEs: "9 cm (recomendado)", legalSizeEl: "9 εκ. (συνιστώμενο)",
         note: "Karadeniz'in simgesi. Kış aylarında bollaşır. Tava için ideal.",
-        noteEn: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying.", noteEl: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying.", noteEs: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying."
+        noteEn: "Symbol of the Black Sea. Abundant in winter. Ideal for pan-frying.", noteEl: "Σύμβολο της Μαύρης Θάλασσας. Αφθονεί τον χειμώνα. Ιδανικός για τηγάνι.", noteEs: "Símbolo del mar Negro. Abunda en invierno. Ideal para freír."
     },
     "aslan_baligi": {
         name: "Aslan Balığı", nameEn: "Devil Firefish", nameEl: "Λεοντόψαρο", nameEs: "Pez león",
@@ -1406,7 +1406,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Küçük balık", lure: "Micro Jig", rig: "LRF, Dip", hook: "4 - 8", baitEn: "Shrimp, small fish", baitEl: "Shrimp, small fish", baitEs: "Camarón, small fish", lureEn: "Micro jig", lureEl: "Micro jig", lureEs: "Micro jig", rigEn: "LRF, bottom", rigEl: "LRF, bottom", rigEs: "LRF, bottom", hookEn: "4 - 8", hookEl: "4 - 8", hookEs: "4 - 8" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "⚠️ İSTİLACI TÜR! ZEHİRLİ dikenleri var. Avladığınızda öldürün.",
-        noteEn: "WARNING: INVASIVE SPECIES! Has VENOMOUS spines. Kill when caught.", noteEl: "WARNING: INVASIVE SPECIES! Has VENOMOUS spines. Kill when caught.", noteEs: "WARNING: INVASIVE SPECIES! Has VENOMOUS spines. Kill when caught."
+        noteEn: "WARNING: INVASIVE SPECIES! Has VENOMOUS spines. Kill when caught.", noteEl: "⚠️ ΧΩΡΟΚΑΤΑΚΤΗΤΙΚΟ ΕΙΔΟΣ! Έχει ΔΗΛΗΤΗΡΙΩΔΗ αγκάθια. Αν το πιάσετε, θανατώστε το.", noteEs: "⚠️ ¡ESPECIE INVASORA! Tiene espinas VENENOSAS. Si lo captura, sacrifíquelo."
     },
     "balon_baligi": {
         name: "Balon Balığı", nameEn: "Silver-cheeked Toadfish", nameEl: "Λαγοκέφαλος", nameEs: "Pez globo plateado",
@@ -1427,7 +1427,7 @@ const SPECIES_DB = {
         advice: { bait: "Her yemi yer", lure: "Yok", rig: "Dip", hook: "2 - 6", baitEn: "Takes any bait", baitEl: "Takes any bait", baitEs: "Takes any bait", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "2 - 6", hookEl: "2 - 6", hookEs: "2 - 6" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "⚠️ ÖLDÜRÜCÜ ZEHİRLİ! Kesinlikle yemeyin. İstilacı tür, avladığınızda öldürün.",
-        noteEn: "WARNING: DEADLY VENOMOUS! Do not eat under any circumstances. Invasive species — kill when caught.", noteEl: "WARNING: DEADLY VENOMOUS! Do not eat under any circumstances. Invasive species — kill when caught.", noteEs: "WARNING: DEADLY VENOMOUS! Do not eat under any circumstances. Invasive species — kill when caught."
+        noteEn: "WARNING: DEADLY VENOMOUS! Do not eat under any circumstances. Invasive species — kill when caught.", noteEl: "⚠️ ΘΑΝΑΤΗΦΟΡΑ ΤΟΞΙΚΟ! Μην το φάτε σε καμία περίπτωση. Χωροκατακτητικό είδος· αν το πιάσετε, θανατώστε το.", noteEs: "⚠️ ¡TOXICIDAD MORTAL! No lo coma bajo ningún concepto. Especie invasora: si lo captura, sacrifíquelo."
     },
     // ═══════════════════════════════════════════════════════════════════
     // YENİ EKLENEN BALIKLAR
@@ -1456,7 +1456,7 @@ const SPECIES_DB = {
         advice: { bait: "Ekmek, Kurt, Karides, Sülünez, Boru Kurdu, Mamun", lure: "Yok", rig: "Çapari, Dip", hook: "10 - 14", baitEn: "Bread, worm, shrimp, razor clam, tube worm, mud shrimp", baitEl: "Ψωμί, σκουλήκι, γαρίδα, σωλήνας, σωληνοσκούληκο, καραβιδάκι", baitEs: "Pan, gusano, camarón, navaja, gusano de tubo, camarón de fango", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Sabiki, bottom", rigEl: "Sabiki, bottom", rigEs: "Sabiki, bottom", hookEn: "10 - 14", hookEl: "10 - 14", hookEs: "10 - 14" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Sürü halinde gezer. Ekmek ile bereketle avlanır.",
-        noteEn: "Schools together. Easily caught with bread. Good yield.", noteEl: "Schools together. Easily caught with bread. Good yield.", noteEs: "Schools together. Easily caught with bread. Good yield."
+        noteEn: "Schools together. Easily caught with bread. Good yield.", noteEl: "Κινείται σε κοπάδια. Πιάνεται εύκολα και άφθονα με ψωμί.", noteEs: "Se mueve en bancos. Se pesca fácilmente y en abundancia con pan."
     },
     // [EKLENDİ 2026-08-04] Saha gözleminden geldi (SAHA-GOZLEMLERI.md): Didim 7 Tem
     // ve Karaburun 29 Tem. Veritabanında hiç yoktu. Dikkat: aşağıdaki "trakun"
@@ -1493,7 +1493,7 @@ const SPECIES_DB = {
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "ZEHİRLİDİR. Sırt yüzgecindeki ve solungaç kapağındaki dikenler şiddetli ağrı yapar. Gündüz kuma gömülü yatar, sadece gözleri görünür — çıplak ayakla sığ kumda yürürken de basılır. Sokulursa yara yerini elden geldiğince sıcak suda (45°C) 30-90 dakika tutun ve hekime gidin. Balığı asla elle tutmayın, pense kullanın.",
         noteEn: "VENOMOUS. The dorsal and gill-cover spines cause severe pain. It lies buried in sand by day with only its eyes showing, so it is also stepped on by bare feet in the shallows. If stung, immerse the wound in water as hot as can be tolerated (45°C) for 30-90 minutes and see a doctor. Never handle it by hand - use pliers.",
-        noteEl: "VENOMOUS. The dorsal and gill-cover spines cause severe pain. It lies buried in sand by day with only its eyes showing, so it is also stepped on by bare feet in the shallows. If stung, immerse the wound in water as hot as can be tolerated (45°C) for 30-90 minutes and see a doctor. Never handle it by hand - use pliers.",
+        noteEl: "ΔΗΛΗΤΗΡΙΩΔΗΣ. Τα αγκάθια στο ραχιαίο πτερύγιο και στο βραγχιακό κάλυμμα προκαλούν έντονο πόνο. Την ημέρα μένει θαμμένη στην άμμο και φαίνονται μόνο τα μάτια της, γι' αυτό την πατούν και όσοι περπατούν ξυπόλητοι στα ρηχά. Αν σας τσιμπήσει, βυθίστε την πληγή σε όσο πιο ζεστό νερό αντέχετε (45°C) για 30-90 λεπτά και πηγαίνετε σε γιατρό. Μην την πιάνετε ποτέ με το χέρι· χρησιμοποιήστε πένσα.",
         noteEs: "VENENOSO. Las espinas dorsales y del opérculo causan un dolor intenso. De día permanece enterrado en la arena con solo los ojos a la vista, por lo que también se pisa descalzo en la orilla. Si le pica, sumerja la herida en agua tan caliente como pueda tolerar (45°C) durante 30-90 minutos y acuda al médico. Nunca lo sujete con la mano: use alicates."
     },
     // [EKLENDİ 2026-08-04] Saha gözleminden geldi: Aliağa 4 Tem, akşamüstü.
@@ -1528,7 +1528,7 @@ const SPECIES_DB = {
         legalSize: "Yok", legalSizeEn: "None", legalSizeEs: "Ninguna", legalSizeEl: "Καμία",
         note: "Karagöz ve sargozla karıştırılır; gövdesi çipurayı, başı karagözü andırır. İlkbaharda erkeği kuma yuva kazıp yumurtayı bekler, o dönemde çok saldırgandır. Yörelere göre iskatari, sarıgöz, maviş ve fırtına adlarıyla da anılır.",
         noteEn: "Often confused with two-banded and white seabream; body like a gilthead, head like a two-banded bream. In spring the male digs a nest in sand and guards the eggs, turning very aggressive.",
-        noteEl: "Often confused with two-banded and white seabream; body like a gilthead, head like a two-banded bream. In spring the male digs a nest in sand and guards the eggs, turning very aggressive.",
+        noteEl: "Συγχέεται με τον αυλιά και τον σαργό· το σώμα θυμίζει τσιπούρα και το κεφάλι αυλιά. Την άνοιξη το αρσενικό σκάβει φωλιά στην άμμο και φυλάει τα αυγά, οπότε γίνεται πολύ επιθετικό.",
         noteEs: "Se confunde a menudo con la mojarra y el sargo; cuerpo de dorada y cabeza de mojarra. En primavera el macho excava un nido en la arena y guarda la puesta, volviéndose muy agresivo."
     },
     "yazili_orkinos": {
@@ -1558,7 +1558,7 @@ const SPECIES_DB = {
         advice: { bait: "Canlı balık, Sardalya", lure: "Rapala, Metal Jig", rig: "Trolling", hook: "2/0 - 4/0", baitEn: "Live fish, sardine", baitEl: "Live fish, sardine", baitEs: "Live fish, Sardina", lureEn: "Rapala, metal jig", lureEl: "Rapala, metal jig", lureEs: "Rapala, metal Jig", rigEn: "Trolling", rigEl: "Trolling", rigEs: "Curricán", hookEn: "2/0 - 4/0", hookEl: "2/0 - 4/0", hookEs: "2/0 - 4/0" },
         legalSize: "45 cm", legalSizeEn: "45 cm", legalSizeEs: "45 cm", legalSizeEl: "45 εκ.",
         note: "Hızlı ve güçlü. Trolling ile avlanır.",
-        noteEn: "Fast and powerful. Best caught by trolling.", noteEl: "Fast and powerful. Best caught by trolling.", noteEs: "Fast and powerful. Best caught by trolling."
+        noteEn: "Fast and powerful. Best caught by trolling.", noteEl: "Γρήγορο και δυνατό. Ψαρεύεται με συρτή.", noteEs: "Rápido y fuerte. Se pesca al curricán."
     },
     "palamut": {
         name: "Palamut", nameEn: "Atlantic Bonito", nameEl: "Παλαμίδα", nameEs: "Bonito atlántico", icon: "🐟", scientificName: "Sarda sarda",
@@ -1586,10 +1586,10 @@ const SPECIES_DB = {
         sstTrendPref: "COOLING",
         regions: ["MARMARA", "KARADENİZ", "EGE", "AKDENİZ"],
         depth: { min: 5, opt: 30, max: 100 },
-        advice: { bait: "İstavrit, Sardalya, Sahte Yem", lure: "Tüylü Çapari, Kaşık, Kaplamalı Jig", rig: "Çapari, Trolling, Sırtı", hook: "1/0 - 3/0", baitEn: "Horse mackerel, sardine, artificial", baitEl: "Horse mackerel, sardine, artificial", baitEs: "Horse mackerel, Sardina, artificial", lureEn: "Feathered sabiki, spoon, coated jig", lureEl: "Feathered sabiki, spoon, coated jig", lureEs: "Feathered Sabiki, spoon, coated Jig", rigEn: "Sabiki, trolling, drift", rigEl: "Sabiki, trolling, drift", rigEs: "Sabiki, Curricán, drift", hookEn: "1/0 - 3/0", hookEl: "1/0 - 3/0", hookEs: "1/0 - 3/0" },
+        advice: { bait: "İstavrit, Sardalya", lure: "Tüylü Çapari, Kaşık, Kaplamalı Jig", rig: "Çapari, Trolling, Sırtı", hook: "1/0 - 3/0", baitEn: "Horse mackerel, sardine", baitEl: "Σαφρίδι, σαρδέλα", baitEs: "Jurel, sardina", lureEn: "Feathered sabiki, spoon, coated jig", lureEl: "Feathered sabiki, spoon, coated jig", lureEs: "Feathered Sabiki, spoon, coated Jig", rigEn: "Sabiki, trolling, drift", rigEl: "Sabiki, trolling, drift", rigEs: "Sabiki, Curricán, drift", hookEn: "1/0 - 3/0", hookEl: "1/0 - 3/0", hookEs: "1/0 - 3/0" },
         legalSize: "25 cm", legalSizeEn: "25 cm", legalSizeEs: "25 cm", legalSizeEl: "25 εκ.",
         note: "Sonbahar balığı. Boğazlarda bol bulunur. Yamyamlık eğilimi — sürüye metal atar.",
-        noteEn: "Autumn fish. Abundant in the Bosphorus. Cannibal tendencies — throw metal into the school.", noteEl: "Autumn fish. Abundant in the Bosphorus. Cannibal tendencies — throw metal into the school.", noteEs: "Autumn fish. Abundant in the Bosphorus. Cannibal tendencies — throw metal into the school."
+        noteEn: "Autumn fish. Abundant in the Bosphorus. Cannibal tendencies — throw metal into the school.", noteEl: "Ψάρι του φθινοπώρου. Άφθονο στα Στενά. Έχει τάση κανιβαλισμού· ρίξτε μεταλλικό τεχνητό μέσα στο κοπάδι.", noteEs: "Pez de otoño. Abunda en los estrechos. Tiende al canibalismo: lance un señuelo metálico al banco."
     },
     "cinekop": {
         name: "Çinekop", nameEn: "Baby Bluefish", nameEl: "Γοφαράκι", nameEs: "Anjova joven", icon: "🐟", scientificName: "Pomatomus saltatrix (juv.)",
@@ -1648,7 +1648,7 @@ const SPECIES_DB = {
         advice: { bait: "-", lure: "Tüylü Çapari", rig: "Çapari / Ağ", hook: "-", baitEn: "-", baitEl: "-", baitEs: "-", lureEn: "Feathered sabiki", lureEl: "Feathered sabiki", lureEs: "Feathered Sabiki", rigEn: "Sabiki / net", rigEl: "Sabiki / net", rigEs: "Sabiki / net", hookEn: "-", hookEl: "-", hookEs: "-" },
         legalSize: "11 cm (önerilen)", legalSizeEn: "11 cm (recommended)", legalSizeEs: "11 cm (recomendado)", legalSizeEl: "11 εκ. (συνιστώμενο)",
         note: "Dikey göç yapar: gündüz 25-100m derin, gece 10-35m yüzeye çıkar. Gece çapari ile tutulabilir.",
-        noteEn: "Vertical migration: 25-100m deep during day, rises to 10-35m at night. Can be caught with sabiki at night.", noteEl: "Vertical migration: 25-100m deep during day, rises to 10-35m at night. Can be caught with sabiki at night.", noteEs: "Vertical migration: 25-100m deep during day, rises to 10-35m at night. Can be caught with sabiki at night."
+        noteEn: "Vertical migration: 25-100m deep during day, rises to 10-35m at night. Can be caught with sabiki at night.", noteEl: "Κάνει κάθετη μετανάστευση: την ημέρα στα 25-100 μ., τη νύχτα ανεβαίνει στα 10-35 μ. Τη νύχτα πιάνεται με τσαπαρί.", noteEs: "Hace migración vertical: de día a 25-100 m, de noche sube a 10-35 m. De noche se puede pescar con sabiki."
     },
     "mezgit": {
         name: "Mezgit", nameEn: "Whiting", nameEl: "Νταούκι", nameEs: "Merlán", icon: "🐟", scientificName: "Merlangius merlangus",
@@ -1669,8 +1669,8 @@ const SPECIES_DB = {
         depth: { min: 20, opt: 60, max: 200 },
         advice: { bait: "Karides, Kurt, Midye, Tavuk Göğsü", lure: "Yok", rig: "Klasik Çapari, Üç Köstekli Dip Oltası", hook: "No: 2", baitEn: "Shrimp, worm, mussel, chicken breast", baitEl: "Shrimp, worm, mussel, chicken breast", baitEs: "Camarón, Gusano, Mejillón, Pechuga de pollo", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Three-hook bottom rig", rigEl: "Three-hook bottom rig", rigEs: "Three-Anzuelo Aparejo de fondo", hookEn: "No: 2", hookEl: "No: 2", hookEs: "No: 2" },
         legalSize: "13 cm", legalSizeEn: "13 cm", legalSizeEs: "13 cm", legalSizeEl: "13 εκ.",
-        note: "Karadeniz'in kış balığı. Soğuk suyu sever. İğne No:2 — bilimsel saha çalışmasıyla kanıtlandı.",
-        noteEn: "Black Sea winter fish. Prefers cold water. Hook No:2 — proven by scientific field study.", noteEl: "Black Sea winter fish. Prefers cold water. Hook No:2 — proven by scientific field study.", noteEs: "Black Sea winter fish. Prefiere cold water. Hook No:2 — proven by scientific field study."
+        note: "Kış balığı. Soğuk suyu sever. İğne No:2 — bilimsel saha çalışmasıyla kanıtlandı.",
+        noteEn: "A winter fish. Prefers cold water. Hook No:2 — proven by scientific field study.", noteEl: "Ψάρι του χειμώνα. Προτιμά κρύο νερό. Αγκίστρι αρ. 2, σύμφωνα με επιστημονική έρευνα πεδίου.", noteEs: "Pez de invierno. Prefiere el agua fría. Anzuelo n.º 2, según un estudio científico de campo."
     },
     "kalkan": {
         name: "Kalkan", nameEn: "Turbot", nameEl: "Καλκάνι", nameEs: "Rodaballo", icon: "🐟", scientificName: "Scophthalmus maximus",
@@ -1678,7 +1678,7 @@ const SPECIES_DB = {
         category: "DIP_DERIN",
         huntingMode: "chemosensory",
         shoreMonths: [3, 4, 5], // kıyıya yaklaşma ayları (0=Ocak)
-        peakHours: "DAY", peakHoursDesc: "Gündüz ve gece, kumlu dip — bentik tür", peakHoursDescEn: "Day and night, sandy bottom", peakHoursDescEl: "Day and night, sandy bottom", peakHoursDescEs: "Durante el día",
+        peakHours: "DAY", peakHoursDesc: "Gündüz, kumlu dip — bentik tür", peakHoursDescEn: "Daytime, sandy bottom", peakHoursDescEl: "Την ημέρα, σε αμμώδη βυθό", peakHoursDescEs: "De día, en fondo de arena",
         tempRange: { min: 6, opt: 12, max: 18 },
         seasons: { winter: 0.85, spring: 0.70, summer: 0.35, autumn: 0.65 },
         activity: "DAY",
@@ -1692,8 +1692,8 @@ const SPECIES_DB = {
         depth: { min: 20, opt: 40, max: 70 },
         advice: { bait: "Canlı Hamsi, İstavrit, Balık Fleto", lure: "Yok", rig: "Uzun Köstekli Ağır Dip Oltası", hook: "2 - 6", baitEn: "Live anchovy, horse mackerel, fillet", baitEl: "Live anchovy, horse mackerel, fillet", baitEs: "Live Boquerón, horse mackerel, fillet", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Long trace heavy bottom rig", rigEl: "Long trace heavy bottom rig", rigEs: "Bajo de línea largo Pesado Aparejo de fondo", hookEn: "2 - 6", hookEl: "2 - 6", hookEs: "2 - 6" },
         legalSize: "45 cm — ilkbaharda üreme dönemi av yasağı uygulanır, güncel tebliği kontrol edin", legalSizeEn: "45 cm — closed season during spring spawning; check the current regulation", legalSizeEs: "45 cm — veda durante la freza de primavera; consulte la normativa vigente", legalSizeEl: "45 εκ. — απαγόρευση κατά την εαρινή αναπαραγωγή· ελέγξτε την ισχύουσα ρύθμιση",
-        note: "Değerli ve nadir. Karadeniz'e özgü. Kumlu dibe kamufle olur — yavaş yem hareketi şart.",
-        noteEn: "Valuable and rare. Endemic to Black Sea. Camouflages on sandy bottom — slow bait movement essential.", noteEl: "Valuable and rare. Endemic to Black Sea. Camouflages on sandy bottom — slow bait movement essential.", noteEs: "Valuable and rare. Endemic to Black Sea. Camouflages on sandy bottom — slow bait movement essential."
+        note: "Değerli ve nadir. En çok Karadeniz'de, daha az Marmara'da bulunur. Kumlu dibe kamufle olur — yavaş yem hareketi şart.",
+        noteEn: "Valuable and rare. Found mostly in the Black Sea, less in the Sea of Marmara. Camouflages on sandy bottom — slow bait movement essential.", noteEl: "Πολύτιμο και σπάνιο. Βρίσκεται κυρίως στη Μαύρη Θάλασσα, λιγότερο στον Μαρμαρά. Καμουφλάρεται στον αμμώδη βυθό· κινείτε το δόλωμα αργά.", noteEs: "Valioso y escaso. Vive sobre todo en el mar Negro y menos en el de Mármara. Se camufla en el fondo de arena: mueva el cebo despacio."
     },
     "tekir": {
         name: "Tekir", nameEn: "Striped Red Mullet", nameEl: "Μπαρμπούνι", nameEs: "Salmonete de roca", icon: "🐟", scientificName: "Mullus surmuletus",
@@ -1714,7 +1714,7 @@ const SPECIES_DB = {
         advice: { bait: "Kurt, Karides", lure: "Yok", rig: "Dip", hook: "8 - 12", baitEn: "Worm, shrimp", baitEl: "Worm, shrimp", baitEs: "Gusano, Camarón", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "8 - 12", hookEl: "8 - 12", hookEs: "8 - 12" },
         legalSize: "12 cm", legalSizeEn: "12 cm", legalSizeEs: "12 cm", legalSizeEl: "12 εκ.",
         note: "Barbunyaya benzer, çizgili. Kayalık kenarlarında.",
-        noteEn: "Similar to red mullet but striped. Found along rocky edges.", noteEl: "Similar to red mullet but striped. Found along rocky edges.", noteEs: "Similar to red mullet but striped. Found along rocky edges."
+        noteEn: "Similar to red mullet but striped. Found along rocky edges.", noteEl: "Μοιάζει με την κουτσομούρα αλλά έχει ρίγες. Στις άκρες των βράχων.", noteEs: "Se parece al salmonete de fango, pero con rayas. En los bordes de las rocas."
     },
     "pisi": {
         name: "Pisi Balığı", nameEn: "European Flounder", nameEl: "Φασί", nameEs: "Platija europea", icon: "🐟", scientificName: "Platichthys flesus",
@@ -1735,7 +1735,7 @@ const SPECIES_DB = {
         advice: { bait: "Kurt, Midye", lure: "Yok", rig: "Dip", hook: "6 - 10", baitEn: "Worm, mussel", baitEl: "Worm, mussel", baitEs: "Gusano, Mejillón", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom", rigEl: "Bottom", rigEs: "Bottom", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "20 cm", legalSizeEn: "20 cm", legalSizeEs: "20 cm", legalSizeEl: "20 εκ.",
         note: "Yassı balık. Kumluk diplerde gece avlanır.",
-        noteEn: "Flatfish. Nocturnal hunting on sandy bottoms.", noteEl: "Flatfish. Nocturnal hunting on sandy bottoms.", noteEs: "Flatfish. Nocturnal hunting on sandy bottoms."
+        noteEn: "Flatfish. Nocturnal hunting on sandy bottoms.", noteEl: "Πλατύψαρο. Κυνηγά τη νύχτα σε αμμώδεις βυθούς.", noteEs: "Pez plano. De noche caza en fondos de arena."
     },
     "fangri": {
         name: "Alyanak (Kırma Mercan)", nameEn: "Common Pandora", nameEl: "Λυθρίνι", nameEs: "Breca", icon: "🐟", scientificName: "Pagellus erythrinus",
@@ -1763,7 +1763,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Tavuk Göğsü, Kalamar", lure: "Yok", rig: "Üçlü Dip Takımı", hook: "4 - 8", baitEn: "Shrimp, chicken breast, squid", baitEl: "Shrimp, chicken breast, squid", baitEs: "Camarón, Pechuga de pollo, Calamar", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Three-hook bottom rig", rigEl: "Three-hook bottom rig", rigEs: "Three-Anzuelo Aparejo de fondo", hookEn: "4 - 8", hookEl: "4 - 8", hookEs: "4 - 8" },
         legalSize: "15 cm", legalSizeEn: "15 cm", legalSizeEs: "15 cm", legalSizeEl: "15 εκ.",
         note: "Kırma mercan ailesi. Karides ve tavuk göğsü en etkili yemler.",
-        noteEn: "Broken bream family. Shrimp and chicken breast are the most effective baits.", noteEl: "Broken bream family. Shrimp and chicken breast are the most effective baits.", noteEs: "Broken bream family. Shrimp and chicken breast are the most effective baits."
+        noteEn: "Broken bream family. Shrimp and chicken breast are the most effective baits.", noteEl: "Της οικογένειας των σπαρίδων. Τα πιο αποτελεσματικά δολώματα είναι η γαρίδα και το στήθος κοτόπουλου.", noteEs: "De la familia de los espáridos. Los cebos más eficaces son el camarón y la pechuga de pollo."
     },
     "lahoz": {
         name: "Grida (Lagos/Lahoz)", nameEn: "White Grouper", nameEl: "Σφυρίδα", nameEs: "Cherna de ley", icon: "🐟", scientificName: "Epinephelus aeneus",
@@ -1817,7 +1817,7 @@ const SPECIES_DB = {
         advice: { bait: "Yok — avı yasak", lure: "Yok", rig: "Yok", hook: "Yok", baitEn: "None — fishing prohibited", baitEl: "None — fishing prohibited", baitEs: "Ninguno — pesca prohibida", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "None", rigEl: "None", rigEs: "Ninguno", hookEn: "None", hookEl: "None", hookEs: "Ninguno" },
         legalSize: "AVI YASAK", legalSizeEn: "FISHING PROHIBITED", legalSizeEs: "PESCA PROHIBIDA", legalSizeEl: "ΑΠΑΓΟΡΕΥΕΤΑΙ Η ΑΛΙΕΙΑ",
         note: "🚫 KRİTİK NESLİ TÜKENMEKTE OLAN TÜR — 1992'den beri Türkiye'de avı tamamen yasaktır. Tarihi 6 Karadeniz mersin balığı türünden 3'ü zaten tükenmiştir, kalanlar IUCN kırmızı listesindedir. Yakalarsanız zarar vermeden derhal suya geri bırakın.",
-        noteEn: "CRITICALLY ENDANGERED — fishing has been completely banned in Turkey since 1992. Of the 6 historic Black Sea sturgeon species, 3 are already extinct and the rest are IUCN Red List. If caught, release immediately without harm.", noteEl: "CRITICALLY ENDANGERED — fishing has been completely banned in Turkey since 1992. If caught, release immediately.", noteEs: "EN PELIGRO CRÍTICO — la pesca está totalmente prohibida en Turquía desde 1992. Si lo captura, libérelo de inmediato."
+        noteEn: "CRITICALLY ENDANGERED — fishing has been completely banned in Turkey since 1992. Of the 6 historic Black Sea sturgeon species, 3 are already extinct and the rest are IUCN Red List. If caught, release immediately without harm.", noteEl: "🚫 ΚΡΙΣΙΜΩΣ ΚΙΝΔΥΝΕΥΟΝ ΕΙΔΟΣ — η αλιεία του απαγορεύεται πλήρως στην Τουρκία από το 1992. Από τα 6 ιστορικά είδη οξύρρυγχου της Μαύρης Θάλασσας τα 3 έχουν ήδη εξαφανιστεί και τα υπόλοιπα είναι στην Κόκκινη Λίστα της IUCN. Αν το πιάσετε, αφήστε το αμέσως ελεύθερο χωρίς να το τραυματίσετε.", noteEs: "EN PELIGRO CRÍTICO — la pesca está totalmente prohibida en Turquía desde 1992. Si lo captura, libérelo de inmediato."
     },
 
     "aterin": {
@@ -1842,7 +1842,7 @@ const SPECIES_DB = {
         depth: { min: 1, opt: 5, max: 30 },
         advice: { bait: "Ekmek İçi, Kurt", lure: "Micro Jig", rig: "Çoklu İğne", hook: "No:10-14", baitEn: "Bread, worm", baitEl: "Bread, worm", baitEs: "Pan, Gusano", lureEn: "Micro jig", lureEl: "Micro jig", lureEs: "Micro jig", rigEn: "Float", rigEl: "Float", rigEs: "Float", hookEn: "No:10-14", hookEl: "No:10-14", hookEs: "No:10-14" },
         legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
-        note: "Kıyıya çok yakın sürüler yapar. Levrek ve lüfer için önemli yem balığıdır.", noteEn: "Forms schools very close to shore. Important baitfish for sea bass and bluefish.", noteEl: "Forms schools very close to shore. Important baitfish for sea bass and bluefish.", noteEs: "Forms schools very close to shore. Important baitfish for sea bass and bluefish."
+        note: "Kıyıya çok yakın sürüler yapar. Levrek ve lüfer için önemli yem balığıdır.", noteEn: "Forms schools very close to shore. Important baitfish for sea bass and bluefish.", noteEl: "Σχηματίζει κοπάδια πολύ κοντά στην ακτή. Σημαντική τροφή για λαβράκι και γοφάρι.", noteEs: "Forma bancos muy cerca de la orilla. Es presa importante de la lubina y la anjova."
     },
 
     "dulger": {
@@ -1865,7 +1865,7 @@ const SPECIES_DB = {
         advice: { bait: "İstavrit, Sardalya", lure: "Metal Jig", rig: "Dip Takımı", hook: "No:1-3", baitEn: "Horse mackerel, sardine", baitEl: "Horse mackerel, sardine", baitEs: "Horse mackerel, Sardina", lureEn: "Metal jig", lureEl: "Metal jig", lureEs: "Metal Jig", rigEn: "Bottom rig", rigEl: "Bottom rig", rigEs: "Aparejo de fondo", hookEn: "No:1-3", hookEl: "No:1-3", hookEs: "No:1-3" },
         legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
         note: "Yalnız gezen pusu avcısıdır. Kumluk ve çamurluk dipleri sever.",
-        noteEn: "Solitary ambush predator. Prefers sandy and muddy bottoms.", noteEl: "Solitary ambush predator. Prefers sandy and muddy bottoms.", noteEs: "Solitary ambush predator. Prefiere sandy and muddy bottoms."
+        noteEn: "Solitary ambush predator. Prefers sandy and muddy bottoms.", noteEl: "Μοναχικός θηρευτής που ενεδρεύει. Προτιμά βυθούς με άμμο και λάσπη.", noteEs: "Cazador solitario al acecho. Prefiere fondos de arena y fango."
     },
 
     "papalina": {
@@ -1890,7 +1890,7 @@ const SPECIES_DB = {
         advice: { bait: "Yok", lure: "Çapari", rig: "Çapari", hook: "No:12-16", baitEn: "None", baitEl: "None", baitEs: "Ninguno", lureEn: "Sabiki", lureEl: "Sabiki", lureEs: "Sabiki", rigEn: "Sabiki", rigEl: "Sabiki", rigEs: "Sabiki", hookEn: "No:12-16", hookEl: "No:12-16", hookEs: "No:12-16" },
         legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
         note: "Kışın Marmara'da yoğun sürüler yapar. İstavrit yemi olarak kritiktir.",
-        noteEn: "Dense schools in Marmara in winter. Critical as bait fish for large predators.", noteEl: "Dense schools in Marmara in winter. Critical as bait fish for large predators.", noteEs: "Dense schools in Marmara in winter. Critical as bait fish for large predators."
+        noteEn: "Dense schools in Marmara in winter. Critical as bait fish for large predators.", noteEl: "Τον χειμώνα σχηματίζει πυκνά κοπάδια στον Μαρμαρά. Σημαντική τροφή για μεγαλύτερα ψάρια.", noteEs: "En invierno forma bancos densos en el mar de Mármara. Presa clave de peces mayores."
     },
 
     "caca": {
@@ -1914,7 +1914,7 @@ const SPECIES_DB = {
         advice: { bait: "Yok", lure: "Çapari", rig: "Çapari", hook: "No:14-18", baitEn: "None", baitEl: "None", baitEs: "Ninguno", lureEn: "Sabiki", lureEl: "Sabiki", lureEs: "Sabiki", rigEn: "Sabiki", rigEl: "Sabiki", rigEs: "Sabiki", hookEn: "No:14-18", hookEl: "No:14-18", hookEs: "No:14-18" },
         legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
         note: "Soğuk su sürü balığı. Büyük avcıların ana yem zinciridir.",
-        noteEn: "Cold water schooling fish. Main food chain for large predators.", noteEl: "Cold water schooling fish. Main food chain for large predators.", noteEs: "Cold water schooling fish. Main food chain for large predators."
+        noteEn: "Cold water schooling fish. Main food chain for large predators.", noteEl: "Ψάρι των κρύων νερών, σε κοπάδια. Βασική τροφή των μεγάλων θηρευτών.", noteEs: "Pez de agua fría que vive en bancos. Alimento básico de los grandes depredadores."
     },
 
     "tirsi": {
@@ -1944,7 +1944,7 @@ const SPECIES_DB = {
         advice: { bait: "Küçük Balık", lure: "Kaşık", rig: "Spin", hook: "No:4-8", baitEn: "Small fish", baitEl: "Small fish", baitEs: "Small fish", lureEn: "Spoon", lureEl: "Spoon", lureEs: "Spoon", rigEn: "Spin", rigEl: "Spin", rigEs: "Spinning", hookEn: "No:4-8", hookEl: "No:4-8", hookEs: "No:4-8" },
         legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
         note: "İlkbahar göçünde kıyıya yaklaşır. Akıntıyı sever.",
-        noteEn: "Approaches shore during spring migration. Likes currents.", noteEl: "Approaches shore during spring migration. Likes currents.", noteEs: "Approaches shore during spring migration. Likes currents."
+        noteEn: "Approaches shore during spring migration. Likes currents.", noteEl: "Την άνοιξη, στη μετανάστευση, πλησιάζει στην ακτή. Του αρέσει το ρεύμα.", noteEs: "Se acerca a la costa en la migración de primavera. Le gusta la corriente."
     },
 
     "mirlan": {
@@ -1966,7 +1966,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Kurt", lure: "Yok", rig: "Dip Takımı", hook: "No:4-6", baitEn: "Shrimp, worm", baitEl: "Shrimp, worm", baitEs: "Camarón, Gusano", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom rig", rigEl: "Bottom rig", rigEs: "Aparejo de fondo", hookEn: "No:4-6", hookEl: "No:4-6", hookEs: "No:4-6" },
         legalSize: "13 cm", legalSizeEn: "13 cm", legalSizeEs: "13 cm", legalSizeEl: "13 εκ.",
         note: "Soğuk su dip balığı. Kışın çok verimli.",
-        noteEn: "Cold water bottom fish. Very productive in winter.", noteEl: "Cold water bottom fish. Very productive in winter.", noteEs: "Cold water bottom fish. Very productive in winter."
+        noteEn: "Cold water bottom fish. Very productive in winter.", noteEl: "Ψάρι του βυθού σε κρύα νερά. Πολύ αποδοτικό τον χειμώνα.", noteEs: "Pez de fondo de agua fría. Muy productivo en invierno."
     },
 
     "deniz_ignesi": {
@@ -1987,7 +1987,7 @@ const SPECIES_DB = {
         advice: { bait: "Yok", lure: "Küçük İpek", rig: "Şamandıra", hook: "No:12-16", baitEn: "None", baitEl: "None", baitEs: "Ninguno", lureEn: "Small silk", lureEl: "Small silk", lureEs: "Small silk", rigEn: "Float", rigEl: "Float", rigEs: "Float", hookEn: "No:12-16", hookEl: "No:12-16", hookEs: "No:12-16" },
         legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
         note: "Bitkilik alanlarda yaşar. Ekosistem göstergesidir.",
-        noteEn: "Lives in vegetated areas. Ecosystem indicator species.", noteEl: "Lives in vegetated areas. Ecosystem indicator species.", noteEs: "Lives in vegetated areas. Ecosystem indicator species."
+        noteEn: "Lives in vegetated areas. Ecosystem indicator species.", noteEl: "Ζει σε περιοχές με βλάστηση. Δείκτης της υγείας του οικοσυστήματος.", noteEs: "Vive en zonas con vegetación. Es un indicador del ecosistema."
     },
 
     "lapin": {
@@ -2008,7 +2008,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides, Midye", lure: "LRF Silikon", rig: "LRF", hook: "No:8-12", baitEn: "Shrimp, mussel", baitEl: "Shrimp, mussel", baitEs: "Camarón, Mejillón", lureEn: "LRF soft plastic", lureEl: "LRF soft plastic", lureEs: "LRF Vinilo", rigEn: "LRF", rigEl: "LRF", rigEs: "LRF", hookEn: "No:8-12", hookEl: "No:8-12", hookEs: "No:8-12" },
         legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
         note: "Kayalık bölgede küçük avcıdır.",
-        noteEn: "Small predator in rocky areas.", noteEl: "Small predator in rocky areas.", noteEs: "Small predator in rocky areas."
+        noteEn: "Small predator in rocky areas.", noteEl: "Μικρός θηρευτής των βραχωδών περιοχών.", noteEs: "Pequeño depredador de zonas rocosas."
     },
 
     // [2026-08-29] Sahibin isteğiyle eklendi. Türkiye kıyısının en yaygın
@@ -2095,7 +2095,7 @@ const SPECIES_DB = {
         advice: { bait: "Karides", lure: "Yok", rig: "Dip Takımı", hook: "No:2-4", baitEn: "Shrimp", baitEl: "Shrimp", baitEs: "Camarón", lureEn: "None", lureEl: "None", lureEs: "Ninguno", rigEn: "Bottom rig", rigEl: "Bottom rig", rigEs: "Aparejo de fondo", hookEn: "No:2-4", hookEl: "No:2-4", hookEs: "No:2-4" },
         legalSize: "-", legalSizeEn: "-", legalSizeEs: "-", legalSizeEl: "-",
         note: "Kumluk dipte gezinir.",
-        noteEn: "Roams sandy bottoms.", noteEl: "Roams sandy bottoms.", noteEs: "Roams sandy bottoms."
+        noteEn: "Roams sandy bottoms.", noteEl: "Κινείται σε αμμώδεις βυθούς.", noteEs: "Se mueve por fondos de arena."
     },
 
     // ┌─ [2026-09-02] KORUMA ALTINA ALINDI — AVLANMASI TAMAMEN YASAK ────────┐
@@ -2648,7 +2648,7 @@ const SPECIES_DB = {
         dagilimSiniri: { enlemEnCok: 37.3 },
         depth: { min: 1, opt: 10, max: 50 },
         shoreMonths: [5, 6, 7, 8, 9],
-        advice: { bait: "İpek, Küçük Balık", baitEn: "Silk feather, small fish", baitEl: "Μεταξωτό φτερό, μικρό ψάρι", baitEs: "Pluma de seda, pez pequeño", lure: "Mikro Jig, Küçük Kaşık", lureEn: "Micro jig, small spoon", lureEl: "Μικρό jig, μικρό κουταλάκι", lureEs: "Micro jig, cucharilla pequeña", rig: "Hafif Spin", rigEn: "Light spinning", rigEl: "Ελαφρύ spinning", rigEs: "Spinning ligero", hook: "6 - 10", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
+        advice: { bait: "Küçük Balık", baitEn: "Small fish", baitEl: "Μικρό ψάρι", baitEs: "Pez pequeño", lure: "İpek, Mikro Jig, Küçük Kaşık", lureEn: "Silk feather, micro jig, small spoon", lureEl: "Μεταξωτό φτερό, μικρό jig, μικρό κουταλάκι", lureEs: "Pluma de seda, micro jig, cucharilla pequeña", rig: "Hafif Spin", rigEn: "Light spinning", rigEl: "Ελαφρύ spinning", rigEs: "Spinning ligero", hook: "6 - 10", hookEn: "6 - 10", hookEl: "6 - 10", hookEs: "6 - 10" },
         legalSize: "Yok", legalSizeEn: "None", legalSizeEl: "Καμία", legalSizeEs: "Ninguna",
         note: "Yanındaki sarı çizgiyle bildiğimiz iskarmozdan ayrılır, ondan küçüktür. Kızıldeniz göçmenidir.",
         noteEn: "Told apart from the European barracuda by the yellow stripe on its side; it is smaller. A Red Sea migrant.",
@@ -7307,7 +7307,7 @@ const SPECIES_DB = {
         depth: { min: 0, opt: 5, max: 30 }, legalSize: "40 cm", legalSizeEn: "40 cm", legalSizeEs: "40 cm", legalSizeEl: "40 εκ.",
         advice: { bait: "Canlı Kefal, Zargana", lure: "Popper, Skipping Lure", rig: "Spinning / Live Bait Trolling", hook: "5/0 - 7/0", baitEn: "Live mullet, garfish", baitEl: "Live mullet, garfish", baitEs: "Live mullet, garfish", lureEn: "Popper, skipping lure", lureEl: "Popper, skipping lure", lureEs: "Popper, skipping Señuelo", rigEn: "Spinning / live bait trolling", rigEl: "Spinning / live bait trolling", rigEs: "Spinningning / Cebo vivo Curricán", hookEn: "5/0 - 7/0", hookEl: "5/0 - 7/0", hookEs: "5/0 - 7/0" },
         note: "Çok hırçın ve inatçı bir savaşçıdır. Kıyılara çok sokulur ve sığ suda büyük avlar peşindedir.",
-        noteEn: "A ferocious and stubborn fighter. Comes very close to shore, hunting large prey in shallow water.", noteEl: "A ferocious and stubborn fighter. Comes very close to shore, hunting large prey in shallow water.", noteEs: "A ferocious and stubborn fighter. Comes very close to shore, hunting large prey in shallow water."
+        noteEn: "A ferocious and stubborn fighter. Comes very close to shore, hunting large prey in shallow water.", noteEl: "Άγριος και πεισματάρης μαχητής. Πλησιάζει πολύ στην ακτή και κυνηγά μεγάλα θηράματα στα ρηχά.", noteEs: "Luchador feroz y obstinado. Se acerca mucho a la orilla y caza presas grandes en aguas someras."
     },
     "med_swordfish": {
         name: "Kılıç Balığı", nameEn: "Swordfish", nameEl: "Ξιφίας", nameEs: "Pez espada", icon: "🐟", scientificName: "Xiphias gladius",
