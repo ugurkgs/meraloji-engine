@@ -121,12 +121,12 @@ async function tara({ derinlik, havaHatasi = false, kop = false }) {
 // ── Kıyı kaydırma bloğu ──
 const KAYDIRMA_KOD = arasi('        let snapInfo = null;\n        if (isLand && landReason === \'CERTAIN_LAND\') {', '        // ─────')
     ;
-const SAKLAMA_KOD = arasi('        if (isLand && karaGeciciNeden) {', '\n        }\n');
+const SAKLAMA_KOD = arasi('        if (karaGeciciNeden) {', '\n        }\n');
 async function kaydir({ snap, snapHata, marine, patla }) {
     const cache = sahteCache();
     const bagim = {
         cache, lat: 41.6, lon: 35.4, gLat: '41.60', gLon: '35.40', logUser: 'x', OM_MARINE_HOST: 'h', omKey: u => u,
-        console: { log() { } }, cacheKey: 'yanit', rawResponseData: { a: 1 },
+        console: { log() { } }, cacheKey: 'yanit', rawResponseData: { a: 1 }, osmDeniz: false,
         findNearestSeaPoint: async (_a, _b, durum) => { if (patla) throw new Error('x'); if (snapHata) durum.hata = snapHata; return snap; },
         safeFetchJSON: async () => marine,
     };
